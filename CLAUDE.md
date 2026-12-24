@@ -8,6 +8,7 @@ App de página única, em português, pensado para celular (360–400 px). Viage
 - `raw.json`: tabelas extraídas do roteiro original, lidas por `data.py`.
 - `geo.json`: contorno do mapa do Japão.
 - `index.html`: resultado gerado. Não edite à mão.
+- `icons/`: favicon e ícone de tela inicial (bandeira do Japão), copiados para o site no build.
 
 ## Gerar
 `npm install` (só na primeira vez, traz os ícones) e depois `bash make.sh`. Requer Python 3 e Node.
