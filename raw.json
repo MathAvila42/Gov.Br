@@ -1,0 +1,2113 @@
+[
+{
+"head": "📍 SÁB 09/01 — Gōtoku-ji + Shinjuku",
+"stops": [
+{
+"t": "09:00",
+"n": "Gōtoku-ji 🐱",
+"w": "O templo dos maneki-neko. Segundo a lenda, um gato acenou para um senhor feudal e o salvou de um raio. Hoje há mil gatinhos brancos empilhados em prateleiras no fundo do terreno",
+"a": "2-24-7 Gōtokuji, Setagaya-ku",
+"p": "Grátis",
+"h": "~6h–17h",
+"sug": false,
+"chk": false
+},
+{
+"t": "11:00",
+"n": "Fuunji 🍜",
+"w": "Casa de tsukemen (macarrão servido separado do caldo) com caldo denso de peixe e frango. Um dos ramens mais famosos de Tóquio. Chegando na abertura, às 11h, a fila de 30–60 min não existe",
+"a": "2-14-3 Yoyogi, Shibuya-ku",
+"p": "~¥1.100 · R$ 36",
+"h": "abre 11h · 11h–15h / 17h–21h · fecha dom",
+"sug": false,
+"chk": true
+},
+{
+"t": "12:15",
+"n": "Mirante do Tokyo Metropolitan Government",
+"w": "Torre do governo de Tóquio (Kenzō Tange), mirante no 202º metro. Vista de 360° que em dia claro de janeiro alcança o Monte Fuji. Totalmente gratuito e a 10 min a pé do hotel",
+"a": "2-8-1 Nishi-Shinjuku",
+"p": "Grátis",
+"h": "9h30–22h",
+"sug": false,
+"chk": false
+},
+{
+"t": "13:30",
+"n": "Santuário Suga",
+"w": "Santuário de bairro do séc. XVII. A escadaria lateral (Suga Jinja Otoko-zaka) é a cena final de Your Name",
+"a": "5 Sugachō, Shinjuku-ku",
+"p": "Grátis",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:45",
+"n": "Yayoi Kusama Museum",
+"w": "Museu de 5 andares dedicado à artista das abóboras e dos pontos. Pequeno — a maioria resolve em 45–60 min, então os 90 min do slot sobram",
+"a": "107 Bentenchō, Shinjuku-ku",
+"p": "¥1.100 · R$ 36",
+"h": "Slot 16:00–17:30 · entrada até 16:30 · qui a dom, 11h–17h30",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:45",
+"n": "Hanazono Shrine",
+"w": "Santuário xintoísta encravado entre os prédios de Kabukicho, do séc. XVII",
+"a": "5-17-3 Shinjuku, Shinjuku-ku",
+"p": "Grátis",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "18:15",
+"n": "Kabukicho + Kabukicho Tower",
+"w": "O bairro de entretenimento mais denso do Japão. A torre (2023) tem praça de alimentação temática no 2º andar",
+"a": "1-29-1 Kabukichō",
+"p": "Circular é grátis",
+"h": "Torre 11h–23h",
+"sug": false,
+"chk": false
+},
+{
+"t": "19:30",
+"n": "Omoide Yokocho 🍢",
+"w": "\"Beco das Memórias\" — corredor de barracas de yakitori dos anos 1940, fumaça e balcões de 6 lugares",
+"a": "1-2 Nishishinjuku",
+"p": "¥2.000–3.000 · R$ 66–99",
+"h": "~17h–24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "20:45",
+"n": "47都道府県の日本酒勢揃い 夢酒 — Shinjuku Honten 🍶",
+"w": "Izakaya que reúne saquês das 47 províncias do Japão ao mesmo tempo, selecionados pelo dono, que cresceu numa loja de saquê. Doses de 60, 120 e 180 ml a partir de ¥340 · R$ 11 — dá para fazer a volta ao Japão em copos. Prato da casa: a \"caixa de joias\" de sashimi",
+"a": "Kabukicho — 5 min a pé da saída leste da Estação de Shinjuku",
+"p": "¥4.000–5.000 · R$ 132–165",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "22:00",
+"n": "Golden Gai 🥃",
+"w": "6 vielas com ~200 bares de 4 a 8 lugares cada, cada um com uma temática. Sobrevivente da Tóquio pós-guerra",
+"a": "1-1-6 Kabukichō",
+"p": "Couvert ¥500–1.500 · R$ 17–50",
+"h": "20h–5h · procure \"tourists welcome\"",
+"sug": false,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Gōtoku-ji",
+"l": "Odakyu Odawara (privada)",
+"s": "Shinjuku (Saída Sul) → Gōtokuji",
+"k": "10 min",
+"t": "25 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Fuunji (ramen)",
+"l": "Odakyu Odawara",
+"s": "Gōtokuji → Shinjuku",
+"k": "10 min",
+"t": "25 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Mirante do Metropolitan Government",
+"l": "—",
+"s": "—",
+"k": "12 min a pé do Fuunji",
+"t": "12 min",
+"c": "grátis"
+},
+{
+"to": "Santuário Suga",
+"l": "Toei Ōedo + Toei Shinjuku",
+"s": "Tochōmae → Shinjuku → Akebonobashi",
+"k": "8 min",
+"t": "20 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Yayoi Kusama Museum",
+"l": "Toei Shinjuku + Toei Ōedo",
+"s": "Akebonobashi → Ushigome-Yanagichō",
+"k": "7 min",
+"t": "18 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Hanazono Shrine",
+"l": "Toei Ōedo + Metrô Marunouchi",
+"s": "Ushigome-Yanagichō → Shinjuku-sanchōme",
+"k": "5 min",
+"t": "18 min",
+"c": "¥220 · R$ 7"
+},
+{
+"to": "Kabukicho · Omoide Yokocho · Golden Gai",
+"l": "—",
+"s": "—",
+"k": "tudo a pé, 5–10 min cada",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Hotel",
+"l": "—",
+"s": "—",
+"k": "15 min a pé",
+"t": "15 min",
+"c": "—"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/Gotokuji+Temple/Fuunji+Shinjuku/Tokyo+Metropolitan+Government+Building+Observatory/Suga+Shrine+Tokyo/Yayoi+Kusama+Museum/Hanazono+Shrine/Omoide+Yokocho/Golden+Gai"
+]
+},
+{
+"head": "📍 DOM 10/01 — Ueno **(museu grátis!)** + Ginza + Palácio",
+"stops": [
+{
+"t": "08:00",
+"n": "Flea Market — Hanazono Shrine",
+"w": "Feira de antiguidades e brechó no terreno do santuário, todo domingo de manhã",
+"a": "5-17-3 Shinjuku",
+"p": "Grátis",
+"h": "~7h–15h dom",
+"sug": false,
+"chk": true
+},
+{
+"t": "10:00",
+"n": "National Museum of Western Art",
+"w": "Único prédio de Le Corbusier no Leste Asiático (Patrimônio da Unesco). Coleção Matsukata: Monet, Van Gogh, Renoir, Rubens + 50 esculturas de Rodin no jardim",
+"a": "7-7 Uenokōen, Taitō-ku",
+"p": "GRÁTIS hoje (normal ¥500 · R$ 17)",
+"h": "9h30–17h30 · fecha segunda",
+"sug": false,
+"chk": false
+},
+{
+"t": "12:00",
+"n": "Ueno Royal Museum",
+"w": "Museu privado no parque de Ueno, só com exposições temporárias (arte contemporânea japonesa)",
+"a": "1-2 Uenokōen, Taitō-ku",
+"p": "¥1.000–2.000 · R$ 33–66 (varia)",
+"h": "10h–17h",
+"sug": false,
+"chk": true
+},
+{
+"t": "13:00",
+"n": "Aiya 🍜",
+"w": "Ramen de Ueno",
+"a": "conferir endereço",
+"p": "~¥1.100 · R$ 36",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "14:00",
+"n": "Ameya-Yokochō (Ameyoko)",
+"w": "Mercado de rua de 400 m debaixo dos trilhos da Yamanote, entre Ueno e Okachimachi. Nasceu como mercado negro no pós-guerra e continua caótico: peixe, frutas, tênis, especiarias e gente gritando preço. Fica no caminho da estação",
+"a": "",
+"p": "Grátis",
+"h": "~10h–19h",
+"sug": true,
+"chk": false
+},
+{
+"t": "14:45",
+"n": "Akihabara",
+"w": "O bairro da eletrônica que virou o centro da cultura otaku. Prédios inteiros de mangá, figures, retrogames e fliperamas de 6 andares. Fica na Yamanote entre Ueno e a Tokyo Station — no caminho",
+"a": "Sotokanda, Chiyoda-ku",
+"p": "Grátis",
+"h": "Lojas 11h–20h/22h",
+"sug": false,
+"chk": false
+},
+{
+"t": "16:00",
+"n": "Jardins do Palácio Imperial (Higashi Gyoen)",
+"w": "O antigo terreno do Castelo de Edo. Muralhas ciclópicas, a base da torre principal e jardim japonês. Grátis",
+"a": "1-1 Chiyoda, Chiyoda-ku",
+"p": "Grátis",
+"h": "9h–16h · fecha seg e sex",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:00",
+"n": "Museu Mitsubishi Ichigokan",
+"w": "Réplica fiel do prédio de tijolos de 1894 (Josiah Conder). Especializado em arte do séc. XIX — muito Toulouse-Lautrec",
+"a": "2-6-2 Marunouchi",
+"p": "~¥1.900 · R$ 63",
+"h": "10h–18h · fecha segunda",
+"sug": false,
+"chk": true
+},
+{
+"t": "17:30",
+"n": "Ginza Kagari Soba 🍜",
+"w": "Bib Gourmand do Michelin. O tori paitan — caldo de frango branco e cremoso, quase um veludo. Icônico",
+"a": "Ginza Six / 6-4-12 Ginza",
+"p": "¥1.200–1.800 · R$ 40–59",
+"h": "Fila longa",
+"sug": false,
+"chk": true
+},
+{
+"t": "18:30",
+"n": "Lojas de Ginza",
+"w": "Itoya (2-7-15) papelaria de 12 andares, uma instituição · Uniqlo Ginza (6-9-5) flagship de 12 andares · Muji Ginza (3-3-5) o maior do mundo, com hotel e padaria · Onitsuka Tiger",
+"a": "Ginza, Chūō-ku",
+"p": "—",
+"h": "Maioria 11h–20h",
+"sug": false,
+"chk": true
+},
+{
+"t": "20:00",
+"n": "Three Hundred Bar",
+"w": "Bar em pé onde tudo custa ¥300. Compra-se fichas na entrada. Descontraído e barato para os padrões de Ginza",
+"a": "5-9-11 Ginza",
+"p": "¥300/item · R$ 10",
+"h": "~17h–24h",
+"sug": false,
+"chk": true
+}
+],
+"legs": [
+{
+"to": "Museu de Arte Ocidental",
+"l": "JR Yamanote",
+"s": "Shinjuku → Ueno",
+"k": "5 min",
+"t": "30 min",
+"c": "¥210 · R$ 7"
+},
+{
+"to": "Ueno Royal Museum",
+"l": "—",
+"s": "—",
+"k": "3 min, dentro do parque",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Aiya (ramen) · Ameya-Yokochō",
+"l": "—",
+"s": "—",
+"k": "5–10 min",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Akihabara",
+"l": "JR Yamanote",
+"s": "Ueno → Akihabara (2 estações)",
+"k": "2 min",
+"t": "8 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "Palácio Imperial",
+"l": "JR Yamanote",
+"s": "Akihabara → Tokyo",
+"k": "10 min até o portão Ōtemon",
+"t": "20 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "Mitsubishi Ichigokan",
+"l": "—",
+"s": "—",
+"k": "8 min por Marunouchi",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Ginza (Kagari Soba, lojas, Three Hundred Bar)",
+"l": "—",
+"s": "—",
+"k": "12 min",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Hotel",
+"l": "Metrô Marunouchi (direto)",
+"s": "Ginza → Shinjuku",
+"k": "8 min",
+"t": "25 min",
+"c": "¥210 · R$ 7"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/National+Museum+of+Western+Art+Tokyo/Ameya-Yokocho/Akihabara+Station/Imperial+Palace+East+Gardens/Mitsubishi+Ichigokan+Museum/Ginza+Six/Shinjuku+Station"
+]
+},
+{
+"head": "📍 SEG 11/01 (feriado) — Meiji Jingu + Harajuku + Shibuya",
+"stops": [
+{
+"t": "08:30",
+"n": "Meiji Jingu",
+"w": "Santuário dedicado ao Imperador Meiji, dentro de uma floresta plantada com 100 mil árvores doadas de todo o Japão. Os barris de saquê empilhados na alameda são oferendas de produtores de todo o país",
+"a": "1-1 Yoyogikamizonochō, Shibuya-ku",
+"p": "Grátis",
+"h": "Do nascer ao pôr do sol",
+"sug": false,
+"chk": false
+},
+{
+"t": "11:00",
+"n": "Udon Shin (うどん 慎) 🍲",
+"w": "O udon mais concorrido de Tóquio. Massa feita e cortada na hora, servida grossa e elástica. O prato da casa é o carbonara udon — udon quente com gema, bacon e queijo, finalizado com pimenta na mesa. A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h. Fica do lado de Yoyogi do parque Meiji — vocês saem do santuário e já estão nele",
+"a": "2-20-16 Yoyogi, Shibuya-ku (Soma Building 1F) — 4 min a pé da saída sul de Shinjuku, 2 min de Yoyogi",
+"p": "¥1.000–2.000 · R$ 33–66",
+"h": "11h–22h · fecha se o udon do dia acabar",
+"sug": false,
+"chk": true
+},
+{
+"t": "12:30",
+"n": "Takeshita Street",
+"w": "Rua estreita e caótica de moda adolescente, crepes e lojas kawaii. É o clichê de Harajuku e vale os 30 min",
+"a": "Jingūmae 1-chome",
+"p": "Grátis",
+"h": "Lojas 10h–20h",
+"sug": false,
+"chk": false
+},
+{
+"t": "13:20",
+"n": "Higuma Doughnuts ☕",
+"w": "Donuts artesanais feitos com leite de Hokkaido, textura mais leve que a americana. No mesmo espaço da Coffee Wrights",
+"a": "4-9-13 Jingūmae (Omotesando)",
+"p": "~¥400 · R$ 13",
+"h": "11h–19h",
+"sug": false,
+"chk": true
+},
+{
+"t": "13:50",
+"n": "Omotesando",
+"w": "Avenida arborizada apelidada de \"Champs-Élysées de Tóquio\". Vale menos pelas grifes e mais pela arquitetura: Prada (Herzog & de Meuron), Tod's (Toyo Ito), Dior (SANAA)",
+"a": "Av. Omotesandō",
+"p": "Grátis",
+"h": "—",
+"sug": false,
+"chk": false
+},
+{
+"t": "14:40",
+"n": "Blue Bottle Coffee Aoyama ☕",
+"w": "A cafeteria californiana que reintroduziu o café de especialidade em Tóquio. Espaço minimalista",
+"a": "3-13-14 Minamiaoyama",
+"p": "~¥600 · R$ 20",
+"h": "8h–19h",
+"sug": false,
+"chk": true
+},
+{
+"t": "15:15",
+"n": "Miyashita Park",
+"w": "Parque suspenso sobre um shopping. No térreo/andares tem a loja Ghibli (Donguri Kyowakoku) e a GBL. Rooftop com quadra de skate",
+"a": "6-20-10 Jingūmae",
+"p": "Grátis",
+"h": "Lojas 11h–21h",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:45",
+"n": "Shibuya Parco",
+"w": "Shopping cult. O 6º andar concentra Nintendo Tokyo, Pokémon Center Shibuya, Capcom e Jump Shop",
+"a": "15-1 Udagawachō",
+"p": "Grátis",
+"h": "11h–20h",
+"sug": false,
+"chk": false
+},
+{
+"t": "16:10",
+"n": "SHIBUYA SKY — pôr do sol",
+"w": "Deck a céu aberto no 47º andar (229 m), direto sobre o cruzamento. Tem piso de vidro, rede suspensa e o \"Sky Edge\"",
+"a": "Shibuya Scramble Square, 2-24-12 Shibuya",
+"p": "¥3.400 · R$ 112 (após 15h) · ¥2.700 · R$ 89 antes das 15h",
+"h": "10h–22h30, última entrada 21h20",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:45",
+"n": "Mag's Park Rooftop",
+"w": "Terraço do Magnet by Shibuya109, com a vista frontal clássica do cruzamento (a foto que todo mundo faz)",
+"a": "Magnet 6F/RF, 1-23-10 Jingūmae",
+"p": "~¥600 · R$ 20",
+"h": "10h–23h",
+"sug": false,
+"chk": true
+},
+{
+"t": "18:30",
+"n": "Shibuya Hikarie",
+"w": "Torre comercial. O 11º andar (Sky Lobby) tem mirante gratuito e o 8º tem galerias de design",
+"a": "2-21-1 Shibuya",
+"p": "Grátis",
+"h": "10h–21h",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:45",
+"n": "Café de gatos 🐱",
+"w": "Não consegui confirmar um \"Shi-no-Cafe\" em Tóquio — o nome pode estar trocado. Confiram a grafia. Se não acharem, o equivalente na região é o Cat Café MOCHA Shibuya ou o Nyafe Melange (Shibuya)",
+"a": "Shibuya",
+"p": "~¥1.500/h · R$ 50",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "19:30",
+"n": "L'Antica Pizzeria da Michele — Ebisu 🍕",
+"w": "Filial japonesa da pizzaria napolitana de 1870, a mais famosa de Nápoles. Forno a lenha e cardápio quase só de margherita e marinara — a escola tradicional, em que a massa é o produto. Ebisu fica a 1 estação de Shibuya pela Yamanote, 3 min, ¥150 · R$ 5",
+"a": "Ebisu, Shibuya-ku",
+"p": "~¥2.000 · R$ 66",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "21:30",
+"n": "Nonbei Yokochō",
+"w": "\"Beco dos Bêbados\" — duas fileiras de ~40 bares minúsculos dos anos 1950, espremidas entre a estação de Shibuya e os trilhos. Versão menor e menos turística do Golden Gai, a 3 min do cruzamento",
+"a": "",
+"p": "Couvert ¥500–1.000 · R$ 17–33",
+"h": "~18h–24h",
+"sug": true,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Meiji Jingu",
+"l": "JR Yamanote",
+"s": "Shinjuku → Harajuku",
+"k": "2 min até o torii",
+"t": "15 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "Takeshita · Omotesando · Blue Bottle Aoyama",
+"l": "—",
+"s": "—",
+"k": "8–10 min cada",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Miyashita Park · Shibuya Parco · Shibuya Sky · Mag's Park · Shi-no-Cafe",
+"l": "—",
+"s": "—",
+"k": "5–12 min cada",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Pizzaria da Michele (Ebisu)",
+"l": "JR Yamanote",
+"s": "Shibuya → Ebisu (1 estação)",
+"k": "5 min",
+"t": "10 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "Nonbei Yokochō",
+"l": "JR Yamanote",
+"s": "Ebisu → Shibuya",
+"k": "3 min",
+"t": "10 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "Hotel",
+"l": "JR Yamanote",
+"s": "Shibuya → Shinjuku",
+"k": "8 min",
+"t": "18 min",
+"c": "¥160 · R$ 5"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/Meiji+Jingu/Udon+Shin+Yoyogi/Takeshita+Street/Omotesando/Blue+Bottle+Coffee+Aoyama/Miyashita+Park/Shibuya+Parco/Shibuya+Sky/Ebisu+Station/Nonbei+Yokocho"
+]
+},
+{
+"head": "📍 TER 12/01 — Tokyo DisneySea",
+"stops": [],
+"legs": [
+{
+"to": "Baldeação 1",
+"l": "Metrô Marunouchi",
+"s": "Shinjuku → Ginza",
+"k": "—",
+"t": "17 min",
+"c": "¥210 · R$ 7"
+},
+{
+"to": "Baldeação 2",
+"l": "Metrô Hibiya",
+"s": "Ginza → Hatchōbori",
+"k": "troca interna, 3 min",
+"t": "8 min",
+"c": "(incluído)"
+},
+{
+"to": "Maihama",
+"l": "JR Keiyō",
+"s": "Hatchōbori → Maihama",
+"k": "troca de 2 lances de escada",
+"t": "12 min",
+"c": "¥230 · R$ 8"
+},
+{
+"to": "DisneySea",
+"l": "Disney Resort Line (monotrilho)",
+"s": "Resort Gateway → Tokyo DisneySea",
+"k": "3 min",
+"t": "8 min",
+"c": "¥260 · R$ 9"
+},
+{
+"to": "Total ida",
+"l": "",
+"s": "",
+"k": "",
+"t": "~50 min",
+"c": "¥700 · R$ 23"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/Hatchobori+Station+Tokyo/Maihama+Station/Tokyo+DisneySea"
+]
+},
+{
+"head": "📍 QUA 13/01 — Museu Ghibli + Tokyo Fuji Art Museum",
+"stops": [
+{
+"t": "11:00",
+"n": "Museu Ghibli (Mitaka) — INGRESSO COMPRADO",
+"w": "Museu projetado pelo próprio Miyazaki: labirinto de escadas, o Robô-soldado de Laputa no telhado, o Gatobus de pelúcia e uma sala de cinema que exibe curtas exclusivos, nunca lançados em nenhum outro lugar",
+"a": "1-1-83 Shimorenjaku, Mitaka",
+"p": "¥1.000 · R$ 33 · PAGO",
+"h": "Entrada marcada: 11h. Sem hora de saída — fiquem o quanto quiserem",
+"sug": false,
+"chk": false
+},
+{
+"t": "13:00",
+"n": "Parque Inokashira + almoço em Kichijōji",
+"w": "O Museu Ghibli fica dentro deste parque. Lago com pedalinhos em forma de cisne, santuário de Benzaiten numa ilhota e trilhas — foi aqui que Miyazaki caminhava. A saída do museu dá direto nele, e Kichijōji (do outro lado) tem a ruela de yakitori Harmonica Yokochō, ótima para o almoço",
+"a": "",
+"p": "Grátis",
+"h": "24h",
+"sug": true,
+"chk": false
+},
+{
+"t": "15:00",
+"n": "⚖️ Tokyo Fuji Art Museum (ou Printing Museum — ver o bloco de decisão abaixo)",
+"w": "Museu em Hachiōji com ~30 mil obras: pintura ocidental (Rubens, Monet, Renoir), armaduras e biombos japoneses. Prédio grande e vazio — visita tranquila",
+"a": "492-1 Yanomachi, Hachiōji",
+"p": "¥1.300 · R$ 43",
+"h": "10h–17h · fecha segunda",
+"sug": false,
+"chk": true
+},
+{
+"t": "18:30",
+"n": "Curry Bondy — Jimbōchō Honten 🍛",
+"w": "A casa que inventou o \"curry europeu\" no Japão (1973). Caldo cozido por dias, mais escuro e frutado que o curry comum, servido num prato fundo de prata separado do arroz — e o arroz vem coberto de queijo derretido. Antes do prato chegam duas batatas cozidas inteiras com manteiga, de graça. Fica no 2º andar do Kanda Secondhand Book Center, no bairro dos sebos de Tóquio",
+"a": "Kanda-Jimbōchō 2-3, 2F, Chiyoda-ku — 1 min (75 m) da estação Jimbōchō",
+"p": "¥1.500–2.000 · R$ 50–66",
+"h": "11h–22h30 (último pedido 22h) · abre todos os dias",
+"sug": false,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Museu Ghibli",
+"l": "JR Chūō Rapid (direto)",
+"s": "Shinjuku → Mitaka",
+"k": "15 min pela alameda do rio (ou ônibus Gatobus, 5 min, ¥210)",
+"t": "32 min",
+"c": "¥230 · R$ 8"
+},
+{
+"to": "Parque Inokashira",
+"l": "—",
+"s": "—",
+"k": "0–5 min — o museu fica dentro do parque",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Kichijōji (almoço na Harmonica Yokochō)",
+"l": "—",
+"s": "—",
+"k": "12 min atravessando o parque",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Tokyo Fuji Art Museum",
+"l": "JR Chūō + ônibus",
+"s": "Kichijōji → Hachiōji",
+"k": "ônibus da estação, 12 min",
+"t": "42 min",
+"c": "¥680 · R$ 22"
+},
+{
+"to": "Hotel",
+"l": "JR Chūō Rapid",
+"s": "Hachiōji → Shinjuku",
+"k": "8 min",
+"t": "48 min",
+"c": "¥570 · R$ 19"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/Ghibli+Museum+Mitaka/Inokashira+Park/Kichijoji+Station/Tokyo+Fuji+Art+Museum/Curry+Bondy+Jimbocho/Shinjuku+Washington+Hotel+Annex"
+]
+},
+{
+"head": "📍 QUI 14/01 — Asakusa (dia **e** noite) + Kappabashi + Skytree + Akihabara",
+"stops": [
+{
+"t": "08:30",
+"n": "Senso-ji",
+"w": "O templo mais antigo de Tóquio (ano 645). Entra-se pelo Kaminarimon com sua lanterna gigante e percorre-se a Nakamise-dori, rua de comércio que existe há 3 séculos",
+"a": "2-3-1 Asakusa, Taitō-ku",
+"p": "Grátis",
+"h": "Templo 6h–17h · Nakamise 9h–19h",
+"sug": false,
+"chk": false
+},
+{
+"t": "09:30",
+"n": "🏛️ Asakusa Culture Tourist Information Center (浅草文化観光センター)",
+"w": "Prédio do Kengo Kuma, bem em frente ao Kaminarimon — oito casinhas de madeira empilhadas uma sobre a outra, cada \"telhado\" virando o teto do andar de baixo. Aberto em 2012. 🔭 No 8º andar há um terraço mirante GRATUITO, com Senso-ji, a Nakamise inteira, o Skytree e o prédio da Asahi no mesmo enquadramento. No 7º andar, painéis sobre a história de Asakusa e do bairro de Taitō",
+"a": "2-18-9 Kaminarimon, Taitō-ku — 1 min da estação Asakusa (Ginza), saída 2",
+"p": "GRÁTIS",
+"h": "Terraço 9h–22h · balcão e demais andares 9h–20h",
+"sug": false,
+"chk": false
+},
+{
+"t": "10:00",
+"n": "Onigiri de unagi grelhado 🍙",
+"w": "Enguia grelhada no molho kabayaki dentro do bolinho de arroz, feito na hora nas ruelas de comida ao lado da Nakamise",
+"a": "Denbōin-dori / Nakamise",
+"p": "¥500–900 · R$ 17–30",
+"h": "~10h–17h",
+"sug": false,
+"chk": false
+},
+{
+"t": "10:45",
+"n": "Kotokiya Asakusa",
+"w": "conferir endereço e horário",
+"a": "Asakusa",
+"p": "",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "11:15",
+"n": "Gion Duck Noodles Asakusa (祇園 ダックヌードル) 🦆",
+"w": "Ramen de pato, com técnica francesa. Filial da casa de Gion, em Kyoto, que transformou o kamo ramen em prato de peregrinação — o chef-proprietário do grupo Menroku vem da cozinha francesa, e isso aparece: caldo de pato limpo (claro) ou encorpado (cremoso), macarrão fino de centeio alemão feito na casa, peito ou coxa de pato fatiados, e pimenta-de-uva salpicada na borda da tigela. Há também tsukemen de pato com molho de frutas vermelhas ou de tangerina — a assinatura da casa. Sem reservas",
+"a": "2-7-13 Asakusa, Taitō-ku — na rua de comércio entre o Hanayashiki e o Senso-ji, 5 min a pé (166 m) da estação Asakusa",
+"p": "¥1.500–1.900 · R$ 50–63",
+"h": "10h–22h · abre todos os dias",
+"sug": false,
+"chk": true
+},
+{
+"t": "12:15",
+"n": "Kappabashi Street",
+"w": "Rua de 800 m só de utensílios de cozinha profissional: facas artesanais, louça, moldes e as famosas réplicas de comida em plástico. Um dos melhores lugares de souvenir do Japão",
+"a": "Matsugaya, Taitō-ku",
+"p": "Grátis",
+"h": "10h–17h · muitas lojas fecham domingo",
+"sug": false,
+"chk": false
+},
+{
+"t": "13:30",
+"n": "The Sumida Hokusai Museum",
+"w": "Museu dedicado a Hokusai (o da Grande Onda), no bairro onde ele nasceu e viveu. Prédio de alumínio da Kazuyo Sejima. Tem uma reconstrução do ateliê dele em tamanho real",
+"a": "2-7-2 Kamezawa, Sumida-ku",
+"p": "¥400 · R$ 13",
+"h": "9h30–17h30 · fecha segunda",
+"sug": false,
+"chk": false
+},
+{
+"t": "16:15",
+"n": "Tokyo Skytree — da base",
+"w": "A torre mais alta do Japão (634 m), vista de baixo. Vocês decidiram não subir. Deem a volta na base e no Solamachi, o complexo comercial ao pé dela — a torre acende ao pôr do sol e a iluminação muda conforme a estação",
+"a": "1-1-2 Oshiage, Sumida-ku",
+"p": "Grátis",
+"h": "área aberta",
+"sug": false,
+"chk": false
+},
+{
+"t": "16:50",
+"n": "Jukken Bridge (十間橋) 📷",
+"w": "O melhor ângulo gratuito do Skytree — a ponte sobre o rio Kita-Jukken onde a torre inteira se reflete na água. É a foto clássica, e só funciona depois que a iluminação acende. 10 min a pé da base da torre",
+"a": "Sobre o rio Kita-Jukken, Kōtō-ku — 10 min a pé do Skytree",
+"p": "Grátis",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "18:00",
+"n": "Kaiten Sushi Toriton — Skytree Town Solamachi 🍣",
+"w": "Esteira de sushi de Hokkaido, fundada em Kitami, na costa de Okhotsk. Peixe muito acima da média das esteiras, e as postas são grandes. Fica no 6º andar do próprio complexo do Skytree — 10 min a pé de volta da Jukken Bridge",
+"a": "1-1-2 Oshiage, Sumida-ku — Tokyo Skytree Town Solamachi 6F",
+"p": "¥2.500–3.500 · R$ 83–116",
+"h": "fila quase garantida",
+"sug": false,
+"chk": true
+},
+{
+"t": "19:15",
+"n": "🔭 Terraço do Kuma, de novo — agora à noite",
+"w": "Voltem ao 8º andar. O terraço fica aberto até as 22h, e à noite o enquadramento muda por completo: Senso-ji e o pagode iluminados embaixo, o Skytree aceso ao fundo. É de graça, são 2 minutos, e é a melhor foto de Asakusa que vocês vão conseguir",
+"a": "2-18-9 Kaminarimon",
+"p": "Grátis",
+"h": "até 22h",
+"sug": false,
+"chk": false
+},
+{
+"t": "19:30",
+"n": "🌙 Senso-ji iluminado",
+"w": "A volta a Asakusa à noite. O templo, o pagode de 5 andares e o Kaminarimon ficam iluminados até as 23h, e as ruas esvaziam completamente — nada a ver com a multidão da manhã. É a melhor hora para fotografar. O salão principal fecha às 17h, mas o terreno fica aberto",
+"a": "2-3-1 Asakusa",
+"p": "Grátis",
+"h": "Iluminação até 23h",
+"sug": false,
+"chk": true
+},
+{
+"t": "20:30",
+"n": "🌙 Hoppy Street (ホッピー通り)",
+"w": "A rua de izakayas de Asakusa, com mesas na calçada e cortinas de plástico no inverno. O nome vem do hoppy, bebida de malte quase sem álcool dos anos 1940 que se mistura com shochu. Comida barata: moyashi, gyoza, gyūsuji (ensopado de tendão)",
+"a": "2-chōme Asakusa, Taitō-ku",
+"p": "¥2.000–3.000 · R$ 66–99",
+"h": "~12h–23h",
+"sug": false,
+"chk": true
+}
+],
+"legs": [
+{
+"to": "Senso-ji (Asakusa)",
+"l": "Toei Shinjuku + Toei Asakusa",
+"s": "Shinjuku → Bakuro-yokoyama → Asakusa",
+"k": "5 min",
+"t": "35 min",
+"c": "¥280 · R$ 9"
+},
+{
+"to": "🏛️ Centro Cultural de Asakusa (mirante)",
+"l": "—",
+"s": "—",
+"k": "em frente ao Kaminarimon",
+"t": "2 min",
+"c": "grátis a pé"
+},
+{
+"to": "🦆 Gion Duck Noodles (almoço)",
+"l": "—",
+"s": "—",
+"k": "na própria rua do Senso-ji",
+"t": "—",
+"c": "grátis a pé"
+},
+{
+"to": "Kappabashi",
+"l": "—",
+"s": "—",
+"k": "10 min",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Sumida Hokusai Museum",
+"l": "Toei Asakusa",
+"s": "Asakusa → Kuramae/Ryōgoku",
+"k": "10 min",
+"t": "18 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Tokyo Skytree (base e Solamachi)",
+"l": "JR Sōbu + Metrô Hanzōmon",
+"s": "Ryōgoku → Kinshichō → Oshiage",
+"k": "3 min",
+"t": "15 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "📷 Jukken Bridge (ida e volta)",
+"l": "—",
+"s": "—",
+"k": "10 min a pé da base da torre",
+"t": "20 min",
+"c": "grátis a pé"
+},
+{
+"to": "🚶 Asakusa à noite — Sumida River Walk",
+"l": "—",
+"s": "—",
+"k": "~20 min a pé pelo Tokyo Mizumachi e pela passarela sobre o rio",
+"t": "20 min",
+"c": "grátis a pé"
+},
+{
+"to": "Hotel",
+"l": "Toei Asakusa + Toei Shinjuku",
+"s": "Asakusa → Bakuro-yokoyama → Shinjuku",
+"k": "8 min",
+"t": "35 min",
+"c": "¥280 · R$ 9"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Shinjuku+Washington+Hotel+Annex/Senso-ji/Asakusa+Culture+Tourist+Information+Center/Gion+Duck+Noodles+Asakusa/Kappabashi+Street/Sumida+Hokusai+Museum/Tokyo+Skytree/Jukken+Bridge+Tokyo/Tokyo+Solamachi/Tokyo+Mizumachi/Sumida+River+Walk/Senso-ji/Hoppy+Street"
+]
+},
+{
+"head": "📍 SEX 15/01 (tarde) — Lawson + Chureito + rua retrô",
+"stops": [
+{
+"t": "~12:40",
+"n": "Chegada em Kawaguchiko",
+"w": "Armário da estação para as malas, ou shuttle ao hotel para o check-in",
+"a": "Estação Kawaguchiko",
+"p": "armário ~¥700 · R$ 23",
+"h": "—",
+"sug": false,
+"chk": false
+},
+{
+"t": "13:00",
+"n": "📸 Lawson do Fuji",
+"w": "A loja de conveniência com o Fuji atrás que virou fenômeno. Em frente à estação, 2 min a pé. A cortina preta saiu em ago/2024",
+"a": "ローソン河口湖駅前店 · 船津3495-2",
+"p": "Grátis",
+"h": "24h · há segurança no local",
+"sug": true,
+"chk": false
+},
+{
+"t": "13:30",
+"n": "Fujikyu Railway até Shimoyoshida",
+"w": "—",
+"a": "—",
+"p": "¥300 · R$ 10",
+"h": "~15 min",
+"sug": false,
+"chk": false
+},
+{
+"t": "14:00",
+"n": "Chureito Pagoda",
+"w": "Pagode de 5 andares no alto de 398 degraus, com o Fuji atrás. A vista mais reproduzida do Japão. Em janeiro, sem neblina",
+"a": "Arakurayama Sengen Park, Fujiyoshida",
+"p": "Grátis",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:30",
+"n": "Fujiyoshida Retro Shopping Street",
+"w": "A rua Honchō-dōri, com fachadas dos anos 1950–70 e o Fuji enquadrado no fim da rua. Sai da estação Shimoyoshida",
+"a": "Honchō, Fujiyoshida",
+"p": "Grátis",
+"h": "24h (lojas ~10h–18h)",
+"sug": false,
+"chk": false
+},
+{
+"t": "16:50",
+"n": "🌇 pôr do sol",
+"w": "A hora da foto na Honchō-dōri",
+"a": "—",
+"p": "—",
+"h": "—",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:30",
+"n": "Trem de volta + shuttle ao hotel",
+"w": "—",
+"a": "—",
+"p": "¥300 · R$ 10",
+"h": "~40 min",
+"sug": false,
+"chk": false
+},
+{
+"t": "19:00",
+"n": "Onsen + jantar",
+"w": "Onsen público do hotel, com vista. Confirmem o jantar na reserva — as unidades têm cozinha, então comprar no konbini de Kawaguchiko também resolve",
+"a": "—",
+"p": "",
+"h": "—",
+"sug": false,
+"chk": true
+}
+],
+"legs": [
+{
+"to": "Kawaguchiko (chegada)",
+"l": "Ônibus expresso do Busta Shinjuku",
+"s": "Shinjuku → 河口湖駅 Kawaguchiko (3ª parada)",
+"k": "—",
+"t": "1h35 (margem: 2h15)",
+"c": "¥2.200 · R$ 73"
+},
+{
+"to": "📸 Lawson do Fuji",
+"l": "—",
+"s": "—",
+"k": "2 min a pé da estação",
+"t": "2 min",
+"c": "grátis"
+},
+{
+"to": "Chureito Pagoda",
+"l": "Fujikyu Railway",
+"s": "Kawaguchiko → Shimoyoshida",
+"k": "15 min + 398 degraus",
+"t": "30 min",
+"c": "¥300 · R$ 10"
+},
+{
+"to": "Rua retrô (Honchō-dōri)",
+"l": "—",
+"s": "—",
+"k": "sai da estação Shimoyoshida",
+"t": "5 min",
+"c": "grátis"
+},
+{
+"to": "Hotel",
+"l": "Fujikyu Railway + shuttle do hotel",
+"s": "Shimoyoshida → Kawaguchiko → shuttle",
+"k": "—",
+"t": "40 min",
+"c": "¥300 · R$ 10 (shuttle grátis)"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Busta+Shinjuku/Lawson+Kawaguchiko+Ekimae/Shimoyoshida+Station/Chureito+Pagoda/Fujiyoshida+Honcho+Street/Kawaguchiko+Station/The+Gran+Resort+Princess+Fujikawaguchiko"
+]
+},
+{
+"head": "📍 SÁB 16/01 (manhã) — Lago Kawaguchi + saída",
+"stops": [],
+"legs": [
+{
+"to": "Lago Kawaguchiko / Oishi Park (opcional)",
+"l": "Shuttle do hotel + ônibus circular",
+"s": "Hotel → Kawaguchiko → ônibus da linha do lago",
+"k": "—",
+"t": "40 min",
+"c": "¥200 · R$ 7 (shuttle grátis)"
+},
+{
+"to": "Gotemba",
+"l": "Fujikyu Bus (linha 河口湖線)",
+"s": "Kawaguchiko → Gotemba 〔富士山口〕",
+"k": "—",
+"t": "70–90 min",
+"c": "¥1.750 · R$ 58"
+},
+{
+"to": "仙石高原 Sengokukōgen",
+"l": "Odakyu Highway Bus (Shinjuku–Gotemba–Hakone)",
+"s": "Gotemba 〔箱根乙女口〕 → 仙石高原 (1 parada depois de Sengoku)",
+"k": "10 min de travessia em Gotemba + 5 min até o hotel",
+"t": "~25 min",
+"c": "sem dinheiro — só IC/crédito"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/The+Gran+Resort+Princess+Fujikawaguchiko/Kawaguchiko+Station/Lake+Kawaguchi/Oishi+Park+Kawaguchiko/Kawaguchiko+Station/Hakone+Yumoto+Station"
+]
+},
+{
+"head": "📍 SÁB 16/01 (tarde) — Chegada em Hakone",
+"stops": [],
+"legs": [
+{
+"to": "Hotel (chegada)",
+"l": "Fujikyu Bus + Odakyu Highway Bus",
+"s": "Kawaguchiko → Gotemba (baldeação) → 仙石高原",
+"k": "5 min",
+"t": "~2h45",
+"c": "¥1.750 +"
+},
+{
+"to": "Campo de susuki (Sengokuhara)",
+"l": "—",
+"s": "—",
+"k": "3 min a pé do hotel",
+"t": "3 min",
+"c": "grátis"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Kawaguchiko+Station/Gotemba+Station/Sengokukogen+Bus+Stop+Hakone/Rakuten+STAY+Hakone+Susukigahara"
+]
+},
+{
+"head": "📍 DOM 17/01 — Circuito de Hakone *(invertido)*",
+"stops": [],
+"legs": [
+{
+"to": "Lago Ashi",
+"l": "Ônibus Hakone Tozan (linha Tōgendai)",
+"s": "仙石高原 → Tōgendai",
+"k": "",
+"t": "6 min",
+"c": "passe"
+},
+{
+"to": "Moto-Hakone",
+"l": "Barco pirata",
+"s": "Tōgendai → Moto-Hakone",
+"k": "",
+"t": "30 min",
+"c": "passe"
+},
+{
+"to": "Santuário de Hakone",
+"l": "—",
+"s": "10 min a pé do porto",
+"k": "",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Amazake Chaya",
+"l": "Ônibus Hakone Tozan",
+"s": "Moto-Hakone → Amazake-chaya (para na porta)",
+"k": "",
+"t": "15 min",
+"c": "passe"
+},
+{
+"to": "Open-Air Museum",
+"l": "Ônibus + Hakone Tozan (trem de montanha)",
+"s": "Amazake-chaya → Hakone-Yumoto → Chōkoku-no-Mori",
+"k": "",
+"t": "50 min",
+"c": "passe"
+},
+{
+"to": "Ōwakudani",
+"l": "Funicular + teleférico",
+"s": "Chōkoku-no-Mori → Gora → Sōunzan → Ōwakudani",
+"k": "",
+"t": "30 min",
+"c": "passe"
+},
+{
+"to": "Hotel",
+"l": "Teleférico + ônibus",
+"s": "Ōwakudani → Tōgendai → 仙石高原",
+"k": "",
+"t": "~25 min",
+"c": "passe"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Rakuten+STAY+Hakone+Susukigahara/Lake+Ashi+Togendai/Hakone+Shrine/Owakudani/Sounzan+Station/Gora+Station/Hakone+Open-Air+Museum/Rakuten+STAY+Hakone+Susukigahara"
+]
+},
+{
+"head": "📍 SEG 18/01 — Pola Museum + saída para Kyoto",
+"stops": [
+{
+"t": "09:00",
+"n": "Pola Museum of Art",
+"w": "Museu enterrado na floresta (só 8 m acima do solo, para não agredir a paisagem do parque nacional). Maior acervo privado de impressionistas do Japão: Monet, Renoir, Picasso, Van Gogh, mais uma trilha de esculturas na mata",
+"a": "1285 Kozukayama, Sengokuhara",
+"p": "¥2.200 · R$ 73",
+"h": "9h–17h · abre todos os dias",
+"sug": false,
+"chk": true
+}
+],
+"legs": [
+{
+"to": "Pola Museum",
+"l": "Ônibus Hakone Tozan",
+"s": "Sengokuhara → Pola Bijutsukan",
+"k": "",
+"t": "8 min",
+"c": "passe"
+},
+{
+"to": "Hotel (pegar malas, check-out)",
+"l": "Mesmo ônibus",
+"s": "volta a Sengokuhara",
+"k": "",
+"t": "8 min",
+"c": "passe"
+},
+{
+"to": "Odawara",
+"l": "Ônibus Hakone Tozan direto",
+"s": "Sengokuhara → Odawara",
+"k": "",
+"t": "~1h",
+"c": "passe"
+},
+{
+"to": "Kyoto",
+"l": "Tokaido Shinkansen (Hikari)",
+"s": "Odawara → Kyoto",
+"k": "",
+"t": "~2h",
+"c": "¥12.100 · R$ 399"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Rakuten+STAY+Hakone+Susukigahara/Pola+Museum+of+Art/Odawara+Station/Kyoto+Station/The+Royal+Park+Canvas+Kyoto+Nijo"
+]
+},
+{
+"head": "📍 SEG 18/01 (noite) — Chegada + Gion",
+"stops": [],
+"legs": [
+{
+"to": "Hotel",
+"l": "JR Sagano/San-in",
+"s": "Kyoto → Nijō (2 estações)",
+"k": "5 min",
+"t": "15 min",
+"c": "¥190 · R$ 6"
+},
+{
+"to": "Gion (noite)",
+"l": "Metrô Tozai",
+"s": "Nijō → Sanjō-Keihan",
+"k": "5 min",
+"t": "20 min",
+"c": "¥260 · R$ 9"
+},
+{
+"to": "Hotel",
+"l": "Metrô Tozai",
+"s": "Sanjō-Keihan → Nijō",
+"k": "5 min",
+"t": "20 min",
+"c": "¥260 · R$ 9"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Kyoto+Station/The+Royal+Park+Canvas+Kyoto+Nijo/Gion+Hanamikoji/Yasaka+Shrine/The+Royal+Park+Canvas+Kyoto+Nijo"
+]
+},
+{
+"head": "📍 TER 19/01 — **Nara** (bate-volta)",
+"stops": [
+{
+"t": "09:30",
+"n": "Kōfuku-ji",
+"w": "Fica no caminho da estação para o parque, sem desvio. O pagode de 5 andares (50 m, o segundo mais alto do Japão) é o cartão-postal de Nara. Os primeiros veados já aparecem aqui",
+"a": "",
+"p": "Terreno grátis · salas internas ¥500 · R$ 17",
+"h": "9h–17h",
+"sug": true,
+"chk": false
+},
+{
+"t": "10:00",
+"n": "Parque de Nara 🦌",
+"w": "500 hectares com ~1.200 veados sika soltos, considerados mensageiros divinos e protegidos por lei há séculos. Eles fazem reverência pedindo biscoito — e continuam fazendo até você entregar",
+"a": "",
+"p": "Grátis · biscoitos (shika senbei) ¥200 · R$ 7",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "10:30",
+"n": "Tōdai-ji",
+"w": "Abriga o Grande Buda de bronze de 15 m (752 d.C.). O Daibutsuden foi por muito tempo o maior prédio de madeira do mundo. Tem um pilar com um furo do tamanho da narina do Buda — quem passa por ele dá sorte",
+"a": "",
+"p": "¥800 · R$ 26",
+"h": "7h30–17h30",
+"sug": false,
+"chk": false
+},
+{
+"t": "12:30",
+"n": "Isuien Garden",
+"w": "Jardim do séc. XVII com \"cenário emprestado\" — o portão do Tōdai-ji e as montanhas são incorporados à composição. Casa de chá dentro",
+"a": "",
+"p": "¥1.200 · R$ 40",
+"h": "9h30–16h30 · fecha terça",
+"sug": true,
+"chk": false
+},
+{
+"t": "14:00",
+"n": "Kasuga Taisha",
+"w": "Santuário do ano 768 com 3 mil lanternas de pedra e bronze doadas por fiéis ao longo de 1.200 anos. As de bronze ficam penduradas no corredor interno. O caminho de acesso, pela floresta com lanternas de pedra cobertas de musgo, é a melhor parte",
+"a": "",
+"p": "Terreno grátis · interior ¥500 · R$ 17",
+"h": "6h30–17h30",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:30",
+"n": "Naramachi",
+"w": "O antigo bairro de comerciantes, com casas de madeira estreitas e fundas (machiya) dos séculos XVII–XIX, hoje cafés e lojinhas de artesanato. Fica entre o parque e a estação — vocês voltam por ele sem desvio",
+"a": "",
+"p": "Grátis · Naramachi Koshi-no-ie (casa-museu) grátis",
+"h": "Lojas ~10h–18h",
+"sug": true,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Nara",
+"l": "JR San-in + JR Nara (Miyakoji Rapid)",
+"s": "Nijō → Kyoto → Nara",
+"k": "5 min até Kōfuku-ji",
+"t": "1h",
+"c": "¥950 · R$ 31"
+},
+{
+"to": "Kōfuku-ji · Parque · Tōdai-ji · Isuien · Kasuga · Naramachi",
+"l": "—",
+"s": "—",
+"k": "tudo a pé, 10–20 min entre eles",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Hotel",
+"l": "JR Nara + JR San-in",
+"s": "Nara → Kyoto → Nijō",
+"k": "5 min",
+"t": "1h",
+"c": "¥950 · R$ 31"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/The+Royal+Park+Canvas+Kyoto+Nijo/Nara+Park/Todai-ji/Kasuga+Taisha/Nara+Station/The+Royal+Park+Canvas+Kyoto+Nijo"
+]
+},
+{
+"head": "📍 QUA 20/01 — **Miyama** (dia inteiro)",
+"stops": [],
+"legs": [
+{
+"to": "Miyama",
+"l": "JR San-in (direto do hotel) + ônibus Nantan",
+"s": "Nijō → Hiyoshi → ônibus até Kitamura",
+"k": "5 min",
+"t": "1h50",
+"c": "¥1.490 · R$ 49"
+},
+{
+"to": "Hotel",
+"l": "mesmo caminho de volta",
+"s": "Kitamura → Hiyoshi → Nijō",
+"k": "5 min",
+"t": "1h50",
+"c": "¥1.490 · R$ 49"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/The+Royal+Park+Canvas+Kyoto+Nijo/Miyama+Kayabuki+no+Sato/The+Royal+Park+Canvas+Kyoto+Nijo"
+]
+},
+{
+"head": "📍 QUI 21/01 — Oyamazaki + centro histórico de Kyoto",
+"stops": [
+{
+"t": "07:00",
+"n": "Fushimi Inari Taisha",
+"w": "Santuário com ~10 mil torii vermelhos formando túneis que sobem 4 km pela montanha, cada um doado por uma empresa. Dedicado a Inari, divindade do arroz e dos negócios",
+"a": "68 Fukakusa Yabunouchichō, Fushimi-ku",
+"p": "Grátis",
+"h": "24h · vá às 7h, depois das 9h é multidão",
+"sug": true,
+"chk": false
+},
+{
+"t": "10:00",
+"n": "Asahi Beer Oyamazaki Villa Museum of Art",
+"w": "Villa inglesa de 1912 de um empresário, transformada em museu. O anexo subterrâneo de Tadao Ando — um cilindro de concreto enterrado — guarda Nenúfares de Monet. Cerâmica mingei no prédio antigo",
+"a": "5-3 Zenihara, Ōyamazaki-chō",
+"p": "¥1.000–1.500 · R$ 33–50",
+"h": "10h–17h · fecha segunda",
+"sug": false,
+"chk": true
+},
+{
+"t": "13:00",
+"n": "Nishiki Market",
+"w": "\"A cozinha de Kyoto\" — 400 m de mercado coberto com 130 barracas de picles, tofu, wagashi e frutos do mar em espeto",
+"a": "Nishikikōji-dōri, Nakagyō-ku",
+"p": "Grátis",
+"h": "9h–18h",
+"sug": true,
+"chk": false
+},
+{
+"t": "14:00",
+"n": "Engine Ramen 🍜",
+"w": "conferir endereço e horário",
+"a": "Kyoto",
+"p": "~¥1.200 · R$ 40",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "15:00",
+"n": "Sanjūsangen-dō",
+"w": "Salão de madeira de 120 m de comprimento (o mais longo do Japão) com 1.001 estátuas douradas de Kannon em pé, lado a lado, do séc. XII. É uma das imagens mais impressionantes do país e quase ninguém de fora conhece. Fica a 10 min a pé do Kiyomizu-dera",
+"a": "",
+"p": "¥600 · R$ 20",
+"h": "8h30–17h",
+"sug": true,
+"chk": false
+},
+{
+"t": "16:00",
+"n": "Kiyomizu-dera",
+"w": "Templo do ano 778, com um palco de madeira suspenso a 13 m montado sem um único prego. Vista da cidade inteira. Chegando pela ladeira Sannenzaka, cheia de casas de chá",
+"a": "1-294 Kiyomizu, Higashiyama-ku",
+"p": "¥500 · R$ 17",
+"h": "6h–18h",
+"sug": true,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Fushimi Inari (07h)",
+"l": "JR San-in + JR Nara",
+"s": "Nijō → Kyoto → Inari",
+"k": "2 min",
+"t": "25 min",
+"c": "¥340 · R$ 11"
+},
+{
+"to": "Oyamazaki Villa",
+"l": "JR Nara + JR Kyoto",
+"s": "Inari → Kyoto → Yamazaki",
+"k": "10 min de subida",
+"t": "35 min",
+"c": "¥390 · R$ 13"
+},
+{
+"to": "Nishiki Market",
+"l": "JR Kyoto + Metrô Karasuma",
+"s": "Yamazaki → Kyoto → Shijō",
+"k": "5 min",
+"t": "30 min",
+"c": "¥460 · R$ 15"
+},
+{
+"to": "Sanjūsangen-dō · Kiyomizu-dera",
+"l": "Ônibus municipal 206",
+"s": "Shijō-Kawaramachi → Gojō-zaka",
+"k": "10 min de ladeira",
+"t": "25 min",
+"c": "¥230 · R$ 8"
+},
+{
+"to": "Hotel",
+"l": "Ônibus 206 + Metrô Tozai",
+"s": "Gojō-zaka → Sanjō-Keihan → Nijō",
+"k": "5 min",
+"t": "35 min",
+"c": "¥490 · R$ 16"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/The+Royal+Park+Canvas+Kyoto+Nijo/Fushimi+Inari+Taisha/Asahi+Group+Oyamazaki+Villa+Museum+of+Art/Kinkaku-ji/The+Royal+Park+Canvas+Kyoto+Nijo"
+]
+},
+{
+"head": "📍 SEX 22/01 — Chegada + Minami (Dōtonbori / Shinsaibashi)",
+"stops": [
+{
+"t": "13:00",
+"n": "Hakugintei (白銀亭) 🍛",
+"w": "O curry mais cultuado de Osaka. Casa de balcão aberta em 1998 que serve uma coisa só: curry de carne cozido 3 dias, quase preto, picante e grudento, sobre arroz — com molho inglês e mostarda na mesa para ajustar. Porção única, come-se em 15 min. Só abre de segunda a sexta, no almoço — e 22/01 é a melhor (quase a única) janela do roteiro",
+"a": "Awajimachi 4-4-12, Daido Mezon Osaka Midōsuji 1F, Chūō-ku — 5 min a pé da saída 2 da estação Honmachi",
+"p": "¥1.000–1.500 · R$ 33–50",
+"h": "11h45–15h · seg a sex · fecha sáb, dom e feriado",
+"sug": false,
+"chk": false
+},
+{
+"t": "14:15",
+"n": "Shinsaibashi Parco",
+"w": "Shopping com a loja do Studio Ghibli (Donguri Kyowakoku) e vários andares de lojas de anime e games",
+"a": "1-8-3 Shinsaibashisuji, Chūō-ku",
+"p": "Grátis",
+"h": "10h–20h",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:45",
+"n": "Shinsaibashi-suji",
+"w": "Galeria comercial coberta de 600 m, a principal rua de compras de Osaka",
+"a": "Shinsaibashisuji, Chūō-ku",
+"p": "Grátis",
+"h": "~11h–21h",
+"sug": true,
+"chk": false
+},
+{
+"t": "16:45",
+"n": "Kuromon Ichiba Market",
+"w": "Mercado coberto de 580 m, \"a cozinha de Osaka\". Frutos do mar grelhados na hora, wagyu em espeto, frutas caras e lindas",
+"a": "2-4-1 Nipponbashi, Chūō-ku",
+"p": "Grátis",
+"h": "9h–18h",
+"sug": true,
+"chk": false
+},
+{
+"t": "18:00",
+"n": "Dōtonbori",
+"w": "O canal de neon de Osaka. O letreiro do corredor da Glico (desde 1935) e o caranguejo mecânico gigante do Kani Doraku",
+"a": "Dōtonbori, Chūō-ku",
+"p": "Grátis",
+"h": "24h",
+"sug": true,
+"chk": false
+},
+{
+"t": "19:30",
+"n": "Takoyaki + kushikatsu 🍢",
+"w": "Bolinho de polvo e espetinhos empanados — os dois pratos de rua da cidade. Regra sagrada: não molhe o espeto duas vezes no molho comunitário",
+"a": "Dōtonbori",
+"p": "¥1.000–2.000 · R$ 33–66",
+"h": "—",
+"sug": false,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Hotel (largar as malas)",
+"l": "Metrô Midosuji",
+"s": "Umeda → Namba (4 estações)",
+"k": "6 min",
+"t": "15 min",
+"c": "¥290 · R$ 10"
+},
+{
+"to": "Hakugintei (curry)",
+"l": "Metrô Midosuji",
+"s": "Namba → Honmachi (2 estações) · saída 2",
+"k": "5 min",
+"t": "10 min",
+"c": "¥190 · R$ 6"
+},
+{
+"to": "Shinsaibashi Parco",
+"l": "Metrô Midosuji",
+"s": "Honmachi → Shinsaibashi (1 estação)",
+"k": "3 min",
+"t": "5 min",
+"c": "¥190 · R$ 6 · ou 12 min a pé, grátis"
+},
+{
+"to": "Shinsaibashi-suji · Dōtonbori · Kuromon",
+"l": "—",
+"s": "—",
+"k": "tudo a pé, 5–15 min, descendo até o hotel",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Hotel",
+"l": "—",
+"s": "—",
+"k": "5 min a pé do Kuromon",
+"t": "5 min",
+"c": "grátis"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Osaka+Station/APA+Hotel+Namba+Ekihigashi/Hakugintei+Honmachi/Shinsaibashi+Parco/Shinsaibashi-suji+Shopping+Street/Dotonbori/Kuromon+Ichiba+Market/APA+Hotel+Namba+Ekihigashi"
+]
+},
+{
+"head": "📍 SÁB 23/01 — Katsuō-ji + Kitahama + Castelo",
+"stops": [
+{
+"t": "08:30",
+"n": "Katsuō-ji",
+"w": "Templo do ano 727 nas montanhas de Minoh, conhecido como \"o templo da vitória\". Fiéis deixam bonecos daruma ao cumprir um voto — hoje há dezenas de milhares deles em cada fresta, muro, lanterna e degrau do terreno. É surreal",
+"a": "2914-1 Aomatani, Minoh",
+"p": "¥500 · R$ 17",
+"h": "8h–17h (sáb até 18h)",
+"sug": false,
+"chk": true
+},
+{
+"t": "11:30",
+"n": "Cachoeira de Minoh",
+"w": "Fica na mesma cidade do Katsuō-ji. Queda de 33 m no fim de uma trilha pavimentada de 2,8 km que sobe por um vale de bordos, ao lado do rio. Caminhada fácil, ~45 min por trecho. Na rua da entrada vendem momiji tempura — folhas de bordo fritas em massa doce, o petisco da cidade",
+"a": "",
+"p": "Grátis",
+"h": "24h",
+"sug": true,
+"chk": false
+},
+{
+"t": "14:00",
+"n": "Grenier Patisserie 🍰",
+"w": "Confeitaria em Kitahama, o bairro de arquitetura histórica à beira do rio Tosabori",
+"a": "Kitahama, Chūō-ku",
+"p": "~¥800 · R$ 26",
+"h": "",
+"sug": false,
+"chk": true
+},
+{
+"t": "15:30",
+"n": "Nakanoshima",
+"w": "A ilha fluvial entre dois rios, com a Biblioteca Central (1904) e a Prefeitura Pública (1918) em tijolo — o lado europeu de Osaka. Caminhada de 20 min",
+"a": "Nakanoshima, Kita-ku",
+"p": "Grátis",
+"h": "24h",
+"sug": true,
+"chk": false
+},
+{
+"t": "17:00",
+"n": "Castelo de Osaka",
+"w": "Reconstrução do castelo de Hideyoshi (1583), cercado por fossos ciclópicos e um parque grande. O prédio atual é de concreto, mas as muralhas originais impressionam",
+"a": "1-1 Ōsakajō, Chūō-ku",
+"p": "¥600 · R$ 20 (parque grátis)",
+"h": "9h–17h",
+"sug": true,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Katsuō-ji",
+"l": "Metrô Midosuji + ônibus Hankyu nº 29",
+"s": "Namba → Senri-Chūō (direto) → ônibus até Katsuoji",
+"k": "6 min",
+"t": "1h15",
+"c": "¥1.020 · R$ 34"
+},
+{
+"to": "Cachoeira de Minoh",
+"l": "Ônibus Hankyu",
+"s": "Katsuoji → Minoh",
+"k": "2,8 km de trilha plana",
+"t": "30 min + trilha",
+"c": "¥300 · R$ 10"
+},
+{
+"to": "Kitahama / Grenier",
+"l": "Hankyu + Metrô Sakaisuji",
+"s": "Minoh → Umeda → Kitahama",
+"k": "5 min",
+"t": "45 min",
+"c": "¥600 · R$ 20"
+},
+{
+"to": "(na volta)",
+"l": "Sakaisuji direto",
+"s": "Kitahama → Nippombashi, sem baldeação",
+"k": "—",
+"t": "8 min",
+"c": "¥240 · R$ 8"
+},
+{
+"to": "Nakanoshima · Castelo de Osaka",
+"l": "Metrô Tanimachi",
+"s": "Kitahama → Tanimachi 4-chōme",
+"k": "15 min",
+"t": "20 min",
+"c": "¥190 · R$ 6"
+},
+{
+"to": "Hotel",
+"l": "Metrô Tanimachi + Sennichimae",
+"s": "Tanimachi 4-chōme → Tanimachibashisuji-6 → Nippombashi",
+"k": "5 min",
+"t": "20 min",
+"c": "¥240 · R$ 8"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/APA+Hotel+Namba+Ekihigashi/Katsuoji+Temple/Minoo+Waterfall/Kitahama+Osaka/Nakanoshima+Park/Osaka+Castle/APA+Hotel+Namba+Ekihigashi"
+]
+},
+{
+"head": "📍 DOM 24/01 — Universal Studios Japan ⭐ **COMPRADO**",
+"stops": [],
+"legs": [
+{
+"to": "USJ",
+"l": "Kintetsu Namba/Nara + JR Sakurajima",
+"s": "Kintetsu-Nippombashi → Nishikujō → Universal City",
+"k": "4 min",
+"t": "29 min",
+"c": "¥580 · R$ 19"
+},
+{
+"to": "Hotel",
+"l": "mesmo caminho",
+"s": "Universal City → Nippombashi",
+"k": "4 min",
+"t": "29 min",
+"c": "¥580 · R$ 19"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/APA+Hotel+Namba+Ekihigashi/Kintetsu-Nippombashi+Station/Universal+Studios+Japan"
+]
+},
+{
+"head": "📍 SEG 25/01 — **O dia livre** *(era o dia do USJ)*",
+"stops": [],
+"legs": [
+{
+"to": "🏯 Castelo de Himeji",
+"l": "JR Special Rapid",
+"s": "Osaka → Himeji",
+"k": "15 min pela avenida",
+"t": "1h",
+"c": "¥1.520 · R$ 50"
+},
+{
+"to": "Hotel",
+"l": "JR Special Rapid",
+"s": "Himeji → Osaka",
+"k": "5 min",
+"t": "1h",
+"c": "¥1.520 · R$ 50"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Osaka+Station/Himeji+Castle/Koko-en+Garden/Himeji+Station/Osaka+Station"
+]
+},
+{
+"head": "📍 TER 26/01 (manhã) — Umeda + saída",
+"stops": [],
+"legs": [
+{
+"to": "Umeda Sky Building",
+"l": "Metrô Midosuji",
+"s": "Namba → Umeda (4 estações) + 10 min a pé",
+"k": "",
+"t": "25 min",
+"c": "¥290 · R$ 10"
+},
+{
+"to": "Tóquio",
+"l": "Metrô Midosuji + Tokaido Shinkansen",
+"s": "Umeda → Shin-Osaka → Tokyo",
+"k": "",
+"t": "2h50",
+"c": "¥14.950 · R$ 493"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/APA+Hotel+Namba+Ekihigashi/Umeda+Sky+Building/Grand+Front+Osaka/Shin-Osaka+Station/Tokyo+Station"
+]
+},
+{
+"head": "📍 TER 26/01 (tarde e noite) — Ginza + jantar em Tsukiji",
+"stops": [
+{
+"t": "16:30",
+"n": "Check-in no Park Hotel Tokyo",
+"w": "Ligado direto à estação Shiodome por passagem interna. 🗼 Deem uma olhada na vista do lobby, no 25º andar",
+"a": "Shiodome Media Tower, 1-7-1 Higashi-Shimbashi",
+"p": "—",
+"h": "check-in 15h",
+"sug": false,
+"chk": false
+},
+{
+"t": "17:05",
+"n": "📢 ADMT — Ad Museum Tokyo (アドミュージアム東京)",
+"w": "O único museu do Japão dedicado à publicidade, mantido pela Fundação Yoshida Hideo, da Dentsu. Percorre a propaganda japonesa do período Edo até hoje, com telas de toque para navegar anúncios históricos e uma videoteca de comerciais premiados das últimas três décadas. Tem biblioteca com mais de 200 mil imagens digitalizadas",
+"a": "Caretta Shiodome B1–B2, 1-8-2 Higashi-Shimbashi — o prédio colado ao hotel de vocês. 3 min a pé",
+"p": "GRÁTIS",
+"h": "12h–18h · fecha domingo e segunda (algumas fontes dão 11h–18h30 — confiram no site)",
+"sug": false,
+"chk": true
+},
+{
+"t": "18:05",
+"n": "ggg — ginza graphic gallery (ギンザ・グラフィック・ギャラリー) ✒️",
+"w": "A galeria de design gráfico do Japão. Criada em 1986 pela Dai Nippon Printing, é a única de Ginza dedicada só a design gráfico — já expôs de Paula Scher a toda a geração japonesa do pós-guerra. Faz cerca de 8 exposições por ano, e no mesmo prédio funciona o Graphic Archive Library, com vídeos e as publicações gggBooks",
+"a": "DNP Ginza Bldg. 1F/B1, 7-7-2 Ginza, Chūō-ku — 5 min a pé da saída A2 da estação Ginza",
+"p": "GRÁTIS",
+"h": "11h–19h · sáb até 18h · fecha domingo e feriado e irregularmente entre exposições",
+"sug": false,
+"chk": true
+},
+{
+"t": "19:00",
+"n": "Compras finais em Ginza",
+"w": "Muji Ginza (no próprio prédio, o maior do mundo) · Itoya 2-7-15, papelaria de 12 andares · Uniqlo Ginza 6-9-5, flagship de 12 andares · Onitsuka Tiger",
+"a": "Ginza, Chūō-ku",
+"p": "—",
+"h": "fecham às 20h",
+"sug": false,
+"chk": true
+},
+{
+"t": "19:30",
+"n": "Tsukiji Tama Sushi — Tsukiji Honten (築地玉寿司 築地本店) 🍣",
+"w": "A matriz, aberta em 1924, da rede de sushi de Tsukiji. Balcão tradicional de edomae — o sushi de Tóquio, com peixe curado ou marinado em vez de só cru. É a casa que criou o chirashi em caixa de madeira servido no mercado. Diferente de uma esteira: o chef monta na frente de vocês, peça a peça",
+"a": "1-9-4 Tsukiji, Chūō-ku — 1 min da estação Tsukiji (Metrô Hibiya) e ~10 min a pé de uma base em Ginza",
+"p": "Jantar ¥4.000–6.000 · R$ 132–198 (almoço sai ~¥900 · R$ 30)",
+"h": "11h–15h / 17h–22h (último pedido 21h30)",
+"sug": false,
+"chk": true
+}
+],
+"legs": [
+{
+"to": "Park Hotel Tokyo",
+"l": "JR Yamanote",
+"s": "Tokyo → Shimbashi (1 parada)",
+"k": "7 min pela saída Shiodome",
+"t": "10 min",
+"c": "¥150 · R$ 5"
+},
+{
+"to": "📢 ADMT",
+"l": "—",
+"s": "—",
+"k": "3 min a pé — é o prédio colado ao hotel",
+"t": "3 min",
+"c": "grátis a pé"
+},
+{
+"to": "✒️ ggg (Ginza)",
+"l": "—",
+"s": "—",
+"k": "12 min a pé do ADMT",
+"t": "12 min",
+"c": "grátis a pé"
+},
+{
+"to": "Compras finais em Ginza (Itoya, Uniqlo, Onitsuka, Muji)",
+"l": "—",
+"s": "—",
+"k": "tudo a pé, 5 min do ggg",
+"t": "—",
+"c": "—"
+},
+{
+"to": "🍣 Tsukiji Tama Sushi (jantar)",
+"l": "—",
+"s": "—",
+"k": "~12 min a pé de Ginza (ou Metrô Hibiya: Ginza → Tsukiji, 2 min, ¥180 · R$ 6)",
+"t": "12 min",
+"c": "grátis a pé"
+},
+{
+"to": "Hotel",
+"l": "Metrô Hibiya",
+"s": "Tsukiji → Higashi-Ginza + Toei Asakusa até Shimbashi (ou 15 min a pé)",
+"k": "—",
+"t": "12 min",
+"c": "¥180 · R$ 6"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Tokyo+Station/Park+Hotel+Tokyo+Shiodome/Ad+Museum+Tokyo+Caretta+Shiodome/Ginza+Graphic+Gallery/Itoya+Ginza/Uniqlo+Ginza/Tsukiji+Tama+Sushi+Honten/Park+Hotel+Tokyo+Shiodome"
+]
+},
+{
+"head": "📍 QUA 27/01 — Minato/Roppongi *(último dia inteiro)*",
+"stops": [
+{
+"t": "07:00",
+"n": "Turret Coffee",
+"w": "Cafeteria minúscula premiada, tocada por um ex-barista da Starbucks Reserve. O nome vem do carrinho \"turret\" do mercado, que fica dentro da loja",
+"a": "2-12-6 Tsukiji, Chūō-ku — ~10 min a pé de uma base em Ginza",
+"p": "~¥600 · R$ 20",
+"h": "7h–18h · fecha domingo",
+"sug": false,
+"chk": true
+},
+{
+"t": "07:30",
+"n": "Tsukiji Outer Market",
+"w": "O mercado externo que sobrou depois que o atacado mudou para Toyosu. Ruas de barracas de sashimi, tamagoyaki, ostras e facas. Meia hora andando pelas barracas antes de sentar no Kurogin",
+"a": "4-16-2 Tsukiji, Chūō-ku",
+"p": "Grátis",
+"h": "~5h–14h · muitas lojas fecham às quartas",
+"sug": false,
+"chk": false
+},
+{
+"t": "08:00",
+"n": "Maguroya Kurogin — Tsukiji Jōgai Honten (まぐろや黒銀) 🐟",
+"w": "Casa especializada só em atum, dentro do mercado externo de Tsukiji (antigo Maguro Okato). Servem donburi de atum por corte: akami (lombo magro) ¥1.500 · chūtoro (meio-gordo) ¥1.800 · sanshoku-don com ōtoro, chūtoro, akami e negitoro ¥2.600 · três tipos de toro ¥3.400. Abre às 8h e não fecha nenhum dia da semana",
+"a": "4 min da estação Tsukiji-shijō (Toei Ōedo) e de Tsukiji (Hibiya) · 7 min de Higashi-Ginza",
+"p": "¥1.500–3.400 · R$ 50–112",
+"h": "Seg–sex 8h–15h · sáb 8h–15h30 · dom 8h–14h · não aceita cartão de crédito — só dinheiro ou PayPay",
+"sug": false,
+"chk": false
+},
+{
+"t": "09:00",
+"n": "Cloud Club Matcha 🍵",
+"w": "Tea stand de matcha, só para levar. Casa pequena de Higashi-Ginza que trabalha matcha e hojicha de grau cerimonial em lattes — o premium matcha latte é o item da casa. Não tem mesa: pede-se no balcão e sai andando. Abre às 9h, e fica no caminho entre Tsukiji e a estação",
+"a": "Ginza 3-14-6, Chūō-ku — 3 min da estação Higashi-Ginza e 7 min a pé do Tsukiji Outer Market",
+"p": "¥810–1.300 · R$ 27–43",
+"h": "9h–16h (último pedido 15h30) · abre todos os dias",
+"sug": false,
+"chk": true
+},
+{
+"t": "09:30",
+"n": "Hie Shrine",
+"w": "Santuário do séc. XV, protetor de Tóquio. Tem um túnel de 90 torii vermelhos subindo a colina — versão em miniatura do Fushimi Inari, e quase vazio",
+"a": "2-10-5 Nagatachō, Chiyoda-ku",
+"p": "Grátis",
+"h": "6h–17h",
+"sug": false,
+"chk": false
+},
+{
+"t": "10:30",
+"n": "The National Art Center",
+"w": "Museu sem acervo permanente — só exposições temporárias, no maior espaço expositivo do Japão. O prédio de Kisho Kurokawa, com fachada ondulada de vidro e cones invertidos no átrio, é a atração em si",
+"a": "7-22-2 Roppongi, Minato-ku",
+"p": "Prédio grátis · exposições ¥1.000–1.800 · R$ 33–59",
+"h": "10h–18h · fecha terça",
+"sug": false,
+"chk": true
+},
+{
+"t": "11:45",
+"n": "The Suntory Museum of Art",
+"w": "Arte decorativa japonesa — laca, vidro, cerâmica e biombos — sob o lema \"beleza na vida cotidiana\". Interior de Kengo Kuma, todo em madeira e washi",
+"a": "Tokyo Midtown Galleria 3F, 9-7-4 Akasaka",
+"p": "~¥1.500 · R$ 50",
+"h": "10h–18h · fecha terça",
+"sug": false,
+"chk": true
+},
+{
+"t": "12:45",
+"n": "21_21 DESIGN SIGHT 🏛️",
+"w": "O museu de design do Japão — o primeiro do país dedicado só a design, criado por Issey Miyake e projetado por Tadao Ando. O prédio é duas chapas de aço dobradas descendo até o chão, com 80% do volume enterrado; o próprio edifício é metade da visita. Não tem acervo permanente: só exposições temáticas que olham o cotidiano pela lente do design",
+"a": "Midtown Garden, Tokyo Midtown, 9-7-6 Akasaka, Minato-ku — 5 min a pé do Suntory, no mesmo complexo · 5 min das estações Roppongi (Ōedo/Hibiya) e Nogizaka (Chiyoda)",
+"p": "¥1.100 · R$ 36",
+"h": "10h–19h (entrada até 18h30) · fecha terça · e nos períodos de montagem entre exposições",
+"sug": false,
+"chk": true
+},
+{
+"t": "13:45",
+"n": "Akasaka Ittenbari (赤坂一点張) 🍜",
+"w": "Ramen de miso de madrugada, no bairro dos políticos. Casa de balcão do estilo miso de Sapporo, com versão apimentada (kara-miso) e o chāhan (arroz frito) como par obrigatório do ramen. O ponto fora da curva: funciona até as 4h da manhã — é onde os assalariados de Akasaka terminam a noite",
+"a": "3-7-9 Akasaka, Minato-ku — Ittenbari Building 1F · 3 min da estação Akasaka-mitsuke (Ginza/Marunouchi), 12 min a pé do Tokyo Midtown",
+"p": "¥1.000–2.000 · R$ 33–66",
+"h": "11h–4h da manhã (último pedido 3h40) · fecha domingo e feriado",
+"sug": false,
+"chk": false
+},
+{
+"t": "15:00",
+"n": "The Mori Art Museum",
+"w": "Arte contemporânea no 53º andar da Roppongi Hills — um dos museus mais altos do mundo. Só exposições temporárias, sempre grandes nomes. O ingresso costuma incluir o mirante Tokyo City View",
+"a": "Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi",
+"p": "~¥2.000 · R$ 66",
+"h": "10h–22h",
+"sug": false,
+"chk": true
+},
+{
+"t": "17:00",
+"n": "Azabudai Hills Sky Lobby",
+"w": "Saguão panorâmico no 33º andar, com a Torre de Tóquio emoldurada de frente. Totalmente gratuito — a melhor vista de graça da cidade",
+"a": "1-3-1 Azabudai, Minato-ku",
+"p": "Grátis",
+"h": "~11h–20h",
+"sug": false,
+"chk": true
+},
+{
+"t": "18:15",
+"n": "Templo Zojo-ji",
+"w": "Templo funerário do clã Tokugawa (1393). O portão Sangedatsumon sobreviveu à guerra. A imagem clássica é o telhado do templo com a Torre de Tóquio iluminada logo atrás",
+"a": "4-7-35 Shibakōen, Minato-ku",
+"p": "Grátis (terreno)",
+"h": "24h",
+"sug": false,
+"chk": false
+},
+{
+"t": "19:30",
+"n": "Jantar de despedida",
+"w": "Voltem a Shiodome e jantem por perto — sem malas e sem relógio, porque o voo só sai às 09:50 de amanhã. O hotel tem restaurantes no 25º andar, com a vista — vale consultar na recepção",
+"a": "—",
+"p": "—",
+"h": "—",
+"sug": true,
+"chk": false
+}
+],
+"legs": [
+{
+"to": "Turret Coffee + Tsukiji Outer Market + 🐟 Maguroya Kurogin",
+"l": "—",
+"s": "—",
+"k": "~15 min a pé do hotel (ou Ōedo: Shiodome → Tsukijishijō, 1 parada, ¥180 · R$ 6) · os três ficam a 5 min um do outro",
+"t": "15 min",
+"c": "—"
+},
+{
+"to": "🍵 Cloud Club Matcha",
+"l": "—",
+"s": "—",
+"k": "7 min a pé do mercado",
+"t": "7 min",
+"c": "grátis a pé"
+},
+{
+"to": "Hie Shrine",
+"l": "Metrô Hibiya + Chiyoda",
+"s": "Higashi-Ginza → Kasumigaseki → Kokkai-gijidōmae",
+"k": "8 min",
+"t": "20 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "National Art Center · Suntory",
+"l": "Metrô Chiyoda + Hibiya",
+"s": "Kokkai-gijidōmae → Roppongi",
+"k": "5 min",
+"t": "15 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "🏛️ 21_21 DESIGN SIGHT",
+"l": "—",
+"s": "—",
+"k": "5 min a pé do Suntory, no mesmo complexo",
+"t": "5 min",
+"c": "grátis a pé"
+},
+{
+"to": "🍜 Akasaka Ittenbari (almoço)",
+"l": "—",
+"s": "—",
+"k": "12 min a pé do Tokyo Midtown",
+"t": "12 min",
+"c": "grátis a pé"
+},
+{
+"to": "Mori Art Museum",
+"l": "—",
+"s": "—",
+"k": "12 min a pé do Ittenbari",
+"t": "12 min",
+"c": "grátis a pé"
+},
+{
+"to": "Azabudai Hills Sky Lobby",
+"l": "—",
+"s": "—",
+"k": "15 min a pé de Roppongi Hills",
+"t": "—",
+"c": "—"
+},
+{
+"to": "Zojo-ji",
+"l": "Metrô Hibiya",
+"s": "Kamiyachō → Onarimon (ou 12 min a pé)",
+"k": "5 min",
+"t": "10 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "Hotel (pegar malas)",
+"l": "Metrô Hibiya",
+"s": "Onarimon/Daimon → Higashi-Ginza",
+"k": "3 min",
+"t": "15 min",
+"c": "¥180 · R$ 6"
+},
+{
+"to": "🏨 Hotel (jantar e dormir)",
+"l": "Metrô Hibiya",
+"s": "Onarimon/Daimon → Higashi-Ginza",
+"k": "3 min",
+"t": "15 min",
+"c": "¥180 · R$ 6"
+}
+],
+"map": [
+"https://www.google.com/maps/dir/Park+Hotel+Tokyo+Shiodome/Turret+Coffee/Tsukiji+Outer+Market/Maguroya+Kurogin+Tsukiji/Cloud+Club+Matcha+Ginza/Hie+Shrine+Tokyo/The+National+Art+Center+Tokyo/Suntory+Museum+of+Art/21_21+DESIGN+SIGHT/Akasaka+Ittenbari/Mori+Art+Museum/Azabudai+Hills/Zojo-ji/Haneda+Airport+Terminal+3"
+]
+},
+{
+"head": "📍 QUI 28/01 — Saída de Haneda",
+"stops": [],
+"legs": [],
+"map": [
+"https://www.google.com/maps/dir/Park+Hotel+Tokyo+Shiodome/Daimon+Station+Tokyo/Haneda+Airport+Terminal+3"
+]
+}
+]
