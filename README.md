@@ -21,7 +21,7 @@ As marcações ficam salvas só no aparelho (sem sincronização entre celulares
 
 O app busca a previsão diária no Open-Meteo (gratuito, sem conta nem chave) ao abrir, para Tóquio, Kawaguchiko, Hakone, Kyoto e Osaka, até 16 dias à frente. Os dias que a previsão cobre substituem os números fixos do `data.py`; os outros continuam como estão. A última previsão fica salva no aparelho, então funciona sem internet.
 
-O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e médias, de manhã e à tarde) e o app mostra a chance de ver o monte em cada dia que a previsão alcança.
+O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e médias, de manhã e à tarde). A tela inicial tem o bloco "Monte Fuji visível?" com os dias de vista do roteiro (09, 15, 16, 17, 18 e 26, definidos em `FJD` no `src.html`), e cada um desses dias mostra um cartão com a chance no horário do ponto de vista. Antes de a previsão alcançar o dia, aparece "Previsão a partir de dd/mm".
 
 ## Outros recursos
 
