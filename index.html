@@ -198,7 +198,7 @@ return`<div class="hero"><div class="hg">${link?`<a class="pic" href="#dia-${d.d
 <a class="wt" href="${esc(X.wurl[d.c])}" target="_blank" rel="noopener" aria-label="Previsão no AccuWeather"><span class="dt"><i>${ic('calendar-days')}</i>${esc(d.wd)}, ${d.d} jan</span><div><span class="tp"><span class="big">${w?esc(w.h)+'°':'–'}<small>${w?esc(w.l)+'°':''}</small></span>${ic(w?w.i:'cloud')}</span><p>${esc(w?w.t:'Sem previsão ainda')}</p></div></a>
 <a class="mt" href="${esc(d.map)}" target="_blank" rel="noopener" aria-label="Abrir a rota do dia no Google Maps">${mini(d.stops.length,+d.d)}<span>Abrir rota</span></a></div>
 ${link?`<a class="hf" href="#dia-${d.d}"><div><h3>${esc(d.title)}</h3><p>${CN[d.c]}${d.sub?', '+esc(d.sub.toLowerCase()):''}</p></div><span class="go">${ic('arrow-up-right')}</span></a>`:''}</div>`}
-const src=c=>`<p class="src">Clima: AccuWeather, consultado em ${esc(wx.updated)}. Acima de 10 dias, vale como tendência.${(!c||c==='fuji'||c==='hakone')&&['15','16','17'].some(d=>W(d)&&W(d).ref)?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
+const src=c=>`<p class="src">Clima: ${wx.om?`Open-Meteo, atualizado em ${esc(wx.om)} para os ${wx.omN} dia${wx.omN>1?'s':''} que a previsão já alcança; os demais seguem o AccuWeather de ${esc(wx.updated)}`:`AccuWeather, consultado em ${esc(wx.updated)}`}. Acima de 7 dias, vale como tendência.${(!c||c==='fuji'||c==='hakone')&&['15','16','17'].some(d=>W(d)&&W(d).ref)?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
 const rowD=d=>`<a class="card row ${live()&&cur()===d?'today':''}" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${CN[d.c]}</small><b>${esc(d.title)}</b></span>${wm(d.d)}</a>`;
 const ckb=c=>`<button class="card ck" role="checkbox" aria-checked="${!!done[c[0]]}" data-t="${c[0]}"><span class="bx">${ic('check')}</span><span><b>${esc(c[3])}</b><small>${esc(c[4])}</small></span><em>${esc(c[5])}</em></button>`;
 const cities=()=>`<div class="scr">${Object.keys(CN).map(c=>`<button class="city" data-c="${c}" aria-pressed="${city===c}"><span class="pic" style="display:block">${art(CS[c])}</span>${CN[c]}</button>`).join('')}</div>`;
@@ -258,10 +258,18 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;sea
 addEventListener('hashchange',()=>go());
 go(1);
 function rw(){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
-/* previsão ao vivo do AccuWeather, via /api/clima no Vercel */
-(async()=>{try{if(!/^https?:$/.test(location.protocol))return;const r=await fetch('/api/clima');if(!r.ok)return;const v=await r.json();if(!v||!v.ok||!v.cities)return;
-const live={};X.days.forEach(d=>{const f=v.cities[d.c]&&v.cities[d.c]['2027-01-'+d.d];if(f&&f.t!==undefined)live[d.d]=f});
-if(!Object.keys(live).length)return;wx={updated:v.updated||wx.updated,days:{...wx.days,...live}};rw()}catch(e){}})();
+/* previsão ao vivo do Open-Meteo (sem chave), guardada no aparelho para usar offline */
+const OM={toquio:[35.69,139.70],fuji:[35.50,138.76],hakone:[35.23,139.02],kyoto:[35.01,135.75],osaka:[34.67,135.50]};
+const wmo=c=>c===0?['sun','Céu limpo']:c<=2?['cloud-sun',c===1?'Predomínio de sol':'Sol entre nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud-fog','Nevoeiro']:c<=57?['cloud-drizzle','Garoa']:c<=67?['cloud-rain',c>=65?'Chuva forte':'Chuva']:c<=77?['cloud-snow','Neve']:c<=82?['cloud-rain','Pancadas de chuva']:c<=86?['cloud-snow','Pancadas de neve']:['cloud-lightning','Trovoadas'];
+function omUse(v){if(!v||!v.days||!Object.keys(v.days).length)return false;wx={updated:wx.updated,days:{...X.wx.days,...v.days},om:v.updated,omN:Object.keys(v.days).length};return true}
+try{omUse(JSON.parse(localStorage.getItem('jp27wx')||'null'))&&rw()}catch(e){}
+(async()=>{try{const C=Object.keys(OM);
+const u='https://api.open-meteo.com/v1/forecast?latitude='+C.map(c=>OM[c][0])+'&longitude='+C.map(c=>OM[c][1])+'&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=16';
+const r=await fetch(u);if(!r.ok)return;let j=await r.json();if(!Array.isArray(j))j=[j];
+const by={};C.forEach((c,k)=>{const d=j[k]&&j[k].daily;if(!d)return;by[c]={};d.time.forEach((t,n)=>{if(d.temperature_2m_max[n]==null)return;const[i,tx]=wmo(d.weather_code[n]);by[c][t]={h:Math.round(d.temperature_2m_max[n]),l:Math.round(d.temperature_2m_min[n]),i,t:tx}})});
+const days={};X.days.forEach(d=>{const f=by[d.c]&&by[d.c]['2027-01-'+d.d];if(f)days[d.d]=f});
+const v={updated:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' às'),days};
+if(!Object.keys(days).length)return;try{localStorage.setItem('jp27wx',JSON.stringify(v))}catch(e){}omUse(v);rw()}catch(e){}})();
 (async()=>{try{if(!window.claude)return;db=await claude.use('db');if(!db)return;
 db.collection('checks').onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)){synced=true;syn()}s.docs.forEach(d=>{if(!busy[d.id])done[d.id]=!!d.data().done});save();paint()},()=>{});
 db.doc('weather/latest').onSnapshot(s=>{if(!s.exists)return;const v=s.data();if(!v||!v.days)return;wx={updated:v.updated||wx.updated,days:{...wx.days,...v.days}};rw()},()=>{});

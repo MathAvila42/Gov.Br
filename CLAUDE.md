@@ -16,11 +16,11 @@ Abra `index.html` no navegador.
 ## Regras
 - Preços em ienes e reais (¥1.000 = R$ 33). Não mostrar valores do que já foi pago.
 - Separar linha de trem e estação. Todo dia sai do hotel e volta a ele, com link de rota no Google Maps.
-- Clima: AccuWeather, com data da consulta. Nunca inventar dia sem previsão.
+- Clima: Open-Meteo ao vivo (até 16 dias) sobre os valores fixos do AccuWeather em `data.py`, sempre com data da consulta. Nunca inventar dia sem previsão.
 - Não incluir números de reserva.
 
 ## Clima ao vivo
-`api/clima.js` (função do Vercel) busca o AccuWeather com `ACCUWEATHER_API_KEY` e o app sobrepõe os dias cobertos. Ver README.
+O app chama `api.open-meteo.com` direto do navegador (sem chave) e sobrepõe os dias cobertos. Ver README.
 
 ## Sincronização
 As marcações usam `claude.use('db')`, que só existe quando a página roda como artifact do Claude.

@@ -19,9 +19,4 @@ As marcações ficam salvas no `localStorage` do aparelho (fora do Claude não h
 
 ## Previsão do tempo automática
 
-`api/clima.js` é uma função do Vercel (`/api/clima`) que busca a previsão diária do AccuWeather para Tóquio, Kawaguchiko, Hakone, Kyoto e Osaka. O app chama essa função ao abrir e troca os números fixos pelos da previsão nos dias da viagem que ela cobrir. Os outros dias continuam com os valores do `data.py`.
-
-- Variável obrigatória no Vercel: `ACCUWEATHER_API_KEY` (chave de developer.accuweather.com)
-- Opcional: `ACCUWEATHER_DAYS` = `5` (plano gratuito, padrão), `10` ou `15` (planos pagos)
-- A resposta fica 6h em cache: são até 5 consultas a cada 6h, abaixo do limite de 50/dia do plano gratuito
-- Sem chave, ou se o AccuWeather falhar, o app mostra os valores fixos como antes
+O app busca a previsão diária no Open-Meteo (gratuito, sem conta nem chave) ao abrir, para Tóquio, Kawaguchiko, Hakone, Kyoto e Osaka, até 16 dias à frente. Os dias que a previsão cobre substituem os números fixos do `data.py`; os outros continuam como estão. A última previsão fica salva no aparelho, então funciona sem internet.
