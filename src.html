@@ -117,12 +117,24 @@ nav a[aria-current]{background:var(--or);color:#fff;padding:0 18px 0 15px}nav a[
 [hidden]{display:none!important}
 @media(min-width:620px){.hg{height:400px}.wt .big{font-size:48px}.hs{display:grid;grid-template-columns:1fr 1fr;gap:9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.sheet{position:fixed;inset:0;z-index:50;background:var(--card);overflow:auto;padding:max(18px,env(safe-area-inset-top)) 22px 28px}
+.sheet .x{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.sheet .ph{font-size:30px;font-weight:500;line-height:1.3;margin:52px 0 4px}.sheet .pt{color:var(--mut);font-size:15px;margin-bottom:26px}
+.sheet .jn{font-size:34px;font-weight:600;line-height:1.25;letter-spacing:0}.sheet .ja{font-size:26px;line-height:1.45;margin-top:12px;letter-spacing:0}
+.sheet .tel{display:inline-flex;margin-top:16px;font-size:24px;color:var(--ort);font-weight:500;font-variant-numeric:tabular-nums}
+.sheet .ro{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}.sheet .ro b{color:var(--ink);font-weight:500;display:block}
+.sheet .btn{margin-top:18px}
+.lks{display:flex;flex-wrap:wrap;gap:0 18px}button.lk{padding:0}
+.stop.next details{outline:2px solid var(--or2)}.bd.now{background:var(--or);color:#fff}
+.note.fj .ic{color:var(--ort)}.note.fj b{font-weight:500}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:26px;background:var(--card);box-shadow:var(--sh);font-weight:500;margin-top:10px;width:100%;color:var(--ink)}
 </style>
 </head>
 <body>
 <main id="app" tabindex="-1" style="outline:0"></main>
 <nav id="nav" aria-label="Seções"></nav>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="sheet" id="taxi" role="dialog" aria-modal="true" aria-label="Mostrar ao motorista" hidden></div>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 const X=JSON.parse(document.getElementById('data').textContent);
@@ -175,7 +187,8 @@ function mini(n,seed){let r=seed*97+13;const R=()=>(r=(r*73+41)%997)/997;const k
 return`<svg class="m" viewBox="0 0 160 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="var(--mapl)" stroke-width="7" fill="none"><path d="M-10 30L170 62M-10 92L170 118M30-10L18 180M82-10L74 180M130-10L126 180"/><path stroke-width="4" d="M-10 60L170 90M54-10L46 180M106-10L100 180M-10 140L170 150"/></g><rect x="86" y="70" width="34" height="26" rx="7" fill="var(--park)"/><rect x="26" y="112" width="22" height="20" rx="6" fill="var(--park)"/><path d="${d}" fill="none" stroke="#ee5f24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1].toFixed(0)}" r="${i&&i<k-1?4.5:8}" fill="${i&&i<k-1?'#fff':'#ee5f24'}" stroke="${i&&i<k-1?'#ee5f24':'#fff'}" stroke-width="3"/>`).join('')}</svg>`}
 
 /* ---------- estado ---------- */
-let done={},wx=X.wx,db=null,synced=false,city=null,q='';
+let done={},wx=X.wx,db=null,synced=false,city=null,q='',fx=null;
+try{fx=JSON.parse(localStorage.getItem('jp27fx')||'null')}catch(e){}
 try{done=JSON.parse(localStorage.getItem('jp27')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('jp27',JSON.stringify(done))}catch(e){}};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
@@ -190,8 +203,16 @@ const cnt=d=>`${d.stops.filter((s,i)=>done[`v${d.d}-${i}`]).length}/${d.stops.le
 const day0=t=>new Date(t.getFullYear(),t.getMonth(),t.getDate());
 const now=()=>day0(new Date());
 const dif=()=>Math.round((new Date(2027,0,8)-now())/864e5);
-const cur=()=>{const n=dif();return n>0?X.days[0]:n>=-20?X.days[-n]:X.days[20]};
-const live=()=>dif()<=0&&dif()>=-20;
+const jst=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,min:+g('hour')*60+ +g('minute')}};
+const td=()=>X.days.find(d=>'2027-01-'+d.d===jst().date);
+const cur=()=>td()||(dif()>0?X.days[0]:X.days[20]);
+const live=()=>!!td();
+const tm=t=>{const m=/^(\d{1,2}):(\d\d)/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+/* parada de agora e a próxima, só no dia de hoje */
+function nowNext(d){if(td()!==d)return{};const n=jst().min;let a=-1,b=-1;d.stops.forEach((s,i)=>{const t=tm(s.t);if(t==null)return;if(t<=n)a=i;else if(b<0)b=i});if(a>=0&&done[`v${d.d}-${a}`])a=-1;return{a,b}}
+/* hotel de cada parada ou dia */
+const HK=['Washington','Gran Resort','Rakuten STAY','Royal Park','APA','Park Hotel'];
+const hotelOf=(d,s)=>{const t=s?s.n+' '+s.a:'';let i=s?HK.findIndex(k=>t.includes(k)):-1;if(i<0){const n=+d.d;i=X.hotels.findIndex(h=>{const[a,b]=h[0].split('/')[0].split('–').map(Number);return n>=a&&n<b});if(i<0)i=X.hotels.length-1}return i};
 const pd=s=>{const [d,m]=s.split('/').map(Number);return new Date(m===12?2026:2027,m-1,d)};
 const due=()=>X.ck.some(c=>c[2]&&!done[c[0]]&&(pd(c[2])-now())/864e5<=3);
 const W=d=>wx.days[d];
@@ -203,6 +224,8 @@ return`<div class="hero"><div class="hg">${link?`<a class="pic" href="#dia-${d.d
 <a class="wt" href="${esc(X.wurl[d.c])}" target="_blank" rel="noopener" aria-label="Previsão no AccuWeather"><span class="dt"><i>${ic('calendar-days')}</i>${esc(d.wd)}, ${d.d} jan</span><div><span class="tp"><span class="big">${w?esc(w.h)+'°':'–'}<small>${w?esc(w.l)+'°':''}</small></span>${ic(w?w.i:'cloud')}</span><p>${esc(w?w.t:'Sem previsão ainda')}</p></div></a>
 <a class="mt" href="${esc(d.map)}" target="_blank" rel="noopener" aria-label="Abrir a rota do dia no Google Maps">${mini(d.stops.length,+d.d)}<span>Abrir rota</span></a></div>
 ${link?`<a class="hf" href="#dia-${d.d}"><div><h3>${esc(d.title)}</h3><p>${CN[d.c]}${d.sub?', '+esc(d.sub.toLowerCase()):''}</p></div><span class="go">${ic('arrow-up-right')}</span></a>`:''}</div>`}
+const FJ=v=>v<=25?'boa chance':v<=55?'talvez':'difícil';
+const fuji=d=>{const f=wx.fj&&wx.fj['2027-01-'+d.d];if(!f)return'';return`<div class="note fj">${ic('mountain-snow')}<p><b>Monte Fuji: ${FJ(f.m)} de manhã, ${FJ(f.a)} à tarde.</b> Nuvens na altura do monte: ${f.m}% de manhã e ${f.a}% à tarde (Open-Meteo, ${esc(wx.om)}). Mais fácil de ver cedo, de Kawaguchiko, Hakone, dos mirantes de Tóquio e do Shinkansen (janela E).</p></div>`};
 const src=c=>`<p class="src">Clima: ${wx.om?`Open-Meteo, atualizado em ${esc(wx.om)} para os ${wx.omN} dia${wx.omN>1?'s':''} que a previsão já alcança; os demais seguem o AccuWeather de ${esc(wx.updated)}`:`AccuWeather, consultado em ${esc(wx.updated)}`}. Acima de 7 dias, vale como tendência.${(!c||c==='fuji'||c==='hakone')&&['15','16','17'].some(d=>W(d)&&W(d).ref)?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
 const rowD=d=>`<a class="card row ${live()&&cur()===d?'today':''}" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${CN[d.c]}</small><b>${esc(d.title)}</b></span>${wm(d.d)}</a>`;
 const ckb=c=>`<button class="card ck" role="checkbox" aria-checked="${!!done[c[0]]}" data-t="${c[0]}"><span class="bx">${ic('check')}</span><span><b>${esc(c[3])}</b><small>${esc(c[4])}</small></span><em>${esc(c[5])}</em></button>`;
@@ -216,25 +239,25 @@ return`<header class="top"><span class="ava">${art('fuji')}</span><div><b>Matheu
 <h1>${h} 🧳</h1>
 <div class="srch">${ic('search')}<input id="q" type="search" placeholder="Buscar lugar ou prato" aria-label="Buscar no roteiro" value="${esc(q)}" autocomplete="off"><a class="chip" href="#rota">${ic('map-pin')}${CN[d.c]}</a></div>
 <div id="res"></div><div id="home">${cities()}
-<h2>${live()?'Hoje':n>0?'Primeiro dia':'Último dia'}</h2>${hero(d,1)}
+<h2>${live()?'Hoje':n>0?'Primeiro dia':'Último dia'}</h2>${hero(d,1)}${live()?(()=>{const x=nowNext(d),k=x.b>=0?x.b:x.a;return k>=0?`<a class="card row" href="#dia-${d.d}" style="margin-top:10px"><span class="wm">${ic('navigation')}${esc(d.stops[k].t)}</span><span class="tx"><small>${k===x.a?'Agora':'Em seguida'}</small><b>${esc(d.stops[k].n)}</b></span></a>`:''})():''}
 ${nx.length?`<h2>Próximas compras</h2>${nx.map(c=>ckb([c[0],c[1],c[2],c[3],`${c[2]}. ${c[4]}`,c[5]])).join('')}`:''}
 <h2>Dia a dia</h2><div class="scr">${X.days.map(x=>`<a class="mini" href="#dia-${x.d}"><span class="pic" style="display:block">${art(x.sc)}${W(x.d)?`<span class="tag">${ic(W(x.d).i)}${esc(W(x.d).h)}°</span>`:''}</span><small>${esc(x.wd)}, ${x.d} jan</small><b>${esc(x.title)}</b></a>`).join('')}</div>${src()}</div>`},
 dias(){const L=X.days.filter(d=>!city||d.c===city);return`<div class="vh"><h1>Dia a dia</h1></div>${cities()}<div style="height:16px"></div>${L.map(rowD).join('')}${src(city)}`},
 dia(k){const d=byD(k),i=X.days.indexOf(d),p=X.days[i-1],n=X.days[i+1];
 const bd={ok:'Reservado',buy:'A comprar',dec:'Decidir no dia'};const ki={food:'utensils',shop:'shopping-bag',museum:'landmark',see:'camera',trip:'train-front',hotel:'bed-double'};
-const li=x=>/ônibus|bus/i.test(x)?'bus':/a pé/i.test(x)?'footprints':'train-front';
+const li=x=>/ônibus|bus/i.test(x)?'bus':/a pé/i.test(x)?'footprints':'train-front';const nn=nowNext(d);
 return`<div class="vh"><a class="rnd" href="#dias" aria-label="Voltar aos dias">${ic('chevron-left')}</a><span>${WL[d.wd]}, ${+d.d} de janeiro</span></div>
-<div class="dh"><p class="kick">${CN[d.c]}${d.sub?' · '+esc(d.sub):''}</p><h1>${esc(d.title)}</h1></div>${hero(d,0)}<div style="height:12px"></div>
+<div class="dh"><p class="kick">${CN[d.c]}${d.sub?' · '+esc(d.sub):''}</p><h1>${esc(d.title)}</h1></div>${hero(d,0)}<div style="height:12px"></div>${fuji(d)}
 ${d.tips.filter(t=>t[0]==='warn').map(t=>`<div class="note warn">${ic('bell')}<p>${esc(t[1])}</p></div>`).join('')}
-<h2>Programa</h2><ol>${d.stops.map((s,j)=>{const id=`v${d.d}-${j}`,on=!!done[id];return`<li class="stop ${on?'done':''}"><button class="tk" data-t="${id}" aria-pressed="${on}" aria-label="Marcar ${esc(s.n)} como feito">${ic(ki[s.k])}</button><details><summary><span class="l1"><b>${esc(s.t)}</b><span>${esc(s.p)}</span></span><span class="nm" style="display:block">${esc(s.n)}</span>${s.st?`<span class="bd ${s.st}">${bd[s.st]}</span>`:''}${s.sug?'<span class="bd">Sugestão</span>':''}</summary><div class="mor">${s.w?`<p>${esc(s.w)}</p>`:''}<dl>${s.h?`<dt>Horário</dt><dd>${esc(s.h)}</dd>`:''}${s.a?`<dt>Endereço</dt><dd>${esc(s.a)}</dd>`:''}${s.j?`<dt>Em japonês</dt><dd lang="ja">${esc(s.j)}</dd>`:''}${s.chk?'<dt>Atenção</dt><dd>Reconfirmar antes de ir</dd>':''}</dl>${s.k!=='trip'?`<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.j||s.n)+' '+CN[d.c]+' Japan')}" target="_blank" rel="noopener">${ic('map-pin')}Ver no mapa</a>`:''}</div></details></li>`}).join('')}</ol>
+<h2>Programa</h2><ol>${d.stops.map((s,j)=>{const id=`v${d.d}-${j}`,on=!!done[id];return`<li class="stop ${on?'done':''} ${j===nn.a||j===nn.b?'next':''}"><button class="tk" data-t="${id}" aria-pressed="${on}" aria-label="Marcar ${esc(s.n)} como feito">${ic(ki[s.k])}</button><details><summary><span class="l1"><b>${esc(s.t)}</b><span>${esc(s.p)}</span></span><span class="nm" style="display:block">${esc(s.n)}</span>${j===nn.a?'<span class="bd now">Agora</span>':j===nn.b?'<span class="bd now">Em seguida</span>':''}${s.st?`<span class="bd ${s.st}">${bd[s.st]}</span>`:''}${s.sug?'<span class="bd">Sugestão</span>':''}</summary><div class="mor">${s.w?`<p>${esc(s.w)}</p>`:''}<dl>${s.h?`<dt>Horário</dt><dd>${esc(s.h)}</dd>`:''}${s.a?`<dt>Endereço</dt><dd>${esc(s.a)}</dd>`:''}${s.j?`<dt>Em japonês</dt><dd lang="ja">${esc(s.j)}</dd>`:''}${s.chk?'<dt>Atenção</dt><dd>Reconfirmar antes de ir</dd>':''}</dl>${s.k!=='trip'?`<div class="lks"><a class="lk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.j||s.n)+' '+CN[d.c]+' Japan')}" target="_blank" rel="noopener">${ic('map-pin')}Ver no mapa</a>${s.k==='hotel'||s.j||s.a?`<button class="lk" data-taxi="${s.k==='hotel'?'h'+hotelOf(d,s):'s'+d.d+'-'+j}">${ic('car')}Mostrar ao taxista</button>`:''}</div>`:''}</div></details></li>`}).join('')}</ol>
 <h2>Deslocamentos</h2>${d.legs.map(l=>`<div class="card leg"><i>${ic(li(l.l))}</i><b>${esc(l.to)}</b><span class="ln">${esc(l.l)}</span><span class="st">${[l.s,l.l==='A pé'?l.k:l.k&&'a pé: '+l.k,l.t,l.c].filter(Boolean).map(z=>`<span>${esc(z)}</span>`).join('')}</span></div>`).join('')}
-<a class="btn" href="${esc(d.map)}" target="_blank" rel="noopener">${ic('map')}Rota do dia no Google Maps</a>
+<a class="btn" href="${esc(d.map)}" target="_blank" rel="noopener">${ic('map')}Rota do dia no Google Maps</a><button class="btn2" data-taxi="h${hotelOf(d)}">${ic('car')}Endereço do hotel para o taxista</button>
 ${d.tips.some(t=>t[0]==='tip')?`<h2>Bom saber</h2>${d.tips.filter(t=>t[0]==='tip').map(t=>`<div class="note">${ic('check')}<p>${esc(t[1])}</p></div>`).join('')}`:''}
 ${src(d.c)}<div class="pn">${p?`<a class="card" href="#dia-${p.d}"><small>${esc(p.wd)}, ${p.d}</small>${esc(p.title)}</a>`:''}${n?`<a class="card" href="#dia-${n.d}"><small>${esc(n.wd)}, ${n.d}</small>${esc(n.title)}</a>`:''}</div>`},
 rota(){const g=X.geo,Q=g.q,P=['toquio','fuji','hakone','kyoto','osaka'];const lb={toquio:[14,-14,'start'],fuji:[-14,-12,'end'],hakone:[14,26,'start'],kyoto:[14,-10,'start'],osaka:[-14,26,'end']};
 const fl=(a,b,x)=>`<div class="card fl"><div class="r"><div>${a[0]}<small>${a[1]}</small></div><span></span>${ic('plane')}<span></span><div style="text-align:right">${b[0]}<small>${b[1]}</small></div></div><p>${x}</p></div>`;
 return`<div class="vh"><h1>Rota e hotéis</h1></div><div class="card jp"><svg viewBox="0 30 ${g.W} ${g.H-60}" role="img" aria-label="Mapa do percurso: Tóquio, Kawaguchiko, Hakone, Kyoto, Osaka e volta a Tóquio"><path d="${g.d}" fill="var(--park)"/><path d="M${Q.osaka}Q360 440 ${Q.toquio}" fill="none" stroke="#ee5f24" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M${P.map(p=>Q[p]).join('L')}" fill="none" stroke="#ee5f24" stroke-width="5" stroke-linejoin="round"/>${P.map(p=>`<circle cx="${Q[p][0]}" cy="${Q[p][1]}" r="11" fill="#ee5f24" stroke="#fff" stroke-width="4"/><text x="${Q[p][0]+lb[p][0]}" y="${Q[p][1]+lb[p][1]}" text-anchor="${lb[p][2]}" font-size="25" font-weight="500" fill="var(--ink)" stroke="var(--map)" stroke-width="5" paint-order="stroke">${CN[p]}</text>`).join('')}</svg></div>
-<h2>Onde ficamos</h2>${X.hotels.map((h,i)=>`<a class="card hot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h[2]+' '+CN[h[1]])}"><span class="pic">${art(i===0?'shinjuku':CS[h[1]])}</span><span><small>${esc(h[0])} · ${esc(h[5])}</small><b>${esc(h[2])}</b><p>${esc(h[3])}</p><p>${esc(h[4])}</p></span></a>${X.between[i]?`<div class="bt"><i>${ic(X.between[i][0])}</i><span><b>${esc(X.between[i][2])}</b><br>${esc(X.between[i][3])} · ${esc(X.between[i][1])} · ${esc(X.between[i][4])}</span></div>`:''}`).join('')}
+<h2>Onde ficamos</h2>${X.hotels.map((h,i)=>`<a class="card hot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h[2]+' '+CN[h[1]])}"><span class="pic">${art(i===0?'shinjuku':CS[h[1]])}</span><span><small>${esc(h[0])} · ${esc(h[5])}</small><b>${esc(h[2])}</b><p>${esc(h[3])}</p><p>${esc(h[4])}</p></span></a><button class="btn2" style="margin:-2px 0 10px" data-taxi="h${i}">${ic('car')}Mostrar ao taxista</button>${X.between[i]?`<div class="bt"><i>${ic(X.between[i][0])}</i><span><b>${esc(X.between[i][2])}</b><br>${esc(X.between[i][3])} · ${esc(X.between[i][1])} · ${esc(X.between[i][4])}</span></div>`:''}`).join('')}
 <h2>Voos de ida</h2>${fl(['GRU','São Paulo'],['DOH','qui 07/01, 21:40'],'Escala de 4h35 em Doha. Corram para uma sala Al Maha antes das 22h, quando a entrada pode ser barrada.')}${fl(['DOH','sex 08/01, 02:15'],['NRT','sex 08/01, 17:55'],'LA 6034, operado pela Qatar. É a hora de dormir.')}
 <h2>Voos de volta</h2>${fl(['HND','qui 28/01, 09:50'],['LHR','15:15'],'LA7491, operado pela Japan Airlines. Escala de 5h: fiquem na área de embarque.')}${fl(['LHR','qui 28/01, 20:15'],['GRU','sex 29/01, 05:00'],'LA8085. Em Guarulhos, 1h45 para malas, alfândega e novo despacho.')}${fl(['GRU','sex 29/01, 06:45'],['POA','08:30'],'LA3771, chegada a Porto Alegre.')}`},
 lista(){const g={};X.ck.filter(c=>c[1]==='buy').forEach(c=>(g[c[2]]??=[]).push(c));return`<div class="vh"><h1>Pendências</h1></div><p class="kick" id="pn"></p><div class="pro"><i id="pro"></i></div><p class="src" id="syn" style="margin-top:8px"></p>
@@ -243,38 +266,61 @@ lista(){const g={};X.ck.filter(c=>c[1]==='buy').forEach(c=>(g[c[2]]??=[]).push(c
 <h2>Já garantido</h2><div class="card tb"><div><span>Hospedagem</span><b>20 noites, 6 hotéis</b></div><div><span>Yayoi Kusama</span><b>09/01, 16h</b></div><div><span>DisneySea</span><b>12/01</b></div><div><span>Museu Ghibli</span><b>13/01, 11h</b></div><div><span>Universal + Express Pass 4</span><b>24/01, 15h30</b></div></div>`},
 guia(){const t=r=>`<div class="card tb">${r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 return`<div class="vh"><h1>Guia rápido</h1></div>
-<h2 style="margin-top:8px">Converter ienes</h2><div class="srch" style="margin:0">${ic('banknote')}<input id="yen" inputmode="numeric" placeholder="Valor em ¥" aria-label="Valor em ienes"><span class="chip" id="brl">R$ 0</span></div><p class="src">Cotação usada no roteiro: ¥1.000 = R$ 33.</p>
+<h2 style="margin-top:8px">Converter ienes</h2><div class="srch" style="margin:0">${ic('banknote')}<input id="yen" inputmode="numeric" placeholder="Valor em ¥" aria-label="Valor em ienes"><span class="chip" id="brl">R$ 0</span></div><p class="src">${fx?`Cotação de hoje (${esc(fx.d)}): ¥1.000 = R$ ${(fx.r*1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}. O conversor usa essa. Os preços do roteiro seguem ¥1.000 = R$ 33.`:'Cotação usada no roteiro: ¥1.000 = R$ 33.'}</p>
 <h2>Trem e metrô</h2>${t([['JR','Ferrovia nacional. A Yamanote é o anel verde'],['Tokyo Metro','Metrô principal, logo “M” azul'],['Toei','Metrô municipal, folha verde'],['Odakyu e outras','Privadas, com catraca própria'],['Suica','Vale em todas. Carreguem ¥8.000 até 09/01'],['JR Pass','Não compensa para este roteiro']])}
 <h2>Dinheiro e celular</h2>${t([['Saque','7-Eleven e Correios aceitam cartão estrangeiro'],['Só dinheiro','Maguroya Kurogin (27/01), templos e barracas'],['eSIM','Nubank para o Matheus, Saily para a Monique'],['Roaming da Vivo','Desligado']])}
 <h2>Salas VIP</h2>${t([['Guarulhos, ida','Ultravioleta Lounge'],['Doha','Al Maha, 24h. Entrem antes das 22h'],['Londres, T3','My Lounge, 5h–22h, com reserva'],['Guarulhos, volta','Sem tempo: 1h45 de conexão']])}
 <h2>Emergência no Japão</h2>${t([['Polícia','<a href="tel:110">110</a>'],['Ambulância e bombeiros','<a href="tel:119">119</a>']])}
 <h2>Quanto falta gastar, o casal</h2>${t([['Antes de embarcar','~R$ 3.200'],['Alimentação','R$ 10.800 a 17.500'],['Museus e templos','R$ 1.406 a 1.558'],['Transporte urbano','~R$ 1.605'],['Total','~R$ 17.000 a 23.900']])}`}};
 const NAV=[['inicio','house','Início'],['dias','calendar-days','Dias'],['rota','map','Rota'],['lista','list-checks','Lista'],['guia','book-open','Guia']];
-function go(first){const h=location.hash.slice(1)||'inicio';const m=h.match(/^dia-(\d\d)$/);const k=m&&byD(m[1])?'dia':V[h]&&h!=='dia'?h:'inicio';
+function go(first){let h=location.hash.slice(1);if(!h&&first&&live()){h='dia-'+td().d;history.replaceState(null,'','#'+h);first=2}h=h||'inicio';const m=h.match(/^dia-(\d\d)$/);const k=m&&byD(m[1])?'dia':V[h]&&h!=='dia'?h:'inicio';
 gid=0;$('#app').innerHTML=V[k](m&&m[1]);$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${n[0]===(k==='dia'?'dias':k)?'aria-current="page"':''}>${ic(n[1])}<span>${n[2]}</span></a>`).join('');
-paint();syn();if(k==='inicio'&&q)search();if(!first){scrollTo(0,0);$('#app').focus({preventScroll:true})}}
+paint();syn();if(k==='inicio'&&q)search();if(first!==1){if(!first){scrollTo(0,0);$('#app').focus({preventScroll:true})}const nx=k==='dia'&&$('.stop.next');if(nx)setTimeout(()=>nx.scrollIntoView({block:'center'}),60)}}
 function syn(){const e=$('#syn');if(e)e.textContent=synced?'Sincronizado entre os aparelhos de quem tem acesso.':'Salvo neste aparelho.'}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function search(){const r=$('#res'),h=$('#home');if(!r)return;const t=norm(q.trim());h.hidden=t.length>1;if(t.length<2){r.innerHTML='';return}
 const o=[];X.days.forEach(d=>{d.stops.forEach(s=>{if(norm(s.n+' '+s.j+' '+s.w).includes(t))o.push([d,s,norm(s.n).includes(t)?0:1])})});o.sort((a,b)=>a[2]-b[2]);
 r.innerHTML=o.length?o.slice(0,30).map(([d,s])=>`<a class="card row" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${esc(s.t)}</small><b>${esc(s.n)}</b></span></a>`).join(''):`<p class="src">Nada com “${esc(q)}” no roteiro. Tentem o nome do bairro, do prato ou do museu.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){toggle(b.dataset.t);return}const c=e.target.closest('[data-c]');if(c){city=city===c.dataset.c?null:c.dataset.c;if(location.hash==='#dias'){const x=$('.scr').scrollLeft;go(1);$('.scr').scrollLeft=x}else location.hash='dias'}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen'){const v=+e.target.value.replace(/\D/g,'');$('#brl').textContent='R$ '+(v*.033).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen'){const v=+e.target.value.replace(/\D/g,'');$('#brl').textContent='R$ '+(v*(fx?fx.r:.033)).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}});
 addEventListener('hashchange',()=>go());
 go(1);
 function rw(){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
 /* previsão ao vivo do Open-Meteo (sem chave), guardada no aparelho para usar offline */
 const OM={toquio:[35.69,139.70],fuji:[35.50,138.76],hakone:[35.23,139.02],kyoto:[35.01,135.75],osaka:[34.67,135.50]};
 const wmo=c=>c===0?['sun','Céu limpo']:c<=2?['cloud-sun',c===1?'Predomínio de sol':'Sol entre nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud-fog','Nevoeiro']:c<=57?['cloud-drizzle','Garoa']:c<=67?['cloud-rain',c>=65?'Chuva forte':'Chuva']:c<=77?['cloud-snow','Neve']:c<=82?['cloud-rain','Pancadas de chuva']:c<=86?['cloud-snow','Pancadas de neve']:['cloud-lightning','Trovoadas'];
-function omUse(v){if(!v||!v.days||!Object.keys(v.days).length)return false;wx={updated:wx.updated,days:{...X.wx.days,...v.days},om:v.updated,omN:Object.keys(v.days).length};return true}
+function omUse(v){if(!v||!v.days||!Object.keys(v.days).length)return false;wx={updated:wx.updated,days:{...X.wx.days,...v.days},om:v.updated,omN:Object.keys(v.days).length,fj:v.fj||{}};return true}
 try{omUse(JSON.parse(localStorage.getItem('jp27wx')||'null'))&&rw()}catch(e){}
 (async()=>{try{const C=Object.keys(OM);
 const u='https://api.open-meteo.com/v1/forecast?latitude='+C.map(c=>OM[c][0])+'&longitude='+C.map(c=>OM[c][1])+'&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=16';
-const r=await fetch(u);if(!r.ok)return;let j=await r.json();if(!Array.isArray(j))j=[j];
+const [r,rf]=await Promise.all([fetch(u),fetch('https://api.open-meteo.com/v1/forecast?latitude=35.36&longitude=138.73&hourly=cloud_cover_low,cloud_cover_mid&timezone=Asia%2FTokyo&forecast_days=16').catch(()=>null)]);if(!r.ok)return;let j=await r.json();if(!Array.isArray(j))j=[j];
+/* Fuji: média das nuvens baixas e médias (as que escondem o cume) das 6h às 11h e das 12h às 17h */
+const fj={};try{if(rf&&rf.ok){const h=(await rf.json()).hourly,acc={};h.time.forEach((t,n)=>{const lo=h.cloud_cover_low[n],mi=h.cloud_cover_mid[n];if(lo==null||mi==null)return;const dt=t.slice(0,10),hr=+t.slice(11,13),k=hr>=6&&hr<12?'m':hr>=12&&hr<18?'a':null;if(!k)return;const o=acc[dt]??={m:[],a:[]};o[k].push(Math.max(lo,mi))});
+Object.keys(acc).forEach(dt=>{const o=acc[dt];if(o.m.length>=4&&o.a.length>=4&&/^2027-01-/.test(dt))fj[dt]={m:Math.round(o.m.reduce((x,y)=>x+y)/o.m.length),a:Math.round(o.a.reduce((x,y)=>x+y)/o.a.length)}})}}catch(e){}
 const by={};C.forEach((c,k)=>{const d=j[k]&&j[k].daily;if(!d)return;by[c]={};d.time.forEach((t,n)=>{if(d.temperature_2m_max[n]==null)return;const[i,tx]=wmo(d.weather_code[n]);by[c][t]={h:Math.round(d.temperature_2m_max[n]),l:Math.round(d.temperature_2m_min[n]),i,t:tx}})});
 const days={};X.days.forEach(d=>{const f=by[d.c]&&by[d.c]['2027-01-'+d.d];if(f)days[d.d]=f});
-const v={updated:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' às'),days};
+const v={fj,updated:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' às'),days};
 if(!Object.keys(days).length)return;try{localStorage.setItem('jp27wx',JSON.stringify(v))}catch(e){}omUse(v);rw()}catch(e){}})();
+/* câmbio do dia (BCE via Frankfurter; reserva: open.er-api.com) */
+(async()=>{try{let r=await fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=BRL').catch(()=>null),v=null;
+if(r&&r.ok){const j=await r.json();if(j.rates&&j.rates.BRL)v={r:j.rates.BRL,d:j.date.split('-').reverse().slice(0,2).join('/')}}
+if(!v){r=await fetch('https://open.er-api.com/v6/latest/JPY');if(r.ok){const j=await r.json();if(j.rates&&j.rates.BRL)v={r:j.rates.BRL,d:new Date(j.time_last_update_unix*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}}}
+if(v){fx=v;try{localStorage.setItem('jp27fx',JSON.stringify(v))}catch(e){}if(location.hash==='#guia')rw()}}catch(e){}})();
+/* cartão para o taxista */
+function taxi(k){const T=$('#taxi');let jn,ja,tel='',pt,ro,mq;
+if(k[0]==='h'){const h=X.hotels[+k.slice(1)];jn=h[6]||h[2];ja=h[7]||h[3];tel=h[8]||'';pt=h[2];ro=h[3];mq=h[7]||h[2]+' '+CN[h[1]]}
+else{const[dd,i]=k.slice(1).split('-'),d=byD(dd),s=d.stops[+i];jn=s.j||s.n;ja=s.j?s.a:'';pt=s.n;ro=s.a;mq=(s.j||s.n)+' '+CN[d.c]+' Japan'}
+T.innerHTML=`<button class="x" data-close aria-label="Fechar">${ic('x')}</button><p class="ph" lang="ja">ここまでお願いします。</p><p class="pt">“Por favor, até aqui.”</p><p class="jn" lang="ja">${esc(jn)}</p>${ja?`<p class="ja" lang="ja">${esc(ja)}</p>`:`<p class="ja">${esc(ro||'')}</p>`}${tel?`<a class="tel" href="tel:${esc(tel.replace(/-/g,''))}">${ic('phone')} ${esc(tel)}</a>`:''}<p class="ro"><b>${esc(pt)}</b>${esc(ja?ro:'')}${ja?'':' Sem nome em japonês no roteiro: mostrem também o mapa.'}</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mq)}" target="_blank" rel="noopener">${ic('map-pin')}Abrir no Google Maps</a>`;
+T.hidden=false;document.body.style.overflow='hidden';T.querySelector('.x').focus()}
+function untaxi(){const T=$('#taxi');if(T.hidden)return;T.hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-taxi]');if(t){e.preventDefault();taxi(t.dataset.taxi);return}if(e.target.closest('[data-close]'))untaxi()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')untaxi()});
+addEventListener('hashchange',untaxi);
+/* durante a viagem, atualiza "agora" e "em seguida" a cada minuto */
+setInterval(()=>{if(live()&&document.visibilityState==='visible'&&$('#taxi').hidden)rw()},60000);
+/* funciona sem internet depois da primeira visita */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+addEventListener('offline',()=>toast('Sem internet: mostrando o que está salvo no aparelho'));
 (async()=>{try{if(!window.claude)return;db=await claude.use('db');if(!db)return;
 db.collection('checks').onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)){synced=true;syn()}s.docs.forEach(d=>{if(!busy[d.id])done[d.id]=!!d.data().done});save();paint()},()=>{});
 db.doc('weather/latest').onSnapshot(s=>{if(!s.exists)return;const v=s.data();if(!v||!v.days)return;wx={updated:v.updated||wx.updated,days:{...wx.days,...v.days}};rw()},()=>{});

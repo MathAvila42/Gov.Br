@@ -13,10 +13,19 @@ npm install     # só na primeira vez (ícones)
 bash make.sh    # requer Python 3 e Node
 ```
 
-Faça commit do `index.html` gerado: o Vercel publica esse arquivo como está.
+Faça commit do `index.html` gerado: o Vercel publica esse arquivo como está, junto com `sw.js` e a pasta `icons/`.
 
-As marcações ficam salvas no `localStorage` do aparelho (fora do Claude não há sincronização entre celulares). Mais detalhes em `CLAUDE.md`.
+As marcações ficam salvas só no aparelho (sem sincronização entre celulares). Mais detalhes em `CLAUDE.md`.
 
 ## Previsão do tempo automática
 
 O app busca a previsão diária no Open-Meteo (gratuito, sem conta nem chave) ao abrir, para Tóquio, Kawaguchiko, Hakone, Kyoto e Osaka, até 16 dias à frente. Os dias que a previsão cobre substituem os números fixos do `data.py`; os outros continuam como estão. A última previsão fica salva no aparelho, então funciona sem internet.
+
+O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e médias, de manhã e à tarde) e o app mostra a chance de ver o monte em cada dia que a previsão alcança.
+
+## Outros recursos
+
+- **Sem internet:** `sw.js` guarda a página e os ícones; depois da primeira visita o app abre offline.
+- **Modo viagem:** de 8 a 28/01 (horário do Japão), o app abre no dia atual e marca a parada de agora e a seguinte.
+- **Taxista:** botão "Mostrar ao taxista" com nome e endereço em japonês dos hotéis (conferidos em sites de reserva) e das paradas que têm nome em japonês.
+- **Câmbio:** o conversor do Guia usa a cotação do dia (Frankfurter/BCE; reserva open.er-api.com). Os preços do roteiro seguem ¥1.000 = R$ 33.
