@@ -8,6 +8,7 @@ App de página única, em português, pensado para celular (360–400 px). Viage
 - `raw.json`: tabelas extraídas do roteiro original, lidas por `data.py`.
 - `geo.json`: contorno do mapa do Japão.
 - `index.html`: resultado gerado. Não edite à mão.
+- `sw.js`: service worker para abrir sem internet. Ao mudar a lista de arquivos, troque a versão em `C`.
 - `icons/`: favicon e ícone de tela inicial (bandeira do Japão), copiados para o site no build.
 
 ## Gerar
@@ -21,9 +22,8 @@ Abra `index.html` no navegador.
 - Não incluir números de reserva.
 
 ## Clima ao vivo
-O app chama `api.open-meteo.com` direto do navegador (sem chave) e sobrepõe os dias cobertos. Ver README.
+O app chama `api.open-meteo.com` direto do navegador (sem chave), sobrepõe os dias cobertos e calcula a visibilidade do Fuji. Câmbio do dia via Frankfurter. Ver README.
 
 ## Sincronização
-As marcações usam `claude.use('db')`, que só existe quando a página roda como artifact do Claude.
-Fora dele, o app salva em localStorage, só no aparelho. Para sincronizar em outra hospedagem, troque por um banco próprio.
+Não há sincronização entre celulares: as marcações ficam no localStorage de cada aparelho. `claude.use('db')` só funciona quando a página roda como artifact do Claude.
 Artifact original: https://claude.ai/artifact/6BgsFkQkN4GFjjxVL8TrCV

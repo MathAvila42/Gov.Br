@@ -190,18 +190,18 @@ CK=[
 ['p9','prep','','Desligar o roaming de dados da Vivo','E definir o eSIM como linha de dados.',''],
 ['p10','prep','','Confirmar o terminal do LA8085','A JAL chega no Terminal 3 de Heathrow.',''],
 ['p11','prep','','Pedir o Standard Twin no APA Namba','15 m², em vez do Standard de 11 m².','']]
-H=[['08–15/01','toquio','Shinjuku Washington Hotel Annex','3-2-9 Nishi-Shinjuku, Shinjuku-ku','Estação Shinjuku, Saída Sul, 8 min','7 noites'],
-['15–16/01','fuji','The Gran Resort Princess Fujikawaguchiko','Kodachi 3919, Fujikawaguchiko','Shuttle da estação Kawaguchiko','1 noite'],
-['16–18/01','hakone','Rakuten STAY Hakone Susuki Grass Fields','Sengokuhara, Hakone','Parada 仙石高原, 5 min. Sem recepção','2 noites'],
-['18–22/01','kyoto','The Royal Park Canvas Kyoto Nijo','Nishinokyo Shokushi-chō 22-7, Nakagyō-ku','Estação Nijō, 5 min','4 noites'],
-['22–26/01','osaka','APA Hotel Namba Ekihigashi','4-29 Sennichimae, Chūō-ku','Estação Nippombashi, 3 min','4 noites'],
-['26–28/01','toquio','Park Hotel Tokyo','Shiodome Media Tower, 1-7-1 Higashi-Shimbashi','Ligado à estação Shiodome','2 noites']]
+H=[['08–15/01','toquio','Shinjuku Washington Hotel Annex','3-2-9 Nishi-Shinjuku, Shinjuku-ku','Estação Shinjuku, Saída Sul, 8 min','7 noites','新宿ワシントンホテル 別館(ANNEX)','〒160-8336 東京都新宿区西新宿3-2-9','03-3343-3111'],
+['15–16/01','fuji','The Gran Resort Princess Fujikawaguchiko','Kodachi 3919, Fujikawaguchiko','Shuttle da estação Kawaguchiko','1 noite','ザ グラン リゾート プリンセス富士河口湖','〒401-0302 山梨県南都留郡富士河口湖町小立3919',''],
+['16–18/01','hakone','Rakuten STAY Hakone Susuki Grass Fields','Sengokuhara, Hakone','Parada 仙石高原, 5 min. Sem recepção','2 noites','Rakuten STAY 箱根すすき草原','神奈川県足柄下郡箱根町仙石原字六郎兵衛1246-80',''],
+['18–22/01','kyoto','The Royal Park Canvas Kyoto Nijo','Nishinokyo Shokushi-chō 22-7, Nakagyō-ku','Estação Nijō, 5 min','4 noites','ザ ロイヤルパーク キャンバス 京都二条','〒604-8381 京都府京都市中京区西ノ京職司町22-7',''],
+['22–26/01','osaka','APA Hotel Namba Ekihigashi','4-29 Sennichimae, Chūō-ku','Estação Nippombashi, 3 min','4 noites','アパホテル〈なんば駅東〉','〒542-0075 大阪府大阪市中央区難波千日前4-29',''],
+['26–28/01','toquio','Park Hotel Tokyo','Shiodome Media Tower, 1-7-1 Higashi-Shimbashi','Ligado à estação Shiodome','2 noites','パークホテル東京','〒105-7227 東京都港区東新橋1-7-1 汐留メディアタワー 25階','03-6252-1111']]
 B=[['bus','1h45','Ônibus 1117','Sex 15/01','¥2.200 · R$ 73'],['bus','~2h45','Dois ônibus, com troca em Gotemba','Sáb 16/01','¥1.750 · R$ 58 + trecho Odakyu a confirmar'],['train-front','~3h','Ônibus a Odawara + Shinkansen Hikari','Seg 18/01','¥12.100 · R$ 399'],['train-front','45 min','JR Special Rapid','Sex 22/01','¥770 · R$ 25'],['train-front','2h30','Shinkansen Nozomi','Ter 26/01','¥14.720 · R$ 486']]
 days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
 for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
 out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo)
 ic={}
-for n in 'house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind'.split():
+for n in 'house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw'.split():
     t=open(f'node_modules/lucide-static/icons/{n}.svg').read(); ic[n]=re.sub(r'\s+',' ',t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]).strip()
 out['ic']=ic
 json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
