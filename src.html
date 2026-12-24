@@ -198,7 +198,7 @@ return`<div class="hero"><div class="hg">${link?`<a class="pic" href="#dia-${d.d
 <a class="wt" href="${esc(X.wurl[d.c])}" target="_blank" rel="noopener" aria-label="Previsão no AccuWeather"><span class="dt"><i>${ic('calendar-days')}</i>${esc(d.wd)}, ${d.d} jan</span><div><span class="tp"><span class="big">${w?esc(w.h)+'°':'–'}<small>${w?esc(w.l)+'°':''}</small></span>${ic(w?w.i:'cloud')}</span><p>${esc(w?w.t:'Sem previsão ainda')}</p></div></a>
 <a class="mt" href="${esc(d.map)}" target="_blank" rel="noopener" aria-label="Abrir a rota do dia no Google Maps">${mini(d.stops.length,+d.d)}<span>Abrir rota</span></a></div>
 ${link?`<a class="hf" href="#dia-${d.d}"><div><h3>${esc(d.title)}</h3><p>${CN[d.c]}${d.sub?', '+esc(d.sub.toLowerCase()):''}</p></div><span class="go">${ic('arrow-up-right')}</span></a>`:''}</div>`}
-const src=c=>`<p class="src">Clima: AccuWeather, consultado em ${esc(wx.updated)}. Acima de 10 dias, vale como tendência.${!c||c==='fuji'||c==='hakone'?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
+const src=c=>`<p class="src">Clima: AccuWeather, consultado em ${esc(wx.updated)}. Acima de 10 dias, vale como tendência.${(!c||c==='fuji'||c==='hakone')&&['15','16','17'].some(d=>W(d)&&W(d).ref)?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
 const rowD=d=>`<a class="card row ${live()&&cur()===d?'today':''}" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${CN[d.c]}</small><b>${esc(d.title)}</b></span>${wm(d.d)}</a>`;
 const ckb=c=>`<button class="card ck" role="checkbox" aria-checked="${!!done[c[0]]}" data-t="${c[0]}"><span class="bx">${ic('check')}</span><span><b>${esc(c[3])}</b><small>${esc(c[4])}</small></span><em>${esc(c[5])}</em></button>`;
 const cities=()=>`<div class="scr">${Object.keys(CN).map(c=>`<button class="city" data-c="${c}" aria-pressed="${city===c}"><span class="pic" style="display:block">${art(CS[c])}</span>${CN[c]}</button>`).join('')}</div>`;
@@ -257,9 +257,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen'){const v=+e.target.value.replace(/\D/g,'');$('#brl').textContent='R$ '+(v*.033).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}});
 addEventListener('hashchange',()=>go());
 go(1);
+function rw(){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
+/* previsão ao vivo do AccuWeather, via /api/clima no Vercel */
+(async()=>{try{if(!/^https?:$/.test(location.protocol))return;const r=await fetch('/api/clima');if(!r.ok)return;const v=await r.json();if(!v||!v.ok||!v.cities)return;
+const live={};X.days.forEach(d=>{const f=v.cities[d.c]&&v.cities[d.c]['2027-01-'+d.d];if(f&&f.t!==undefined)live[d.d]=f});
+if(!Object.keys(live).length)return;wx={updated:v.updated||wx.updated,days:{...wx.days,...live}};rw()}catch(e){}})();
 (async()=>{try{if(!window.claude)return;db=await claude.use('db');if(!db)return;
 db.collection('checks').onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)){synced=true;syn()}s.docs.forEach(d=>{if(!busy[d.id])done[d.id]=!!d.data().done});save();paint()},()=>{});
-db.doc('weather/latest').onSnapshot(s=>{if(!s.exists)return;const v=s.data();if(!v||!v.days)return;wx={updated:v.updated||wx.updated,days:{...X.wx.days,...v.days}};if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)},()=>{});
+db.doc('weather/latest').onSnapshot(s=>{if(!s.exists)return;const v=s.data();if(!v||!v.days)return;wx={updated:v.updated||wx.updated,days:{...wx.days,...v.days}};rw()},()=>{});
 }catch(e){}})();
 </script>
 </body>

@@ -19,6 +19,9 @@ Abra `index.html` no navegador.
 - Clima: AccuWeather, com data da consulta. Nunca inventar dia sem previsão.
 - Não incluir números de reserva.
 
+## Clima ao vivo
+`api/clima.js` (função do Vercel) busca o AccuWeather com `ACCUWEATHER_API_KEY` e o app sobrepõe os dias cobertos. Ver README.
+
 ## Sincronização
 As marcações usam `claude.use('db')`, que só existe quando a página roda como artifact do Claude.
 Fora dele, o app salva em localStorage, só no aparelho. Para sincronizar em outra hospedagem, troque por um banco próprio.
