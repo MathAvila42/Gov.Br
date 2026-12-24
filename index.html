@@ -127,6 +127,13 @@ nav a[aria-current]{background:var(--or);color:#fff;padding:0 18px 0 15px}nav a[
 .lks{display:flex;flex-wrap:wrap;gap:0 18px}button.lk{padding:0}
 .stop.next details{outline:2px solid var(--or2)}.bd.now{background:var(--or);color:#fff}
 .note.fj .ic{color:var(--ort)}.note.fj b{font-weight:500}
+.fjc{flex:none;width:156px;padding:14px 14px 13px;border-radius:22px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px;scroll-snap-align:start}
+.fjc .ic{color:var(--ort);width:26px;height:26px;margin-bottom:6px}.fjc small{color:var(--mut);font-size:13px}.fjc b{font-weight:500;font-size:15px;line-height:1.25}
+.pl{display:inline-block;align-self:flex-start;margin-top:9px;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:500}
+.pl.g{background:#dff3e6;color:#17603a}.pl.y{background:var(--soft);color:var(--ort)}.pl.r{background:#f6e3e1;color:#8f2d22}.pl.n{background:var(--bg);color:var(--mut);font-weight:400}
+.fjd{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:16px;margin-bottom:10px;display:grid;grid-template-columns:48px 1fr;gap:4px 12px}
+.fjd>i{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--ort);display:grid;place-items:center;grid-row:1/4}
+.fjd h3{font-size:17px;font-weight:500;line-height:1.3}.fjd p{font-size:14px;color:var(--mut)}.fjd .pls{display:flex;flex-wrap:wrap;gap:6px}.fjd .pl{margin-top:4px}
 .btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:26px;background:var(--card);box-shadow:var(--sh);font-weight:500;margin-top:10px;width:100%;color:var(--ink)}
 </style>
 </head>
@@ -224,8 +231,16 @@ return`<div class="hero"><div class="hg">${link?`<a class="pic" href="#dia-${d.d
 <a class="wt" href="${esc(X.wurl[d.c])}" target="_blank" rel="noopener" aria-label="Previsão no AccuWeather"><span class="dt"><i>${ic('calendar-days')}</i>${esc(d.wd)}, ${d.d} jan</span><div><span class="tp"><span class="big">${w?esc(w.h)+'°':'–'}<small>${w?esc(w.l)+'°':''}</small></span>${ic(w?w.i:'cloud')}</span><p>${esc(w?w.t:'Sem previsão ainda')}</p></div></a>
 <a class="mt" href="${esc(d.map)}" target="_blank" rel="noopener" aria-label="Abrir a rota do dia no Google Maps">${mini(d.stops.length,+d.d)}<span>Abrir rota</span></a></div>
 ${link?`<a class="hf" href="#dia-${d.d}"><div><h3>${esc(d.title)}</h3><p>${CN[d.c]}${d.sub?', '+esc(d.sub.toLowerCase()):''}</p></div><span class="go">${ic('arrow-up-right')}</span></a>`:''}</div>`}
-const FJ=v=>v<=25?'boa chance':v<=55?'talvez':'difícil';
-const fuji=d=>{const f=wx.fj&&wx.fj['2027-01-'+d.d];if(!f)return'';return`<div class="note fj">${ic('mountain-snow')}<p><b>Monte Fuji: ${FJ(f.m)} de manhã, ${FJ(f.a)} à tarde.</b> Nuvens na altura do monte: ${f.m}% de manhã e ${f.a}% à tarde (Open-Meteo, ${esc(wx.om)}). Mais fácil de ver cedo, de Kawaguchiko, Hakone, dos mirantes de Tóquio e do Shinkansen (janela E).</p></div>`};
+/* Monte Fuji: dias do roteiro com vista, chance pela nebulosidade na altura do monte */
+const FJD={'09':['Tóquio','Mirante do Governo de Tóquio, 12h15','a'],'15':['Kawaguchiko','Pagode Chureito, 14h','a'],'16':['Kawaguchiko','Lago Kawaguchi, 8h30','m'],'17':['Hakone','Lago Ashi, 9h30, e Ōwakudani, 15h30','m'],'18':['Shinkansen','Janela E, pouco depois de Odawara (saída 14h)','a'],'26':['Shinkansen','Janela E, na segunda metade da viagem (saída 13h30)','a']};
+const FJ=v=>v<=25?['g','Boa chance']:v<=55?['y','Talvez']:['r','Difícil'];
+const fjf=d=>wx.fj&&wx.fj['2027-01-'+d];
+const fjFrom=d=>{const t=new Date(2027,0,+d-15);return t<=now()?'':t.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+const fjPill=(d,k)=>{const f=fjf(d);if(!f){const w=fjFrom(d);return`<span class="pl n">${w?'Previsão a partir de '+w:'Sem previsão ainda'}</span>`}const[c,t]=FJ(f[k]);return`<span class="pl ${c}">${t}</span>`};
+const fjStrip=()=>`<h2>Monte Fuji visível?</h2><div class="scr">${Object.keys(FJD).sort().map(k=>{const d=byD(k);return`<a class="fjc" href="#dia-${k}">${ic('mountain-snow')}<small>${esc(d.wd)}, ${+k} jan</small><b>${esc(FJD[k][0])}</b>${fjPill(k,FJD[k][2])}</a>`}).join('')}</div><p class="src">Chance de ver o monte no horário em que vocês estarão no ponto de vista, pela nebulosidade na altura do Fuji (Open-Meteo${wx.om?', '+esc(wx.om):''}). A previsão alcança 16 dias, então cada dia aparece cerca de duas semanas antes.</p>`;
+const fuji=d=>{const z=FJD[d.d],f=fjf(d.d);if(!z&&!f)return'';
+const per=f?`<div class="pls"><span class="pl ${FJ(f.m)[0]}">Manhã: ${FJ(f.m)[1].toLowerCase()} · ${f.m}% de nuvens</span><span class="pl ${FJ(f.a)[0]}">Tarde: ${FJ(f.a)[1].toLowerCase()} · ${f.a}% de nuvens</span></div>`:`<div class="pls">${fjPill(d.d,'m')}</div>`;
+return`<div class="fjd"><i>${ic('mountain-snow')}</i><h3>Monte Fuji${z?': '+(f?FJ(f[z[2]])[1].toLowerCase()+(z[2]==='m'?' de manhã':' à tarde'):'dia de vista'):''}</h3>${z?`<p>${esc(z[1])}</p>`:'<p>Visível só de pontos altos e com céu limpo.</p>'}${per}</div>`};
 const src=c=>`<p class="src">Clima: ${wx.om?`Open-Meteo, atualizado em ${esc(wx.om)} para os ${wx.omN} dia${wx.omN>1?'s':''} que a previsão já alcança; os demais seguem o AccuWeather de ${esc(wx.updated)}`:`AccuWeather, consultado em ${esc(wx.updated)}`}. Acima de 7 dias, vale como tendência.${(!c||c==='fuji'||c==='hakone')&&['15','16','17'].some(d=>W(d)&&W(d).ref)?' Para Kawaguchiko e Hakone ainda não achei a previsão diária de 2027: o número é a média de janeiro de 2026.':''}${c?` <a href="${esc(X.wurl[c])}" target="_blank" rel="noopener">Ver no AccuWeather</a>`:''}</p>`;
 const rowD=d=>`<a class="card row ${live()&&cur()===d?'today':''}" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${CN[d.c]}</small><b>${esc(d.title)}</b></span>${wm(d.d)}</a>`;
 const ckb=c=>`<button class="card ck" role="checkbox" aria-checked="${!!done[c[0]]}" data-t="${c[0]}"><span class="bx">${ic('check')}</span><span><b>${esc(c[3])}</b><small>${esc(c[4])}</small></span><em>${esc(c[5])}</em></button>`;
@@ -240,7 +255,7 @@ return`<header class="top"><span class="ava">${art('fuji')}</span><div><b>Matheu
 <div class="srch">${ic('search')}<input id="q" type="search" placeholder="Buscar lugar ou prato" aria-label="Buscar no roteiro" value="${esc(q)}" autocomplete="off"><a class="chip" href="#rota">${ic('map-pin')}${CN[d.c]}</a></div>
 <div id="res"></div><div id="home">${cities()}
 <h2>${live()?'Hoje':n>0?'Primeiro dia':'Último dia'}</h2>${hero(d,1)}${live()?(()=>{const x=nowNext(d),k=x.b>=0?x.b:x.a;return k>=0?`<a class="card row" href="#dia-${d.d}" style="margin-top:10px"><span class="wm">${ic('navigation')}${esc(d.stops[k].t)}</span><span class="tx"><small>${k===x.a?'Agora':'Em seguida'}</small><b>${esc(d.stops[k].n)}</b></span></a>`:''})():''}
-${nx.length?`<h2>Próximas compras</h2>${nx.map(c=>ckb([c[0],c[1],c[2],c[3],`${c[2]}. ${c[4]}`,c[5]])).join('')}`:''}
+${fjStrip()}${nx.length?`<h2>Próximas compras</h2>${nx.map(c=>ckb([c[0],c[1],c[2],c[3],`${c[2]}. ${c[4]}`,c[5]])).join('')}`:''}
 <h2>Dia a dia</h2><div class="scr">${X.days.map(x=>`<a class="mini" href="#dia-${x.d}"><span class="pic" style="display:block">${art(x.sc)}${W(x.d)?`<span class="tag">${ic(W(x.d).i)}${esc(W(x.d).h)}°</span>`:''}</span><small>${esc(x.wd)}, ${x.d} jan</small><b>${esc(x.title)}</b></a>`).join('')}</div>${src()}</div>`},
 dias(){const L=X.days.filter(d=>!city||d.c===city);return`<div class="vh"><h1>Dia a dia</h1></div>${cities()}<div style="height:16px"></div>${L.map(rowD).join('')}${src(city)}`},
 dia(k){const d=byD(k),i=X.days.indexOf(d),p=X.days[i-1],n=X.days[i+1];
