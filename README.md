@@ -29,3 +29,7 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 - **Modo viagem:** de 8 a 28/01 (horário do Japão), o app abre no dia atual e marca a parada de agora e a seguinte.
 - **Taxista:** botão "Mostrar ao taxista" com nome e endereço em japonês dos hotéis (conferidos em sites de reserva) e das paradas que têm nome em japonês.
 - **Câmbio:** o conversor do Guia usa a cotação do dia (Frankfurter/BCE; reserva open.er-api.com). Os preços do roteiro seguem ¥1.000 = R$ 33.
+- **Voltar ao hotel:** botão com a rota de transporte público no Google Maps, do lugar onde estiverem até o hotel daquela noite (em cada dia e, durante a viagem, na tela inicial).
+- **Frases:** 16 frases em japonês no Guia, com áudio pela voz do próprio celular e opção de mostrar em letra grande (lista `FR` no `src.html`).
+- **Relógio duplo:** hora de Brasília e do Japão na tela inicial.
+- **Emergência:** 110, 119, Japan Visitor Hotline (24h) e os consulados do Brasil em Tóquio e Nagoia (horário comercial). O plantão consular ficou como pendência para conferir no site oficial.
