@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm install",
-  "buildCommand": "npm run build",
+  "installCommand": "true",
+  "buildCommand": "mkdir -p public && cp index.html public/index.html",
   "outputDirectory": "public",
   "cleanUrls": true
 }

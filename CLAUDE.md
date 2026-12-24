@@ -1,0 +1,25 @@
+# Japão 2027: webapp do roteiro
+
+App de página única, em português, pensado para celular (360–400 px). Viagem de 8 a 28/01/2027.
+
+## Arquivos
+- `src.html`: layout, estilos, ilustrações SVG e lógica. Edite aqui.
+- `data.py`: conteúdo (dias, paradas, trechos, dicas, clima, pendências, hotéis). Edite aqui.
+- `raw.json`: tabelas extraídas do roteiro original, lidas por `data.py`.
+- `geo.json`: contorno do mapa do Japão.
+- `index.html`: resultado gerado. Não edite à mão.
+
+## Gerar
+`npm install` (só na primeira vez, traz os ícones) e depois `bash make.sh`. Requer Python 3 e Node.
+Abra `index.html` no navegador.
+
+## Regras
+- Preços em ienes e reais (¥1.000 = R$ 33). Não mostrar valores do que já foi pago.
+- Separar linha de trem e estação. Todo dia sai do hotel e volta a ele, com link de rota no Google Maps.
+- Clima: AccuWeather, com data da consulta. Nunca inventar dia sem previsão.
+- Não incluir números de reserva.
+
+## Sincronização
+As marcações usam `claude.use('db')`, que só existe quando a página roda como artifact do Claude.
+Fora dele, o app salva em localStorage, só no aparelho. Para sincronizar em outra hospedagem, troque por um banco próprio.
+Artifact original: https://claude.ai/artifact/6BgsFkQkN4GFjjxVL8TrCV

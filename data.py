@@ -1,0 +1,208 @@
+import json,re
+raw=json.load(open('raw.json'));geo=json.load(open('geo.json'))
+def blk(k,n=0): return [b for b in raw if k in b['head']][n]
+EMO=re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u2696]')
+CJK=re.compile(r'\s*\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)')
+FOOD=['Fuunji','Omoide','47都','Golden Gai','Aiya','Kagari','Three Hundred','Udon Shin','Higuma','Blue Bottle','Pizzeria','Nonbei','Curry Bondy','Onigiri','Kotokiya','Duck Noodles','Toriton','Hoppy','Onsen + jantar','Engine Ramen','Hakugintei','Takoyaki','Grenier','Tama Sushi','Turret','Kurogin','Cloud Club','Ittenbari','Jantar','Nishiki','Kuromon']
+SHOP=['Flea','Akihabara','Ameya','Lojas','Takeshita','Miyashita','Parco','Kappabashi','Shinsaibashi','Compras','Tsukiji Outer','Omotesando']
+MUS=['Museu','Museum','Kusama','Art Center','DESIGN','ADMT','ggg','Villa']
+def stop(t,n,w='',a='',p='',h='',sug=0,chk=0,st='',k=''):
+    j=''
+    m=CJK.search(n)
+    if m: j=m.group(1); n=n[:m.start()]+n[m.end():]
+    if not k:
+        k='food' if any(x in n for x in FOOD) else 'shop' if any(x in n for x in SHOP) else 'museum' if any(x in n for x in MUS) else 'see'
+    n=re.sub(r'\s+',' ',EMO.sub('',n)).strip()
+    p=EMO.sub('',p).strip()
+    if p.upper().startswith('GRÁTIS') : p='Grátis'+p[6:]
+    if p in('—',''): p=''
+    if h=='—': h=''
+    return dict(t=t.replace('~',''),n=n,j=j,w=EMO.sub('',w).strip(),a='' if a=='—' else a,p=p,h=h,sug=int(bool(sug)),chk=int(bool(chk)),st=st,k=k)
+def stops(k,n=0): return [stop(**{x:s[x] for x in s}) for s in blk(k,n)['stops']]
+def leg(to,l='',s='',k='',t='',c=''):
+    f=lambda x:'' if x.strip() in('—','-') else EMO.sub('',x).strip()
+    to,l,s,k,t,c=map(f,(to,l,s,k,t,c))
+    c=c.replace('grátis a pé','').replace('(incluído)','incluído')
+    if c=='grátis':c=''
+    if c=='passe':c='Free Pass'
+    if not l: l='A pé'
+    if l=='A pé' and not k: k,t=t,''
+    return dict(to=to,l=l,s=s,k=k,t=t,c=c)
+def legs(k,n=0): return [leg(**x) for x in blk(k,n)['legs']]
+def mp(k,n=0): return blk(k,n)['map'][0]
+def M(*p): return 'https://www.google.com/maps/dir/'+'/'.join(x.replace(' ','+') for x in p)
+def find(L,x): return next(s for s in L if x in s['n'])
+D=[]
+def day(d,wd,city,title,scene,st,lg,m,tips,sub=''):
+    for s in st:
+        if s['n'].startswith('SHIBUYA'): s['n']='Shibuya Sky ao pôr do sol'
+    D.append(dict(d=d,wd=wd,c=city,title=title,sub=sub,sc=scene,stops=st,legs=lg,map=m,tips=tips))
+W=lambda x:['warn',x]; T=lambda x:['tip',x]
+AX='Shinjuku Washington Hotel Annex'
+day('08','sex','toquio','Chegada em Tóquio','plane',[
+ stop('17:55','Pouso em Narita','Voo LA 6034, operado pela Qatar. Imigração, malas e alfândega levam cerca de 1 hora. Tenham os dois QR codes do Visit Japan Web salvos como print.','Aeroporto de Narita','','',k='trip'),
+ stop('19:00','Balcão Airport Limousine','Retirem ou comprem o bilhete no saguão de desembarque, até 30 min antes do embarque. Parada 11 no Terminal 1, 16 no Terminal 2 ou 8 no Terminal 3.','Saguão de desembarque','¥3.600 · R$ 119','Linha de Shinjuku 7h–23h',chk=1,k='trip'),
+ stop('19:30','Ônibus até a porta do hotel','Entreguem as malas ao funcionário e guardem a etiqueta. Desçam no anúncio “Shinjuku Washington Hotel”.','','','120–150 min',k='trip'),
+ stop('21:30','Shinjuku Washington Hotel Annex','Check-in da primeira base: 7 noites.','3-2-9 Nishi-Shinjuku, Shinjuku-ku',k='hotel',st='ok'),
+ stop('22:00','Jantar leve por perto','Izakayas e ramens de Nishi-Shinjuku ficam abertos até tarde. Fiquem acordados até umas 23h para acertar o fuso.','Nishi-Shinjuku',k='food')],
+ [leg('Hotel','Limousine Bus','Narita → Shinjuku Washington Hotel','','120–150 min','¥3.600 · R$ 119')],
+ M('Narita International Airport',AX),
+ [T('Durmam no voo Doha → Narita: ele cobre exatamente a noite do corpo de vocês.'),T('Saquem de ¥30.000 a ¥50.000 (R$ 990 a 1.650) num caixa do 7-Eleven ou dos Correios.'),W('Se perderem o último ônibus, o N’EX vai até a Estação de Shinjuku (¥3.250 · R$ 107). Confiram o último horário.')])
+s=stops('09/01'); k=find(s,'Kusama'); k.update(st='ok',p='',h='Slot 16h–17h30, entrada até 16h30'); find(s,'47都').update(n='Izakaya dos saquês das 47 províncias',j='夢酒 新宿本店')
+find(s,'Mirante')['w']='Torre do governo de Tóquio, projeto de Kenzō Tange. Vista de 360° que, em dia claro de janeiro, alcança o Monte Fuji. Gratuito e perto do hotel.'
+find(s,'Kabukicho')['p']='Grátis'
+day('09','sáb','toquio','Gōtoku-ji, Kusama e Shinjuku','shinjuku',s,legs('09/01'),mp('09/01'),[W('O ingresso do Kusama não tem reembolso nem troca. Se o dia atrasar, cortem o mirante.'),T('A Odakyu é uma ferrovia privada, com catraca própria no lado sul de Shinjuku. O Suica funciona.'),T('Para fechar a noite: New York Bar, 52º andar do Park Hyatt. Couvert de cerca de ¥2.700 (R$ 89).')])
+s=stops('10/01')
+day('10','dom','toquio','Ueno, Akihabara e Ginza','ginza',s,legs('10/01'),mp('10/01'),[W('Os jardins do Palácio fecham às 16h no inverno. Para conseguir entrar, encurtem Ueno e Akihabara e cheguem até 15h30.'),T('A coleção permanente do Museu de Arte Ocidental é grátis hoje: 2º domingo do mês.'),T('Outra opção de jantar: Kaiten Sushi Ginza Onodera, ¥3.000–5.000 (R$ 99–165).')])
+s=stops('11/01'); c=next(x for x in s if 'gatos' in x['n']); s.remove(c)
+sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(st='buy',p='¥3.400 · R$ 112',h='Slot 16:00–16:15')
+i=s.index(find(s,'Hikarie')); s.insert(i+1,stop('18:50','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
+lg=legs('11/01'); lg.insert(1,leg('Udon Shin','','Saída norte do Meiji Jingu, lado de Yoyogi','a pé pelo parque')); lg.insert(2,leg('Takeshita','JR Yamanote','Yoyogi → Harajuku','2 min','8 min','¥150 · R$ 5'))
+for x in lg:
+    x['to']=x['to'].replace(' · Shi-no-Cafe','').replace('Takeshita · Omotesando','Omotesando')
+day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,mp('11/01'),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Pôr do sol por volta de 16h50. O deck aberto fecha com vento forte ou chuva.'),T('É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
+day('12','ter','toquio','Tokyo DisneySea','sea',[
+ stop('07:50','Saída do hotel','O parque abre às 9h. A baldeação em Hatchōbori evita a caminhada longa da Tokyo Station.',k='trip'),
+ stop('09:00','Tokyo DisneySea','Sete “portos” com tema marítimo: Veneza, vila mediterrânea, Nova York dos anos 1910 e um vulcão. Não existe em nenhum outro lugar.','1-13 Maihama, Urayasu, Chiba','','9h–21h',chk=1,st='ok')],
+ legs('12/01')[:-1]+[leg('Hotel','Mesmo caminho de volta','Tokyo DisneySea → Maihama → Shinjuku','8 min','~50 min','¥700 · R$ 23')],mp('12/01'),[T('O fura-fila (Disney Premier Access) só se compra no app, no próprio dia: ¥1.500–2.500 (R$ 50–83) por atração.'),T('Jantem no parque: a volta leva uns 50 min.')])
+s=stops('13/01'); g=s[0]; g.update(n='Museu Ghibli',st='ok',p='',h='Entrada às 11h, sem hora de saída')
+s[2].update(n='À tarde: Tokyo Fuji ou Printing Museum',st='dec',k='museum',w='Tokyo Fuji (Hachiōji): 30 mil obras, de Rubens a Monet, ¥1.300, fecha às 17h. Printing Museum (Bunkyō): tipografia e design gráfico, com oficina e prensa de 1835, ¥400, entrada até 17h30.',a='Hachiōji: 492-1 Yanomachi · Bunkyō: 1-3-3 Suido',p='¥1.300 · R$ 43 ou ¥400 · R$ 13',h='Os dois fecham segunda')
+lg=legs('13/01'); lg[3]['to']='Tokyo Fuji Art Museum (opção 1)'; lg[4]['to']='Hotel, saindo de Hachiōji'
+lg.insert(4,leg('Printing Museum (opção 2)','JR Chūō + caminhada','Kichijōji → Iidabashi','13 min','~45 min'))
+lg.insert(5,leg('Curry Bondy','Toei Shinjuku','Shinjuku → Jimbōchō','1 min','10 min','¥180 · R$ 6')); lg[6].update(to='Hotel',l='Toei Shinjuku',s='Jimbōchō → Shinjuku',k='8 min',t='15 min',c='¥180 · R$ 6')
+lg.insert(5,leg('Shinjuku, vindo de Hachiōji','JR Chūō Rapid','Hachiōji → Shinjuku','','48 min','¥570 · R$ 19'))
+day('13','qua','toquio','Museu Ghibli e Jimbōchō','forest',s,lg,mp('13/01'),[W('Levem o passaporte do Matheus e a My Page impressa. O Wi-Fi falha em algumas entradas. Os dois entram juntos.'),T('Saíram de Mitaka até 14h15? Dá para ir a Hachiōji. Depois das 14h30, com chuva ou cansaço, vão ao Printing Museum.'),T('Não se pode fotografar dentro do Museu Ghibli.')],'Tarde a decidir no dia')
+s=stops('14/01'); s=[x for x in s]; find(s,'Terraço').update(n='Terraço do centro cultural, à noite')
+find(s,'Kotokiya').update(w='Confiram endereço e horário antes de ir.')
+lg=legs('14/01'); [x.update(l='Toei Asakusa + Toei Ōedo',s='Asakusa → Kuramae → Ryōgoku') for x in lg if 'Hokusai' in x['to']]
+day('14','qui','toquio','Asakusa, Kappabashi e Skytree','asakusa',s,lg,mp('14/01'),[T('A iluminação do Skytree acende perto do pôr do sol, às 16h50. É a hora da foto na Jukken Bridge.'),T('A volta a pé pelo Sumida River Walk leva 20 min. Aberto das 7h às 22h.'),W('Último trem de Asakusa por volta de 00h15. Deixem a mala grande pronta: o Takkyūbin sai amanhã cedo.')])
+s=stops('15/01'); s[0].update(w='Deixem as mochilas no armário da estação e façam o check-in à noite: poupa 50 min de luz.',k='trip')
+s=[stop('10:00','Despachar a mala grande','Takkyūbin na recepção do hotel, com destino ao Royal Park Canvas Kyoto Nijo e entrega em 18/01.','Recepção do Annex','~¥2.000–2.500 por mala · R$ 66–83','',chk=1,k='trip'),stop('10:55','Ônibus 1117 para Kawaguchiko','Do Busta Shinjuku, a uns 10 min a pé do hotel. Chega 12:40.','Busta Shinjuku, 4º andar','¥2.200 · R$ 73','1h45',st='buy',k='trip')]+s
+for x in s:
+    if x['n'] in('Fujikyu Railway até Shimoyoshida','Trem de volta + shuttle ao hotel'): x['k']='trip'
+    if x['n'].startswith('pôr'): x.update(n='Pôr do sol na Honchō-dōri',k='see')
+lg=legs('15/01'); lg[0].update(l='Ônibus expresso',t='1h45',s='Busta Shinjuku → Kawaguchiko (河口湖駅)')
+day('15','sex','fuji','Kawaguchiko e Pagode Chureito','fuji',s,lg,mp('15/01'),[W('Confirmem o shuttle do hotel nos dois sentidos. O da manhã do dia 16 é o mais importante.'),T('Na mochila: remédios, carregadores, uma troca de roupa e um térmico. A mala só reaparece em Kyoto.'),T('O pagode fica no alto de 398 degraus.')])
+day('16','sáb','hakone','Lago Kawaguchi e ida a Hakone','lake',[
+ stop('08:30','Lago Kawaguchi e Oishi Park','A margem norte tem a vista clássica do Fuji refletido na água. Opcional, se o céu abrir.','Oishi Park, Fujikawaguchiko','Grátis · ônibus ¥200 · R$ 7','24h'),
+ stop('11:00','Check-out e shuttle','Shuttle do hotel até a estação Kawaguchiko, às 11:15.','The Gran Resort Princess',k='hotel'),
+ stop('11:30','Ônibus Fujikyu para Gotemba','Chega às 13:00.','Estação Kawaguchiko','¥1.750 · R$ 58','70–90 min',st='buy',k='trip'),
+ stop('13:00','Almoço em Gotemba','Atravessem a estação: o ônibus chega pela saída Fujisan (富士山口) e o próximo sai pela Hakone Otome (箱根乙女口).','Estação Gotemba',k='food'),
+ stop('13:50','Ônibus Odakyu para Sengokukōgen','Desçam em 仙石高原, uma parada depois de Sengoku. Não aceita dinheiro, só Suica ou cartão por aproximação.','Gotemba, saída Hakone Otome','','~25 min',st='buy',k='trip'),
+ stop('14:20','Compras para o jantar','Sengokuhara tem pouca coisa aberta à noite. O quarto tem cozinha e churrasqueira.','Sengokuhara',k='shop'),
+ stop('15:00','Rakuten STAY Hakone','Check-in por tablet, das 15h às 22h. Sem recepção e sem guarda-volumes. Onsen natural dentro do quarto.','Sengokuhara, Hakone',k='hotel',st='ok'),
+ stop('16:00','Campo de susuki','O campo de capim dourado fica a 3 min a pé do hotel.','Sengokuhara','Grátis','')],
+ legs('16/01 (manhã)')+legs('16/01 (tarde)')[1:],M('The Gran Resort Princess Fujikawaguchiko','Kawaguchiko Station','Gotemba Station','Sengokukogen Bus Stop Hakone','Rakuten STAY Hakone Susukigahara'),
+ [W('São só 8 ônibus por dia de Gotemba a Hakone. Se perderem o das 13:50, o próximo é 15:20.'),W('Salvem o código de acesso do Rakuten STAY offline antes de sair de Kawaguchiko.'),T('Com tempo aberto, dá para ficar mais no lago: Fujikyu 13:00, depois Odakyu 15:20.')])
+lg=legs('17/01'); lg[-1].update(l='Ônibus substituto do teleférico + ônibus',s='Ōwakudani → Tōgendai → 仙石高原')
+day('17','dom','hakone','Circuito de Hakone','torii',[
+ stop('09:00','Ônibus até Tōgendai','6 minutos do hotel até o lago.','仙石高原','Free Pass','',k='trip'),
+ stop('09:30','Barco pirata no Lago Ashi','Réplica de galeão que cruza o lago de cratera até Moto-Hakone em 30 min.','Tōgendai','Free Pass','30 min'),
+ stop('10:15','Santuário de Hakone','Do ano 757, na floresta, com o torii vermelho plantado dentro do lago.','Moto-Hakone','Grátis','24h'),
+ stop('11:30','Amazake Chaya','Casa de chá de 400 anos, telhado de sapé, na antiga estrada Tōkaidō. Peçam amazake e mochi grelhado.','O ônibus para na porta','¥400 · R$ 13','7h–17h30',sug=1,k='food'),
+ stop('13:00','Hakone Open-Air Museum','120 esculturas ao ar livre, pavilhão Picasso e escalda-pés de água termal.','Chōkoku-no-Mori','¥2.000 · R$ 66','9h–17h, todos os dias',chk=1,k='museum'),
+ stop('15:30','Sōunzan e Ōwakudani','Funicular, teleférico e vale vulcânico. Provem os ovos de casca preta.','Ōwakudani','Free Pass · ovos ¥500 · R$ 17','Fecha 17h',chk=1),
+ stop('17:00','Volta ao hotel','Ônibus substituto até Tōgendai e ônibus até 仙石高原.','','Free Pass','',chk=1,k='trip'),
+ stop('18:30','Jantar no quarto e onsen','Churrasqueira no terraço e onsen privativo.','Rakuten STAY',k='food')],lg,mp('17/01'),
+ [W('O teleférico entre Ōwakudani e Tōgendai estará em manutenção de 12/01 a 26/02. Há ônibus substituto a cada 15 min, aceito com o Free Pass. De Sōunzan a Ōwakudani funciona.'),T('Confiram na véspera: vento forte para o barco e gás vulcânico fecha Ōwakudani.')])
+P=stops('18/01')[0]; P.update(w='Museu enterrado na floresta, com Monet, Renoir, Picasso e Van Gogh, e trilha de esculturas na mata.')
+day('18','seg','kyoto','Pola Museum e Shinkansen para Kyoto','gion',[P,
+ stop('11:00','Buscar as mochilas e check-out','Sem recepção não há guarda-volumes. Se o check-out for cedo, saiam antes e vejam se o museu guarda as mochilas.','Rakuten STAY',k='hotel',chk=1),
+ stop('12:00','Ônibus direto a Odawara','Cerca de 1 hora de descida.','Sengokuhara','Free Pass','~1h',k='trip'),
+ stop('14:00','Shinkansen Hikari para Kyoto','Assentos D e E. O Fuji aparece de 10 a 20 min depois de Odawara, na janela E.','Estação Odawara','¥12.100 · R$ 399','~2h',st='buy',chk=1,k='trip'),
+ stop('16:45','Royal Park Canvas Kyoto Nijo','Check-in a partir das 15h. A mala do Takkyūbin deve estar aqui.','Nishinokyo Shokushi-chō 22-7',k='hotel',st='ok'),
+ stop('18:30','Gion e Hanamikoji','Casas de madeira, lanternas e casas de chá. Ao anoitecer é quando se vê alguma maiko a caminho de um compromisso.','Gion, Higashiyama-ku','Grátis','')],
+ legs('18/01 —')+legs('18/01 (noite)'),M('Rakuten STAY Hakone Susukigahara','Pola Museum of Art','Odawara Station','Kyoto Station','The Royal Park Canvas Kyoto Nijo','Gion Hanamikoji','The Royal Park Canvas Kyoto Nijo'),
+ [W('O Hikari para em Odawara só a cada 2 horas, e o Nozomi não para. Planejem o dia em volta do trem.'),W('Várias vielas de Gion proíbem fotos, com multa de ¥10.000 (R$ 330).')])
+s=stops('19/01'); s[3].update(n='Yoshikien',w='Jardim vizinho ao Isuien, que fecha às terças.',p='¥250 · R$ 8',h='Aberto na terça',chk=1)
+day('19','ter','kyoto','Bate-volta a Nara','nara',s,[x|{'to':x['to'].replace('Isuien','Yoshikien')} for x in legs('19/01')],mp('19/01'),[T('Em Nara tudo é a pé, de 10 a 20 min entre as paradas.'),T('Sobrou manhã ou tarde? O Castelo Nijō fica a 10 min do hotel: ¥1.300 (R$ 43), 8h45–16h.')])
+day('20','qua','kyoto','Miyama, a aldeia de sapé','miyama',[
+ stop('08:30','Trem para Hiyoshi','A JR San-in sai de Nijō, ao lado do hotel, sem baldeação até Hiyoshi.','Estação Nijō','¥1.490 · R$ 49','1h50 no total',chk=1,k='trip'),
+ stop('10:30','Kayabuki-no-Sato','Aldeia de 50 casas com telhado de sapé de até 200 anos, ainda habitadas. Em janeiro costuma ter neve.','Kitamura, Miyama-chō, Nantan','Grátis','~9h–17h',chk=1),
+ stop('12:30','Kayabuki Folk Museum','Uma das casas, aberta como museu.','Kitamura','¥300 · R$ 10','',chk=1,k='museum'),
+ stop('15:00','Volta a Kyoto','Confiram o último ônibus Nantan logo na chegada.','','¥1.490 · R$ 49','1h50',chk=1,k='trip')],legs('20/01'),mp('20/01'),
+ [W('O ônibus Nantan tem poucas saídas e pode ser cancelado com neve. Confirmem na véspera.'),T('Plano B: Arashiyama pela manhã e Kinkaku-ji à tarde, ambos por cerca de ¥500 (R$ 17).')])
+s=stops('21/01')
+day('21','qui','kyoto','Fushimi Inari, Oyamazaki e Kiyomizu','inari',s,legs('21/01'),M('The Royal Park Canvas Kyoto Nijo','Fushimi Inari Taisha','Asahi Group Oyamazaki Villa Museum of Art','Nishiki Market','Sanjusangendo','Kiyomizu-dera','The Royal Park Canvas Kyoto Nijo'),[T('Cheguem ao Fushimi Inari às 7h. Depois das 9h, lota.'),T('O ônibus 206 serve Kiyomizu, Gion e Sanjūsangen-dō: ¥230 (R$ 8), pago ao descer.'),W('O dia tem cinco deslocamentos. Se pesar, cortem Oyamazaki.')])
+s=[stop('11:00','Check-out e trem para Osaka','JR San-in até Kyoto e Special Rapid até Osaka.','Royal Park Canvas','¥770 · R$ 25','~45 min',k='trip'),stop('12:15','Malas no APA Namba Ekihigashi','O check-in é depois. Peçam o quarto Standard Twin de 15 m².','4-29 Sennichimae, Chūō-ku',k='hotel',st='ok')]+stops('22/01')
+day('22','sex','osaka','Chegada em Osaka e Dōtonbori','neon',s,legs('22/01') and [leg('Osaka','JR San-in + JR Special Rapid','Nijō → Kyoto → Osaka','','45 min','¥770 · R$ 25')]+legs('22/01'),M('The Royal Park Canvas Kyoto Nijo','Osaka Station','APA Hotel Namba Ekihigashi','Hakugintei Honmachi','Shinsaibashi Parco','Kuromon Ichiba Market','Dotonbori','APA Hotel Namba Ekihigashi'),[W('O Hakugintei fecha às 15h e só abre de segunda a sexta. Cheguem até 14h.'),T('A noite inteira é a pé, e termina na porta do hotel.')])
+s=stops('23/01'); find(s,'Castelo').update(h='Torre 9h–17h · parque aberto')
+lg=legs('23/01'); lg=[x for x in lg if x['to']!='(na volta)']; lg[-1]['s']='Tanimachi 4-chōme → Tanimachi 9-chōme → Nippombashi'
+day('23','sáb','osaka','Katsuō-ji, Minoh e Castelo','daruma',s,lg,mp('23/01'),[W('A torre do castelo fecha às 17h. Se quiserem entrar, pulem Nakanoshima; se não, o parque e as muralhas valem no fim da tarde.'),W('O ônibus 29 para Katsuō-ji passa a cada 1 ou 2 horas. Táxi de Senri-Chūō: cerca de ¥4.000 (R$ 132).')])
+day('24','dom','osaka','Universal Studios Japan','park',[
+ stop('08:00','Saída do hotel','A fila da catraca toma uns 20 min num domingo.',k='trip'),
+ stop('09:00','Wizarding World of Harry Potter','Forbidden Journey e Flight of the Hippogriff não estão no Express Pass. Façam primeiro.','2-1-33 Sakurajima, Konohana-ku','','Parque ~9h–21h',st='ok',chk=1),
+ stop('11:00','Jurassic Park, Minions e Hollywood Dream','O Flying Dinosaur está no Express Pass: confiram a janela no voucher.','','','',st='ok',chk=1),
+ stop('13:30','Almoço','Comam antes das 15h. Depois não há intervalo.',k='food'),
+ stop('15:25','Portão da Super Nintendo World','Entrada na área das 15:30 às 16:30.','','','',st='ok'),
+ stop('15:30','Mario Kart: Koopa’s Challenge','Vão direto, sem parar para fotos.','','','15:30–16:00',st='ok'),
+ stop('16:00','Mine Cart Madness','Direto da saída do Mario Kart.','','','16:00–16:30',st='ok'),
+ stop('16:30','Yoshi’s Adventure e lojas','Se puderem ficar na área: pôr do sol por volta de 17h15 e tudo aceso depois.','','','',chk=1)],legs('24/01'),mp('24/01'),
+ [W('As janelas do Express Pass são coladas, de 30 min cada. Estejam no portão às 15h25.'),T('Registrem os ingressos no app do USJ antes de sair do Brasil.')])
+day('25','seg','osaka','Dia livre: Himeji, Kobe ou Osaka','himeji',[
+ stop('A','Himeji','O castelo mais bem preservado do Japão, original do século XVII, a 15 min a pé da estação. Combina com o jardim Kōko-en.','1h de trem de Osaka','¥1.000 · R$ 33','9h–16h',sug=1,st='dec'),
+ stop('B','Kobe','Casas ocidentais de Kitano, teleférico de Nunobiki e Kobe beef.','20 min de trem de Osaka','Trem ¥420 · R$ 14','',sug=1,st='dec'),
+ stop('C','Osaka devagar','Abeno Harukas (¥2.000), Shitennō-ji (¥300), aquário Kaiyukan (¥2.700) e o bairro retrô Shinsekai.','Osaka','Conforme a escolha','',sug=1,st='dec')],
+ [x|{'to':x['to'].replace('Castelo de Himeji','Himeji')} for x in legs('25/01')]+[leg('Kobe','JR Special Rapid','Osaka → Sannomiya','','20 min','¥420 · R$ 14')],M('APA Hotel Namba Ekihigashi','Himeji Castle','Koko-en Garden','APA Hotel Namba Ekihigashi'),[T('Segunda-feira é bem mais vazia que domingo em Himeji e Kobe.'),T('Não fazer nada também vale. O dia anterior é exaustivo e o seguinte tem trem.')],'Escolham no dia')
+s=stops('26/01 (tarde'); s[0].update(k='hotel',st='ok',n='Park Hotel Tokyo',w='Ligado à estação Shiodome por passagem interna. A vista do lobby, no 25º andar, pega a Torre de Tóquio.')
+s=[stop('10:00','Umeda Sky Building','Dois arranha-céus ligados por um mirante em anel no 39º andar.','1-1-88 Ōyodonaka, Kita-ku','¥2.000 · R$ 66','9h30–22h30',sug=1),stop('11:30','Grand Front Osaka','Últimas compras e almoço, colado na estação.','Umeda',k='shop',sug=1),stop('13:30','Shinkansen para Tóquio','Nozomi, 2h30. Assentos D e E: o Fuji fica na janela E.','Estação Shin-Osaka','¥14.720 · R$ 486','2h30',st='buy',chk=1,k='trip')]+s
+lg=legs('26/01 (manhã')+legs('26/01 (tarde'); lg[-1].update(l='A pé',s='',k='15 min',t='',c='')
+day('26','ter','toquio','Umeda, Shinkansen e Ginza','tower',s,lg,M('APA Hotel Namba Ekihigashi','Umeda Sky Building','Shin-Osaka Station','Tokyo Station','Park Hotel Tokyo Shiodome','Ad Museum Tokyo Caretta Shiodome','Ginza Graphic Gallery','Tsukiji Tama Sushi Honten','Park Hotel Tokyo Shiodome'),[W('O ADMT fecha às 18h. Se chegarem depois das 17h15, pulem para o ggg.'),T('As lojas de Ginza fecham às 20h.')])
+s=stops('27/01')
+s[-1].update(w='Voltem a Shiodome e jantem por perto, sem malas. O hotel tem restaurantes no 25º andar, com vista.',k='food')
+lg=legs('27/01')[:-2]+[leg('Hotel','Toei Ōedo','Daimon → Shiodome','5 min','10 min','¥180 · R$ 6')]
+day('27','qua','toquio','Tsukiji, Roppongi e Torre de Tóquio','tower',s,lg,mp('27/01').replace('Haneda+Airport+Terminal+3','Park+Hotel+Tokyo+Shiodome'),[W('O Kurogin não aceita cartão de crédito. Levem dinheiro.'),T('Quatro museus é muito. O prédio do National Art Center é grátis: dá para ver só a arquitetura.'),T('O ingresso do Suntory dá ¥100 de desconto no 21_21. Façam as malas hoje à noite.')],'Último dia inteiro')
+day('28','qui','toquio','Voo de volta','plane',[
+ stop('05:40','Acordar e check-out','Deixem as malas prontas na véspera.','Park Hotel Tokyo',k='hotel'),
+ stop('06:10','Ōedo até Daimon','Pela passagem interna do hotel até a estação Shiodome. Uma parada.','Estação Shiodome','','2 min',k='trip'),
+ stop('06:20','Toei Asakusa até Haneda','Desçam no Terminal 3.','Estação Daimon','¥540 · R$ 18','~22 min',chk=1,k='trip'),
+ stop('07:00','Check-in no Terminal 3','LA7491, operado pela Japan Airlines.','Haneda Terminal 3',k='trip'),
+ stop('09:50','Decolagem para Londres','Conexão de 5h em Heathrow, sem sair do aeroporto. Porto Alegre dia 29, 08:30.','',k='trip')],
+ [leg('Haneda T3','Toei Ōedo + Toei Asakusa','Shiodome → Daimon → Haneda Terminal 3','por dentro do prédio','~24 min','¥540 · R$ 18')],mp('28/01'),[T('Confiram na véspera o horário do primeiro trem.'),T('Plano B: táxi até Haneda, ¥6.000–8.000 (R$ 198–264), uns 25 min.'),W('A conexão apertada é Guarulhos: 1h45 para pegar as malas, passar na alfândega e redespachar.')])
+f=lambda x:round((x-32)*5/9)
+def wx(c,rows): return {d:dict(h=f(h),l=f(l),i=i,t=t) for d,h,l,i,t in rows}
+WX={'toquio':wx('',[('08',47,37,'cloud','Nublado'),('09',54,39,'cloud-sun','Sol e nuvens'),('10',54,39,'cloud-sun','Mais sol que nuvens'),('11',53,40,'cloud-drizzle','Nublado, garoa isolada'),('12',54,39,'cloud','Muitas nuvens'),('13',54,40,'cloud-rain','Chuva fraca à tarde'),('14',53,39,'cloud-sun','Parcialmente ensolarado'),('26',46,32,'cloud-sun','Sol, depois nuvens'),('27',45,35,'cloud','Nublado'),('28',46,35,'cloud-sun','Parcialmente ensolarado')]),
+'kyoto':wx('',[('18',43,29,'cloud','Nublado'),('19',44,31,'cloud','Bastante nublado'),('20',46,33,'cloud-snow','Neve e chuva de manhã'),('21',43,30,'cloud-sun','Sol e algumas nuvens')]),
+'osaka':wx('',[('22',48,35,'cloud-rain','Nublado, chuva à tarde'),('23',53,41,'cloud-rain','Nublado, chuva à tarde'),('24',52,41,'cloud','Muitas nuvens'),('25',51,35,'cloud','Nublado')])}
+days={}
+for c in WX: days.update(WX[c])
+U={'toquio':'https://www.accuweather.com/en/jp/hiro/1508872/january-weather/1508872?year=2027','kyoto':'https://www.accuweather.com/en/jp/hotoku/2334447/january-weather/2334447?year=2027','osaka':'https://www.accuweather.com/en/jp/osaka-shi/3-225007_1_al/january-weather/3-225007_1_al?year=2027','fuji':'https://www.accuweather.com/en/jp/fujikawaguchiko-machi/2334040/january-weather/2334040','hakone':'https://www.accuweather.com/en/jp/hakone-machi/218562/january-weather/218562'}
+CK=[
+['s1','buy','27/12','Shibuya Sky, slot 16:00–16:15 de 11/01','Abre às 12h de Brasília. Site oficial para não residentes, com os dados dos passaportes.','R$ 224'],
+['s2','buy','29/12','Shinkansen Odawara → Kyoto, 18/01','Smart EX, Hikari, assentos D e E.','R$ 798'],
+['s3','buy','29/12','Shinkansen Shin-Osaka → Tóquio, 26/01','As vendas abrem 25/12 às 22h. Assentos D e E.','~R$ 972'],
+['s4','buy','30/12','Ônibus Shinjuku → Kawaguchiko, 15/01','Nº 1117, 10:55 → 12:40, em highway-buses.jp.','R$ 145'],
+['s5','buy','30/12','Ônibus Kawaguchiko → Gotemba, 16/01','Fujikyu das 11:30.','R$ 116'],
+['s6','buy','30/12','Ônibus Gotemba → 仙石高原, 16/01','Odakyu das 13:50. Tarifa a confirmar.',''],
+['s7','buy','30/12','Limousine Bus Narita → hotel, 08/01','Site da Tokyo Airport Transportation.','R$ 238'],
+['s8','buy','31/12','Hakone Free Pass, 2 dias','App EMot. Usem em 17 e 18/01.','R$ 330'],
+['s9','buy','31/12','Carregar o Suica','¥5.000 na Apple Wallet.','R$ 165'],
+['s10','buy','31/12','eSIM da Monique','Saily Japão, 20 GB. Confiram se o celular aceita eSIM.','R$ 128'],
+['s11','buy','31/12','Reservar a sala VIP em Heathrow','My Lounge, Terminal 3, no app do Priority Pass.','£12'],
+['p1','prep','','Visit Japan Web','Gerar os dois QR codes, imigração e alfândega, e salvar como print.',''],
+['p2','prep','','Imprimir a My Page do Ghibli','Depois do e-mail “Notification of Ticket Display Start”.',''],
+['p3','prep','','Registrar os ingressos no app do USJ','E ver se dá para ficar na Nintendo World depois das 16h30.',''],
+['p4','prep','','Confirmar o shuttle do Gran Resort Princess','Por escrito, nos dois sentidos.',''],
+['p5','prep','','Confirmar o check-out do Rakuten STAY','E salvar o código de acesso offline.',''],
+['p6','prep','','Confirmar os ônibus de Miyama','Podem ser cancelados com neve.',''],
+['p7','prep','','Conferir o ônibus substituto em Hakone','Teleférico Ōwakudani–Tōgendai em manutenção de 12/01 a 26/02.',''],
+['p8','prep','','Checar o seguro viagem do cartão','Se não cobrir, contratar um.',''],
+['p9','prep','','Desligar o roaming de dados da Vivo','E definir o eSIM como linha de dados.',''],
+['p10','prep','','Confirmar o terminal do LA8085','A JAL chega no Terminal 3 de Heathrow.',''],
+['p11','prep','','Pedir o Standard Twin no APA Namba','15 m², em vez do Standard de 11 m².','']]
+H=[['08–15/01','toquio','Shinjuku Washington Hotel Annex','3-2-9 Nishi-Shinjuku, Shinjuku-ku','Estação Shinjuku, Saída Sul, 8 min','7 noites'],
+['15–16/01','fuji','The Gran Resort Princess Fujikawaguchiko','Kodachi 3919, Fujikawaguchiko','Shuttle da estação Kawaguchiko','1 noite'],
+['16–18/01','hakone','Rakuten STAY Hakone Susuki Grass Fields','Sengokuhara, Hakone','Parada 仙石高原, 5 min. Sem recepção','2 noites'],
+['18–22/01','kyoto','The Royal Park Canvas Kyoto Nijo','Nishinokyo Shokushi-chō 22-7, Nakagyō-ku','Estação Nijō, 5 min','4 noites'],
+['22–26/01','osaka','APA Hotel Namba Ekihigashi','4-29 Sennichimae, Chūō-ku','Estação Nippombashi, 3 min','4 noites'],
+['26–28/01','toquio','Park Hotel Tokyo','Shiodome Media Tower, 1-7-1 Higashi-Shimbashi','Ligado à estação Shiodome','2 noites']]
+B=[['bus','1h45','Ônibus 1117','Sex 15/01','¥2.200 · R$ 73'],['bus','~2h45','Dois ônibus, com troca em Gotemba','Sáb 16/01','¥1.750 · R$ 58 + trecho Odakyu a confirmar'],['train-front','~3h','Ônibus a Odawara + Shinkansen Hikari','Seg 18/01','¥12.100 · R$ 399'],['train-front','45 min','JR Special Rapid','Sex 22/01','¥770 · R$ 25'],['train-front','2h30','Shinkansen Nozomi','Ter 26/01','¥14.720 · R$ 486']]
+days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
+for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
+out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo)
+ic={}
+for n in 'house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind'.split():
+    t=open(f'node_modules/lucide-static/icons/{n}.svg').read(); ic[n]=re.sub(r'\s+',' ',t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]).strip()
+out['ic']=ic
+json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
+for d in D: print(d['d'],d['title'],len(d['stops']),len(d['legs']),[ (s['t'],s['n'],s['k']) for s in d['stops']][:14])
