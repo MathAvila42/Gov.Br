@@ -27,3 +27,6 @@ O app chama `api.open-meteo.com` direto do navegador (sem chave), sobrepõe os d
 ## Sincronização
 Não há sincronização entre celulares: as marcações ficam no localStorage de cada aparelho. `claude.use('db')` só funciona quando a página roda como artifact do Claude.
 Artifact original: https://claude.ai/artifact/6BgsFkQkN4GFjjxVL8TrCV
+
+## Publicação
+Toda mudança vai para o `main`: commit no branch de trabalho, PR e merge no `main`, e depois deploy de produção do `main` no Vercel (projeto `japao-2027`).
