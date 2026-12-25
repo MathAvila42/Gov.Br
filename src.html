@@ -353,7 +353,7 @@ if(v){fx=v;try{localStorage.setItem('jp27fx',JSON.stringify(v))}catch(e){}if(loc
 /* cartão para o taxista */
 function taxi(k){const T=$('#taxi');let jn,ja,tel='',pt,ro,mq;
 if(k[0]==='h'){const h=X.hotels[+k.slice(1)];jn=h[6]||h[2];ja=h[7]||h[3];tel=h[8]||'';pt=h[2];ro=h[3];mq=h[7]||h[2]+' '+CN[h[1]]}
-else{const[dd,i]=k.slice(1).split('-'),d=byD(dd),s=d.stops[+i];jn=s.j||s.n;ja=s.j?s.a:'';pt=s.n;ro=s.a;mq=(s.j||s.n)+' '+CN[d.c]+' Japan'}
+else{const[dd,i]=k.slice(1).split('-'),d=byD(dd),s=d.stops[+i];jn=s.j||s.n;ja=s.j?s.a:'';pt=s.n;ro=s.j?'':s.a;mq=(s.j||s.n)+' '+CN[d.c]+' Japan'}
 T.innerHTML=`<button class="x" data-close aria-label="Fechar">${ic('x')}</button><p class="ph" lang="ja">ここまでお願いします。</p><p class="pt">“Por favor, até aqui.”</p><p class="jn" lang="ja">${esc(jn)}</p>${ja?`<p class="ja" lang="ja">${esc(ja)}</p>`:`<p class="ja">${esc(ro||'')}</p>`}${tel?`<a class="tel" href="tel:${esc(tel.replace(/-/g,''))}">${ic('phone')} ${esc(tel)}</a>`:''}<p class="ro"><b>${esc(pt)}</b>${esc(ja?ro:'')}${ja?'':' Sem nome em japonês no roteiro: mostrem também o mapa.'}</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mq)}" target="_blank" rel="noopener">${ic('map-pin')}Abrir no Google Maps</a>`;
 T.hidden=false;document.body.style.overflow='hidden';T.querySelector('.x').focus()}
 function untaxi(){const T=$('#taxi');if(T.hidden)return;T.hidden=true;document.body.style.overflow=''}
