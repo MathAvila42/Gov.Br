@@ -52,8 +52,13 @@ s=stops('09/01'); k=find(s,'Kusama'); k.update(st='ok',p='',h='Slot 16h–17h30,
 find(s,'Mirante')['w']='Torre do governo de Tóquio, projeto de Kenzō Tange. Vista de 360° que, em dia claro de janeiro, alcança o Monte Fuji. Gratuito e perto do hotel.'
 find(s,'Kabukicho')['p']='Grátis'
 day('09','sáb','toquio','Gōtoku-ji, Kusama e Shinjuku','shinjuku',s,legs('09/01'),mp('09/01'),[W('O ingresso do Kusama não tem reembolso nem troca. Se o dia atrasar, cortem o mirante.'),T('A Odakyu é uma ferrovia privada, com catraca própria no lado sul de Shinjuku. O Suica funciona.'),T('Para fechar a noite: New York Bar, 52º andar do Park Hyatt. Couvert de cerca de ¥2.700 (R$ 89).')])
-s=stops('10/01')
-day('10','dom','toquio','Ueno, Akihabara e Ginza','ginza',s,legs('10/01'),mp('10/01'),[W('Os jardins do Palácio fecham às 16h no inverno. Para conseguir entrar, encurtem Ueno e Akihabara e cheguem até 15h30.'),T('A coleção permanente do Museu de Arte Ocidental é grátis hoje: 2º domingo do mês.'),T('Outra opção de jantar: Kaiten Sushi Ginza Onodera, ¥3.000–5.000 (R$ 99–165).')])
+s=stops('10/01'); i=s.index(find(s,'Lojas de Ginza'))
+s.insert(i+1,stop('19:00','Pâtisserie TEN&','Sobremesa depois do soba, na galeria embaixo dos trilhos entre Yurakuchō e Shimbashi. Para comer no local (até 19h30), reservem pela TableCheck; para levar, até 20h. Confiram o horário perto da data.','Hibiya OKUROJI H01, 1-7-1 Uchisaiwaichō, Chiyoda-ku','','Para levar 12h–16h e 17h30–20h · no local 17h30–19h30',chk=1,k='food'))
+s[i+1]['j']='パティスリーテンアンド 日比谷OKUROJI'
+lg=legs('10/01'); k=next(n for n,x in enumerate(lg) if x['to'].startswith('Ginza'))
+lg[k]['to']='Ginza (Kagari Soba e lojas)'
+lg[k+1:k+1]=[leg('Pâtisserie TEN&','','','10 min, sentido Shimbashi'),leg('Three Hundred Bar','','','10 min, de volta a Ginza')]
+day('10','dom','toquio','Ueno, Akihabara e Ginza','ginza',s,lg,M(AX,'National Museum of Western Art Tokyo','Ameya-Yokocho','Akihabara Station','Imperial Palace East Gardens','Mitsubishi Ichigokan Museum','Ginza Six','Hibiya OKUROJI','Three Hundred Bar Ginza',AX),[W('Os jardins do Palácio fecham às 16h no inverno. Para conseguir entrar, encurtem Ueno e Akihabara e cheguem até 15h30.'),T('A coleção permanente do Museu de Arte Ocidental é grátis hoje: 2º domingo do mês.'),T('Outra opção de jantar: Kaiten Sushi Ginza Onodera, ¥3.000–5.000 (R$ 99–165).')])
 s=stops('11/01'); c=next(x for x in s if 'gatos' in x['n']); s.remove(c)
 sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(st='buy',p='¥3.400 · R$ 112',h='Slot 16:00–16:15')
 i=s.index(find(s,'Hikarie')); s.insert(i+1,stop('18:50','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
