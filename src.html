@@ -140,6 +140,11 @@ nav a[aria-current]{background:var(--or);color:#fff;padding:0 18px 0 15px}nav a[
 .fr .jp{font-size:19px;line-height:1.35;letter-spacing:0}.fr small{color:var(--mut);font-size:13px;grid-column:1}.fr .pt{font-size:15px;grid-column:1}
 .fr .sp.on,.sheet .btn.on{background:var(--or);color:#fff}.fr .sp{grid-column:2;grid-row:1/4;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ort);display:grid;place-items:center}
 .tb a[href^="tel:"]{white-space:nowrap;color:var(--ort)}
+.ta{width:100%;min-height:130px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);padding:14px 16px;font:inherit;color:var(--ink);resize:vertical;box-sizing:border-box}.ta:focus{outline:2px solid var(--or2)}
+.inp{width:100%;height:50px;border:0;border-radius:25px;background:var(--card);box-shadow:var(--sh);padding:0 18px;font:inherit;color:var(--ink);box-sizing:border-box;margin-top:10px}.inp:focus{outline:2px solid var(--or2)}
+.seg{display:flex;gap:8px;margin:4px 0 12px}.seg button{flex:1;height:44px;display:grid;place-items:center;border-radius:22px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:500}.seg button[aria-pressed=true]{background:var(--or);color:#fff}
+.pd{padding:14px 16px;margin-bottom:8px}.pd b{font-weight:500;display:block;line-height:1.3}.pd small{color:var(--mut);font-size:13px}.pd .rs{margin-top:8px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:14px;padding:10px 12px}
+.rp{background:var(--soft);color:var(--ort);border-radius:14px;padding:8px 12px;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:26px;background:var(--card);box-shadow:var(--sh);font-weight:500;margin-top:10px;width:100%;color:var(--ink)}
 </style>
 </head>
@@ -278,7 +283,7 @@ const cities=()=>`<div class="scr">${Object.keys(CN).map(c=>`<button class="city
 const V={
 inicio(){const n=dif(),d=cur();const h=n>1?`Japão em ${n} dias`:n===1?'Japão é amanhã':live()?`Dia ${1-n} no Japão`:'Nossa viagem ao Japão';
 const nx=X.ck.filter(c=>c[1]==='buy'&&!done[c[0]]).slice(0,3);
-return`<header class="top"><span class="ava">${art('fuji')}</span><div><b>Matheus e Monique</b><small>8 a 28 de janeiro de 2027</small></div><a class="rnd" href="#lista" aria-label="Pendências">${ic('bell')}<span class="dot" id="dot" ${due()?'':'hidden'}></span></a></header>
+return`<header class="top"><span class="ava">${art('fuji')}</span><div><b>Matheus e Monique</b><small>8 a 28 de janeiro de 2027</small></div><a class="rnd" href="#pedir" aria-label="Pedir mudança no app" style="margin-right:8px">${ic('square-pen')}</a><a class="rnd" href="#lista" aria-label="Pendências">${ic('bell')}<span class="dot" id="dot" ${due()?'':'hidden'}></span></a></header>
 <h1>${h} 🧳</h1><div class="clk" id="clk"><span>${clk()}</span></div>
 <div class="srch">${ic('search')}<input id="q" type="search" placeholder="Buscar lugar ou prato" aria-label="Buscar no roteiro" value="${esc(q)}" autocomplete="off"><a class="chip" href="#rota">${ic('map-pin')}${CN[d.c]}</a></div>
 <div id="res"></div><div id="home">${cities()}
@@ -307,8 +312,17 @@ lista(){const g={};X.ck.filter(c=>c[1]==='buy').forEach(c=>(g[c[2]]??=[]).push(c
 <h2>Comprar</h2>${Object.keys(g).map(k=>`<p class="dl">${k}${k==='27/12'?', às 12h de Brasília':''}</p>${g[k].map(ckb).join('')}`).join('')}
 <h2>Preparar</h2>${X.ck.filter(c=>c[1]==='prep').map(ckb).join('')}
 <h2>Já garantido</h2><div class="card tb"><div><span>Hospedagem</span><b>20 noites, 6 hotéis</b></div><div><span>Yayoi Kusama</span><b>09/01, 16h</b></div><div><span>DisneySea</span><b>12/01</b></div><div><span>Museu Ghibli</span><b>13/01, 11h</b></div><div><span>Universal + Express Pass 4</span><b>24/01, 15h30</b></div></div>`},
+pedir(){const who=localStorage.getItem('jp27who')||'',cod=localStorage.getItem('jp27cod')||'';
+return`<div class="vh"><a class="rnd" href="#inicio" aria-label="Voltar">${ic('chevron-left')}</a><span>Pedir mudança</span></div>
+<h1 style="margin-top:6px">Pedir uma mudança</h1><p class="kick" style="margin:6px 0 16px">Escrevam o que querem mudar no app, como numa mensagem. O Claude ajusta, publica e responde aqui em alguns minutos. Se tiver dúvida, ele pergunta.</p>
+<p class="kick">Quem está pedindo?</p><div class="seg">${['Monique','Matheus'].map(n=>`<button data-who="${n}" aria-pressed="${who===n}">${n}</button>`).join('')}</div>
+<div id="rp"></div><textarea class="ta" id="pt" placeholder="Ex.: no dia 15, trocar o almoço por um lugar de hōtō perto do lago" aria-label="Pedido"></textarea>
+${cod?'':'<input class="inp" id="pc" type="password" autocomplete="off" placeholder="Código do app (só na primeira vez)" aria-label="Código do app">'}
+<button class="btn" id="ps" style="width:100%;margin-top:12px">${ic('send')}Enviar pedido</button><p class="src" id="pm" role="status"></p>
+<h2>Pedidos</h2><div id="pl"><p class="src">${cod?'Carregando…':'Os pedidos aparecem aqui depois do primeiro envio.'}</p></div>${cod?'<p class="src"><button class="lk" id="pz" style="min-height:0">Trocar o código</button></p>':''}`},
 guia(){const t=r=>`<div class="card tb">${r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 return`<div class="vh"><h1>Guia rápido</h1></div>
+<a class="btn2" href="#pedir" style="margin:6px 0 4px">${ic('square-pen')}Pedir uma mudança no app</a>
 <h2 style="margin-top:8px">Converter ienes</h2><div class="srch" style="margin:0">${ic('banknote')}<input id="yen" inputmode="numeric" placeholder="Valor em ¥" aria-label="Valor em ienes"><span class="chip" id="brl">R$ 0</span></div><p class="src">${fx?`Cotação de hoje (${esc(fx.d)}): ¥1.000 = R$ ${(fx.r*1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}. O conversor usa essa. Os preços do roteiro seguem ¥1.000 = R$ 33.`:'Cotação usada no roteiro: ¥1.000 = R$ 33.'}</p>
 <h2>Frases em japonês</h2><p class="src" style="margin:-4px 0 10px">Toquem no alto-falante para ouvir, ou no texto para mostrar em letra grande. O som usa a voz em japonês do celular.</p>${FR.map((f,i)=>`<div class="card fr"><span class="jp" lang="ja" data-fr="${i}" role="button" tabindex="0">${esc(f[0])}</span><small>${esc(f[1])}</small><span class="pt">${esc(f[2])}</span><button class="sp" data-say="${i}" aria-label="Ouvir: ${esc(f[2])}">${ic('volume-2')}</button></div>`).join('')}
 <h2>Trem e metrô</h2>${t([['JR','Ferrovia nacional. A Yamanote é o anel verde'],['Tokyo Metro','Metrô principal, logo “M” azul'],['Toei','Metrô municipal, folha verde'],['Odakyu e outras','Privadas, com catraca própria'],['Suica','Vale em todas. Carreguem ¥8.000 até 09/01'],['JR Pass','Não compensa para este roteiro']])}
@@ -329,7 +343,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen'){const v=+e.target.value.replace(/\D/g,'');$('#brl').textContent='R$ '+(v*(fx?fx.r:.033)).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}});
 addEventListener('hashchange',()=>go());
 go(1);
-function rw(){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
+function rw(){if(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))return;if(location.hash==='#pedir'&&$('#pt')&&$('#pt').value)return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
 /* previsão ao vivo do Open-Meteo (sem chave), guardada no aparelho para usar offline */
 const OM={toquio:[35.69,139.70],fuji:[35.50,138.76],hakone:[35.23,139.02],kyoto:[35.01,135.75],osaka:[34.67,135.50]};
 const wmo=c=>c===0?['sun','Céu limpo']:c<=2?['cloud-sun',c===1?'Predomínio de sol':'Sol entre nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud-fog','Nevoeiro']:c<=57?['cloud-drizzle','Garoa']:c<=67?['cloud-rain',c>=65?'Chuva forte':'Chuva']:c<=77?['cloud-snow','Neve']:c<=82?['cloud-rain','Pancadas de chuva']:c<=86?['cloud-snow','Pancadas de neve']:['cloud-lightning','Trovoadas'];
@@ -350,6 +364,27 @@ if(!Object.keys(days).length)return;try{localStorage.setItem('jp27wx',JSON.strin
 if(r&&r.ok){const j=await r.json();if(j.rates&&j.rates.BRL)v={r:j.rates.BRL,d:j.date.split('-').reverse().slice(0,2).join('/')}}
 if(!v){r=await fetch('https://open.er-api.com/v6/latest/JPY');if(r.ok){const j=await r.json();if(j.rates&&j.rates.BRL)v={r:j.rates.BRL,d:new Date(j.time_last_update_unix*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}}}
 if(v){fx=v;try{localStorage.setItem('jp27fx',JSON.stringify(v))}catch(e){}if(location.hash==='#guia')rw()}}catch(e){}})();
+/* pedidos de mudança (api/pedido.js no Vercel → issue no GitHub → automação do Claude) */
+let prN=null,prT=null;
+const prEsc=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+async function prLoad(){const L=$('#pl'),c=localStorage.getItem('jp27cod');if(!L||!c)return;
+if(!navigator.onLine){L.innerHTML='<p class="src">Sem internet: os pedidos aparecem quando a conexão voltar.</p>';return}
+try{const r=await fetch('/api/pedido?codigo='+encodeURIComponent(c)),j=await r.json();if(!$('#pl'))return;
+if(!j.ok){L.innerHTML=`<p class="src">${esc(j.erro||'Não consegui carregar os pedidos.')}</p>`;if(r.status===401)localStorage.removeItem('jp27cod');return}
+L.innerHTML=j.pedidos.length?j.pedidos.map(p=>`<div class="card pd"><small>#${p.n} · ${new Date(p.criado).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} · ${p.aberto?(p.resposta&&!/^Recebi, estou ajustando/.test(p.resposta)?'Esperando resposta de vocês':'Em andamento'):'Feito'}</small><b>${esc(p.titulo)}</b>${p.resposta?`<div class="rs">${prEsc(p.resposta)}</div>`:''}${p.aberto?`<button class="lk" data-reply="${p.n}" style="min-height:40px">${ic('message-circle')}Responder</button>`:''}</div>`).join(''):'<p class="src">Nenhum pedido ainda.</p>'}catch(e){L.innerHTML='<p class="src">Não consegui carregar os pedidos.</p>'}}
+function prReply(n){prN=n;const R=$('#rp');if(R)R.innerHTML=n?`<div class="rp"><span>Respondendo ao pedido #${n}</span><button class="lk" data-reply="0" style="min-height:0">Cancelar</button></div>`:'';const t=$('#pt');if(t){t.placeholder=n?'Escreva a resposta':'Ex.: no dia 15, trocar o almoço por um lugar de hōtō perto do lago';t.focus()}}
+async function prSend(){const m=$('#pm'),t=$('#pt').value.trim(),who=localStorage.getItem('jp27who'),pc=$('#pc'),c=pc?pc.value.trim():localStorage.getItem('jp27cod');
+if(!who){m.textContent='Escolham quem está pedindo.';return}if(t.length<5){m.textContent='Escrevam o pedido.';return}if(!c){m.textContent='Digitem o código do app.';return}
+if(!navigator.onLine){m.textContent='Sem internet agora. O texto continua aqui; enviem quando a conexão voltar.';return}
+const b=$('#ps');b.disabled=true;m.textContent='Enviando…';
+try{const r=await fetch('/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:c,quem:who,texto:t,n:prN||undefined})}),j=await r.json();
+if(j.ok){localStorage.setItem('jp27cod',c);m.textContent=prN?'Resposta enviada.':'Pedido enviado! O Claude responde aqui em alguns minutos.';$('#pt').value='';if(pc)pc.remove();prReply(null);prLoad()}
+else{m.textContent=j.erro||'Não deu certo. Tentem de novo.';if(r.status===401){localStorage.removeItem('jp27cod')}}}catch(e){m.textContent='Não consegui enviar. Confiram a internet e tentem de novo.'}b.disabled=false}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-who]');if(w){localStorage.setItem('jp27who',w.dataset.who);document.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',x===w));return}
+const rp=e.target.closest('[data-reply]');if(rp){prReply(+rp.dataset.reply||null);return}if(e.target.closest('#ps')){prSend();return}
+if(e.target.closest('#pz')){localStorage.removeItem('jp27cod');go(1)}});
+addEventListener('hashchange',()=>{clearInterval(prT);prN=null;if(location.hash==='#pedir'){prLoad();prT=setInterval(prLoad,30000)}});
+if(location.hash==='#pedir'){prLoad();prT=setInterval(prLoad,30000)}
 /* cartão para o taxista */
 function taxi(k){const T=$('#taxi');let jn,ja,tel='',pt,ro,mq;
 if(k[0]==='h'){const h=X.hotels[+k.slice(1)];jn=h[6]||h[2];ja=h[7]||h[3];tel=h[8]||'';pt=h[2];ro=h[3];mq=h[7]||h[2]+' '+CN[h[1]]}
