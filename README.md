@@ -33,3 +33,6 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 - **Frases:** 16 frases em japonês no Guia, com áudio pela voz do próprio celular e opção de mostrar em letra grande (lista `FR` no `src.html`).
 - **Relógio duplo:** hora de Brasília e do Japão na tela inicial.
 - **Emergência:** 110, 119, Japan Visitor Hotline (24h) e os consulados do Brasil em Tóquio e Nagoia (horário comercial). O plantão consular ficou como pendência para conferir no site oficial.
+
+## Horários marcados
+`AP` em `data.py` lista o que tem hora certa (slots, abertura de parque, ônibus, Shinkansen, voo), com a hora de sair e de onde. Aparece no dia, na tela inicial (os dois próximos) e em Pendências (todos). Durante a viagem, o próximo ganha contorno e contagem regressiva.

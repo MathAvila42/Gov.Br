@@ -39,14 +39,16 @@ def day(d,wd,city,title,scene,st,lg,m,tips,sub=''):
     D.append(dict(d=d,wd=wd,c=city,title=title,sub=sub,sc=scene,stops=st,legs=lg,map=m,tips=tips))
 W=lambda x:['warn',x]; T=lambda x:['tip',x]
 AX='Shinjuku Washington Hotel Annex'
-day('08','sex','toquio','Chegada em Tóquio','plane',[
+D08=[
  stop('17:55','Pouso em Narita','Voo LA 6034, operado pela Qatar. Imigração, malas e alfândega levam cerca de 1 hora. Tenham os dois QR codes do Visit Japan Web salvos como print.','Aeroporto de Narita','','',k='trip'),
  stop('19:00','Balcão Airport Limousine','Retirem ou comprem o bilhete no saguão de desembarque, até 30 min antes do embarque. Parada 11 no Terminal 1, 16 no Terminal 2 ou 8 no Terminal 3.','Saguão de desembarque','¥3.600 · R$ 119','Linha de Shinjuku 7h–23h',chk=1,k='trip'),
  stop('19:30','Ônibus até a porta do hotel','Entreguem as malas ao funcionário e guardem a etiqueta. Desçam no anúncio “Shinjuku Washington Hotel”.','','','120–150 min',k='trip'),
  stop('21:30','Shinjuku Washington Hotel Annex','Check-in da primeira base: 7 noites.','3-2-9 Nishi-Shinjuku, Shinjuku-ku',k='hotel',st='ok'),
- stop('22:00','Jantar leve por perto','Izakayas e ramens de Nishi-Shinjuku ficam abertos até tarde. Fiquem acordados até umas 23h para acertar o fuso.','Nishi-Shinjuku',k='food')],
- [leg('Hotel','Limousine Bus','Narita → Shinjuku Washington Hotel','','120–150 min','¥3.600 · R$ 119')],
- M('Narita International Airport',AX),
+ stop('22:15','Ichiran — Shinjuku Chūō Higashiguchi','Primeiro jantar: o ramen de tonkotsu (caldo de osso de porco) servido em cabines individuais. Pede-se na máquina de tíquetes e marca-se no papel o ponto do macarrão, a força do caldo e o picante. Fiquem acordados até umas 23h para acertar o fuso.','Peace Bldg. B1F, 3-34-11 Shinjuku, Shinjuku-ku — 2 min da estação Shinjuku-sanchōme e perto da saída Leste-Central da JR Shinjuku','','Aberto até de madrugada (24h segundo o Gurunavi) · confiram no site',chk=1,k='food')]
+D08[-1]['j']='一蘭 新宿中央東口店'
+day('08','sex','toquio','Chegada em Tóquio','plane',D08,
+ [leg('Hotel','Limousine Bus','Narita → Shinjuku Washington Hotel','','120–150 min','¥3.600 · R$ 119'),leg('Ichiran','A pé','','20 min, atravessando para o lado leste da estação'),leg('Hotel','A pé','','20 min')],
+ M('Narita International Airport',AX,'Ichiran Shinjuku Central East Entrance',AX),
  [T('Durmam no voo Doha → Narita: ele cobre exatamente a noite do corpo de vocês.'),T('Saquem de ¥30.000 a ¥50.000 (R$ 990 a 1.650) num caixa do 7-Eleven ou dos Correios.'),W('Se perderem o último ônibus, o N’EX vai até a Estação de Shinjuku (¥3.250 · R$ 107). Confiram o último horário.')])
 s=stops('09/01'); k=find(s,'Kusama'); k.update(st='ok',p='',h='Slot 16h–17h30, entrada até 16h30'); find(s,'47都').update(n='Izakaya dos saquês das 47 províncias',j='夢酒 新宿本店')
 find(s,'Mirante')['w']='Torre do governo de Tóquio, projeto de Kenzō Tange. Vista de 360° que, em dia claro de janeiro, alcança o Monte Fuji. Gratuito e perto do hotel.'
@@ -205,7 +207,23 @@ H=[['08–15/01','toquio','Shinjuku Washington Hotel Annex','3-2-9 Nishi-Shinjuk
 B=[['bus','1h45','Ônibus 1117','Sex 15/01','¥2.200 · R$ 73'],['bus','~2h45','Dois ônibus, com troca em Gotemba','Sáb 16/01','¥1.750 · R$ 58 + trecho Odakyu a confirmar'],['train-front','~3h','Ônibus a Odawara + Shinkansen Hikari','Seg 18/01','¥12.100 · R$ 399'],['train-front','45 min','JR Special Rapid','Sex 22/01','¥770 · R$ 25'],['train-front','2h30','Shinkansen Nozomi','Ter 26/01','¥14.720 · R$ 486']]
 days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
 for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
-out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo)
+# Compromissos com hora marcada: [dia, hora, o quê, janela, sair às, de onde, observação]
+AP=[
+ ['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:30','Saiam do Santuário Suga até','Toei Shinjuku + Toei Ōedo até Ushigome-Yanagichō, 18 min.'],
+ ['11','16:00','Shibuya Sky','Slot 16:00–16:15','15:45','Saiam do Shibuya Parco até','5 a 10 min a pé. Cheguem dentro dos 15 min do slot.'],
+ ['12','09:00','Tokyo DisneySea','Abertura às 9h','07:50','Saiam do hotel até','Cerca de 50 min, com baldeação em Ginza e em Hatchōbori.'],
+ ['13','11:00','Museu Ghibli','Entrada às 11h','10:00','Saiam do hotel até','JR Chūō Rapid até Mitaka (32 min) e 15 min a pé pela alameda do rio, ou o ônibus Gatobus.'],
+ ['15','10:55','Ônibus 1117 para Kawaguchiko','Busta Shinjuku, 10:55','10:30','Saiam do hotel até','10 min a pé até o Busta. Despachem a mala grande antes, às 10h. O ônibus sai no horário exato.'],
+ ['16','11:15','Shuttle e ônibus para Gotemba','Shuttle 11:15 · ônibus Fujikyu 11:30','11:00','Check-out e saída do hotel até','O shuttle leva à estação Kawaguchiko, de onde sai o ônibus para Gotemba.'],
+ ['16','13:50','Ônibus Odakyu para Sengokukōgen','Gotemba, saída Hakone Otome (箱根乙女口)','13:35','Saiam do almoço em Gotemba até','Atravessar a estação leva uns 10 min. Só Suica ou cartão por aproximação.'],
+ ['16','15:00','Check-in no Rakuten STAY Hakone','Por tablet, das 15h às 22h','','','Sem recepção: cheguem antes das 22h.'],
+ ['18','14:00','Shinkansen Hikari para Kyoto','Odawara, 14h · assentos D e E','12:00','Ônibus para Odawara, em Sengokuhara, às','Cerca de 1h de descida até Odawara.'],
+ ['24','09:00','Universal Studios Japan','Abertura por volta das 9h','08:00','Saiam do hotel até','29 min de trem e uns 20 min de fila na catraca.'],
+ ['24','15:30','Super Nintendo World e Mario Kart','Área 15:30–16:30 · Mario Kart 15:30–16:00','15:10','Sigam para a área até','Mine Cart Madness logo depois, 16:00–16:30. Almocem antes das 15h.'],
+ ['26','13:30','Shinkansen Nozomi para Tóquio','Shin-Osaka, 13h30 · assentos D e E','13:05','Saiam do Grand Front Osaka até','Metrô Midosuji de Umeda a Shin-Osaka, 2 estações. A estação é grande: contem uns 10 min até a plataforma.'],
+ ['28','09:50','Voo para Londres','Haneda, Terminal 3 · check-in às 7h','06:10','Saiam do hotel até','Toei Ōedo até Daimon e Toei Asakusa até Haneda, uns 24 min. Acordar às 5h40.'],
+]
+out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo,ap=AP)
 ic={}
 for n in 'house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw volume-2 clock-3 house-plus languages arrow-left-right'.split():
     t=open(f'node_modules/lucide-static/icons/{n}.svg').read(); ic[n]=re.sub(r'\s+',' ',t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]).strip()
