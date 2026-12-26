@@ -39,6 +39,7 @@ h2{font-weight:400;font-size:23px;letter-spacing:-.03em;margin:32px 0 14px;line-
 .srch input{flex:1;min-width:0;border:0;background:none;height:46px;outline:0;font-size:16px}
 .srch:focus-within{outline:2px solid var(--or2)}
 .srch input::placeholder{color:var(--mut)}
+.cvx{width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--ort);display:grid;place-items:center;flex:none}
 .chip{background:var(--or);color:#fff;border-radius:26px;height:46px;padding:0 17px 0 13px;display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
 .chip .ic{width:16px;height:16px}
 .scr{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}
@@ -309,7 +310,7 @@ lista(){const g={};X.ck.filter(c=>c[1]==='buy').forEach(c=>(g[c[2]]??=[]).push(c
 <h2>Já garantido</h2><div class="card tb"><div><span>Hospedagem</span><b>20 noites, 6 hotéis</b></div><div><span>Yayoi Kusama</span><b>09/01, 16h</b></div><div><span>DisneySea</span><b>12/01</b></div><div><span>Museu Ghibli</span><b>13/01, 11h</b></div><div><span>Universal + Express Pass 4</span><b>24/01, 15h30</b></div></div>`},
 guia(){const t=r=>`<div class="card tb">${r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 return`<div class="vh"><h1>Guia rápido</h1></div>
-<h2 style="margin-top:8px">Converter ienes</h2><div class="srch" style="margin:0">${ic('banknote')}<input id="yen" inputmode="numeric" placeholder="Valor em ¥" aria-label="Valor em ienes"><span class="chip" id="brl">R$ 0</span></div><p class="src">${fx?`Cotação de hoje (${esc(fx.d)}): ¥1.000 = R$ ${(fx.r*1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}. O conversor usa essa. Os preços do roteiro seguem ¥1.000 = R$ 33.`:'Cotação usada no roteiro: ¥1.000 = R$ 33.'}</p>
+<h2 style="margin-top:8px">Converter moedas</h2><div class="srch" style="margin:0;padding-left:6px"><button class="cvx" id="cvx" aria-label="Inverter: ${cvR()?'converter de ienes para reais':'converter de reais para ienes'}">${ic('arrow-left-right')}</button><input id="yen" inputmode="${cvR()?'decimal':'numeric'}" placeholder="Valor em ${cvR()?'R$':'¥'}" aria-label="Valor em ${cvR()?'reais':'ienes'}"><span class="chip" id="brl">${cvR()?'¥ 0':'R$ 0'}</span></div><p class="src">${fx?`Cotação de hoje (${esc(fx.d)}): ¥1.000 = R$ ${(fx.r*1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}. O conversor usa essa. Os preços do roteiro seguem ¥1.000 = R$ 33.`:'Cotação usada no roteiro: ¥1.000 = R$ 33.'}</p>
 <h2>Frases em japonês</h2><p class="src" style="margin:-4px 0 10px">Toquem no alto-falante para ouvir, ou no texto para mostrar em letra grande. O som usa a voz em japonês do celular.</p>${FR.map((f,i)=>`<div class="card fr"><span class="jp" lang="ja" data-fr="${i}" role="button" tabindex="0">${esc(f[0])}</span><small>${esc(f[1])}</small><span class="pt">${esc(f[2])}</span><button class="sp" data-say="${i}" aria-label="Ouvir: ${esc(f[2])}">${ic('volume-2')}</button></div>`).join('')}
 <h2>Trem e metrô</h2>${t([['JR','Ferrovia nacional. A Yamanote é o anel verde'],['Tokyo Metro','Metrô principal, logo “M” azul'],['Toei','Metrô municipal, folha verde'],['Odakyu e outras','Privadas, com catraca própria'],['Suica','Vale em todas. Carreguem ¥8.000 até 09/01'],['JR Pass','Não compensa para este roteiro']])}
 <h2>Dinheiro e celular</h2>${t([['Saque','7-Eleven e Correios aceitam cartão estrangeiro'],['Só dinheiro','Maguroya Kurogin (27/01), templos e barracas'],['eSIM','Nubank para o Matheus, Saily para a Monique'],['Roaming da Vivo','Desligado']])}
@@ -326,7 +327,17 @@ function search(){const r=$('#res'),h=$('#home');if(!r)return;const t=norm(q.tri
 const o=[];X.days.forEach(d=>{d.stops.forEach(s=>{if(norm(s.n+' '+s.j+' '+s.w).includes(t))o.push([d,s,norm(s.n).includes(t)?0:1])})});o.sort((a,b)=>a[2]-b[2]);
 r.innerHTML=o.length?o.slice(0,30).map(([d,s])=>`<a class="card row" href="#dia-${d.d}"><span class="pic">${art(d.sc)}</span><span class="tx"><small>${esc(d.wd)}, ${d.d} jan · ${esc(s.t)}</small><b>${esc(s.n)}</b></span></a>`).join(''):`<p class="src">Nada com “${esc(q)}” no roteiro. Tentem o nome do bairro, do prato ou do museu.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){toggle(b.dataset.t);return}const c=e.target.closest('[data-c]');if(c){city=city===c.dataset.c?null:c.dataset.c;if(location.hash==='#dias'){const x=$('.scr').scrollLeft;go(1);$('.scr').scrollLeft=x}else location.hash='dias'}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen'){const v=+e.target.value.replace(/\D/g,'');$('#brl').textContent='R$ '+(v*(fx?fx.r:.033)).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}});
+/* conversor: ienes ⇄ reais, a direção fica salva no aparelho */
+const cvR=()=>localStorage.getItem('jp27cv')==='r',cvF=()=>fx?fx.r:.033;
+function cvNum(t){t=t.replace(/[^\d,.]/g,'');if(!cvR())return +t.replace(/\D/g,'');const c=t.lastIndexOf(',');return c>=0?+(t.slice(0,c).replace(/\D/g,'')+'.'+t.slice(c+1).replace(/\D/g,'')):+t.replace(/\./g,'')}
+function cvRun(){const i=$('#yen'),o=$('#brl');if(!i||!o)return;const v=cvNum(i.value)||0;
+o.textContent=cvR()?'¥ '+Math.round(v/cvF()).toLocaleString('pt-BR'):'R$ '+(v*cvF()).toLocaleString('pt-BR',{maximumFractionDigits:v<3000?2:0})}
+document.addEventListener('click',e=>{if(!e.target.closest('#cvx'))return;const i=$('#yen'),o=$('#brl'),r=!cvR();
+const prev=cvNum(i.value)?o.textContent.replace(/[^\d,]/g,''):'';localStorage.setItem('jp27cv',r?'r':'y');
+i.inputMode=r?'decimal':'numeric';i.placeholder='Valor em '+(r?'R$':'¥');i.setAttribute('aria-label','Valor em '+(r?'reais':'ienes'));
+e.target.closest('#cvx').setAttribute('aria-label','Inverter: '+(r?'converter de ienes para reais':'converter de reais para ienes'));
+i.value=r?prev:prev.replace(/\D/g,'');cvRun()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;search()}if(e.target.id==='yen')cvRun()});
 addEventListener('hashchange',()=>go());
 go(1);
 function rw(){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const y=scrollY,op=[...document.querySelectorAll('details')].map(d=>d.open);go(1);document.querySelectorAll('details').forEach((d,i)=>d.open=!!op[i]);scrollTo(0,y)}
