@@ -30,6 +30,3 @@ Artifact original: https://claude.ai/artifact/6BgsFkQkN4GFjjxVL8TrCV
 
 ## Publicação
 Toda mudança vai para o `main`: commit no branch de trabalho, PR e merge no `main`, e depois deploy de produção do `main` no Vercel (projeto `japao-2027`).
-
-## Pedidos pelo app
-`api/pedido.js` abre issues com o rótulo `pedido-app`; `.github/workflows/pedido.yml` aplica com o Claude, publica direto no `main` e responde na issue. Só roda para issues e comentários do dono do repositório. Ver README.
