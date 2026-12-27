@@ -82,7 +82,18 @@ h2{font-weight:400;font-size:23px;letter-spacing:-.03em;margin:32px 0 14px;line-
 .via{display:grid;grid-template-columns:44px 1fr;gap:0 10px;position:relative;font-size:13.5px;color:var(--mut);line-height:1.35;margin:-2px 0 7px}
 .via i{display:grid;place-items:center;width:44px;height:28px;color:var(--ort)}
 .via i .ic{width:17px;height:17px}
-.via span{padding:5px 4px 0}
+.via>div{padding:4px 4px 2px}
+.via .vh{font-weight:600;color:var(--ink);margin-bottom:2px}
+.via .vs{display:flex;gap:7px;align-items:flex-start;margin:1px 0 3px}
+.via .vs>.ic{flex:none;width:15px;height:15px;margin-top:2px;color:var(--ort)}
+.via .vs p{margin:0}
+.via .vs em{font-style:normal}
+.via .vs.ride{background:var(--card,#fff);border:1px solid var(--line,#e8e2d9);border-radius:8px;padding:5px 8px;margin:3px 0 4px}
+.via .vs.ride b{color:var(--ink)}
+.via .od{color:var(--ink)}.via .od span{color:var(--ort);font-weight:600}
+.via .vs.bald{color:var(--ink)}.via .vs.bald b{color:var(--ort)}
+.via .vs.pr p{display:inline-block;margin-left:22px;padding:1px 8px;border-radius:999px;background:#fff1c9;color:#7a5200;font-size:12.5px}
+.via .vs.ou p,.via .vs.obs p{margin-left:22px;font-style:italic}
 .via b{font-weight:500;color:var(--ink)}
 .via.back{margin-top:4px}
 .stop{display:grid;grid-template-columns:44px 1fr;gap:0 10px;position:relative}
@@ -307,8 +318,20 @@ ${(()=>{const a=apNext(2);return a.length?`<h2>Horários marcados</h2>${a.map(x=
 dias(){const L=X.days.filter(d=>!city||d.c===city);return`<div class="vh"><h1>Dia a dia</h1></div>${cities()}<div style="height:16px"></div>${L.map(rowD).join('')}${src(city)}`},
 dia(k){const d=byD(k),i=X.days.indexOf(d),p=X.days[i-1],n=X.days[i+1];
 /* deslocamento até a parada: só a pé, trem/metrô, ônibus, barco e teleférico */
-const VI={pe:'footprints',trem:'train-front',onibus:'bus',barco:'ship',cabo:'cable-car'};
-const via=(v,b)=>`<li class="via${b?' back':''}"><i>${ic(VI[v[0]]||'footprints')}</i><span>${b?'<b>Volta ao hotel</b> · ':''}${esc(v[1])}</span></li>`;
+const VI={pe:'footprints',trem:'train-front',metro:'train-front-tunnel',onibus:'bus',barco:'ship',cabo:'cable-car'};
+// deslocamento em passos: a pé, embarque/desembarque (estação, parada, porto), baldeação, preço
+const RK={'trem':['train-front','Trem','Estação'],'metrô':['train-front-tunnel','Metrô','Estação'],'ônibus':['bus','Ônibus','Parada'],'barco':['ship','','Porto'],'cabo':['cable-car','','Estação']};
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const plc=(k,x)=>/^(estação|porto|hotel|parada)/i.test(x)?cap(x):`${RK[k][2]} ${x}`;
+const vst=x=>{const t=x[0];
+ if(t==='pe')return`<div class="vs">${ic('footprints')}<p><b>A pé</b> · ${esc(x[1])}</p></div>`;
+ if(t==='ride'){const[,k,l,o,d,inf]=x,r=RK[k],nm=k==='ônibus'?`Ônibus ${l}`:r[1]?`${r[1]} · linha ${l}`:l;
+  return`<div class="vs ride">${ic(r[0])}<p><b>${esc(nm)}</b>${inf?` <em>${esc(inf)}</em>`:''}<br><span class="od">${esc(plc(k,o))} <span>→</span> ${esc(plc(k,d))}</span></p></div>`}
+ if(t==='bald')return`<div class="vs bald">${ic('repeat')}<p><b>Baldeação</b>${/^[A-ZÀ-Ú]/.test(x[1])?' · ':' '}${esc(x[1])}</p></div>`;
+ if(t==='preco')return`<div class="vs pr"><p>${esc(x[1])}</p></div>`;
+ if(t==='ou')return`<div class="vs ou"><p>ou ${esc(x[1])}</p></div>`;
+ return`<div class="vs obs"><p>${esc(x[1])}</p></div>`};
+const via=(v,b)=>`<li class="via${b?' back':''}"><i>${ic(VI[v[0]]||'footprints')}</i><div>${b?'<div class="vh">Volta ao hotel</div>':''}${v[1].map(vst).join('')}</div></li>`;
 const bd={ok:'Reservado',buy:'A comprar',dec:'Decidir no dia'};
 /* lugar com entrada paga: museus e atrações com preço, fora os já reservados ou a comprar antes */
 const pay=s=>{if(!/^(see|museum)$/.test(s.k)||!s.p||s.st==='ok'||s.st==='buy'||/^(Grátis|Free Pass|Trem|Conforme)/.test(s.p))return'';return/grátis/i.test(s.p)?'part':'pay'};

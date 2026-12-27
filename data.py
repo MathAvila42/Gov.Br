@@ -267,16 +267,19 @@ for x in D:
         r=[v for (d,nm),v in RES.items() if d==x['d'] and nm in st['n']]
         st['r']=r[0] if r else ['nao','','','']
 # deslocamentos no programa de cada dia (via.py)
-from via import VIA
+from via import VIA,parse
 for x in D:
-    for nm,m,t in VIA.get(x['d'],[]):
+    for nm,src in VIA.get(x['d'],[]):
+        st_=parse(src);r=[y for y in st_ if y[0]=='ride']
+        m={'trem':'trem','metrô':'metro','ônibus':'onibus','barco':'barco','cabo':'cabo'}[r[0][1]] if r else 'pe'
+        m,t=m,st_
         if nm=='>': x['back']=[m,t];continue
         hit=[st for st in x['stops'] if nm==st['n']] or [st for st in x['stops'] if nm in st['n']]
         assert len(hit)==1,(x['d'],nm,[st['n'] for st in hit])
         hit[0]['v']=[m,t]
 out['days']=D
 ic={}
-for n in 'ship cable-car house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw volume-2 clock-3 house-plus languages arrow-left-right'.split():
+for n in 'train-front-tunnel repeat ship cable-car house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw volume-2 clock-3 house-plus languages arrow-left-right'.split():
     t=open(f'node_modules/lucide-static/icons/{n}.svg').read(); ic[n]=re.sub(r'\s+',' ',t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]).strip()
 out['ic']=ic
 json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))

@@ -42,3 +42,5 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 
 ## Reserva nos lugares de comida
 `RES` em `data.py` marca cada lugar de comida: "Reservar" (com botão para o site e o valor da reserva para dois), "Reserva por telefone" ou "Sem reserva". Lugar sem entrada em `RES` aparece como "Sem reserva".
+
+Os deslocamentos em `via.py` são escritos em passos separados por ` | `: `pé`, `trem`/`metrô`/`ônibus`/`barco`/`cabo LINHA: ORIGEM > DESTINO: DETALHE`, `bald`, `$` (preço), `ou` e `obs`. A baldeação entre dois embarques seguidos é deduzida sozinha. No app, cada embarque aparece com estação (ou parada, ou porto) de origem e de destino.
