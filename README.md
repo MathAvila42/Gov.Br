@@ -27,7 +27,7 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 
 - **Sem internet:** `sw.js` guarda a página e os ícones; depois da primeira visita o app abre offline.
 - **Modo viagem:** de 8 a 28/01 (horário do Japão), o app abre no dia atual e marca a parada de agora e a seguinte.
-- **Taxista:** botão "Mostrar ao taxista" com nome e endereço em japonês dos hotéis (conferidos em sites de reserva) e das paradas que têm nome em japonês.
+- **Mostrar em japonês:** botão "Mostrar em japonês", com a frase ここに行きたいです (Quero ir a este lugar), com nome e endereço em japonês dos hotéis (conferidos em sites de reserva) e das paradas que têm nome em japonês.
 - **Câmbio:** o conversor do Guia usa a cotação do dia (Frankfurter/BCE; reserva open.er-api.com). Os preços do roteiro seguem ¥1.000 = R$ 33.
 - **Voltar ao hotel:** botão com a rota de transporte público no Google Maps, do lugar onde estiverem até o hotel daquela noite (em cada dia e, durante a viagem, na tela inicial).
 - **Frases:** 16 frases em japonês no Guia, com áudio pela voz do próprio celular e opção de mostrar em letra grande (lista `FR` no `src.html`).
@@ -36,3 +36,6 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 
 ## Horários marcados
 `AP` em `data.py` lista o que tem hora certa (slots, abertura de parque, ônibus, Shinkansen, voo), com a hora de sair e de onde. Aparece no dia, na tela inicial (os dois próximos) e em Pendências (todos). Durante a viagem, o próximo ganha contorno e contagem regressiva.
+
+## Deslocamentos no programa
+`via.py` diz, para cada parada, como chegar da parada anterior (ou do hotel), só a pé, trem/metrô, ônibus e, em Hakone, barco e teleférico. O `>` é a volta ao hotel. Aparece entre as paradas do Programa de cada dia.
