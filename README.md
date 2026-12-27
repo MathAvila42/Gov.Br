@@ -39,3 +39,6 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 
 ## Deslocamentos no programa
 `via.py` diz, para cada parada, como chegar da parada anterior (ou do hotel), só a pé, trem/metrô, ônibus e, em Hakone, barco e teleférico. O `>` é a volta ao hotel. Aparece entre as paradas do Programa de cada dia.
+
+## Reserva nos lugares de comida
+`RES` em `data.py` marca cada lugar de comida: "Reservar" (com botão para o site e o valor da reserva para dois), "Reserva por telefone" ou "Sem reserva". Lugar sem entrada em `RES` aparece como "Sem reserva".

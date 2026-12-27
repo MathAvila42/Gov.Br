@@ -55,7 +55,7 @@ find(s,'Mirante')['w']='Torre do governo de Tóquio, projeto de Kenzō Tange. Vi
 find(s,'Kabukicho')['p']='Grátis'
 day('09','sáb','toquio','Gōtoku-ji, Kusama e Shinjuku','shinjuku',s,legs('09/01'),mp('09/01'),[W('O ingresso do Kusama não tem reembolso nem troca. Se o dia atrasar, cortem o mirante.'),T('A Odakyu é uma ferrovia privada, com catraca própria no lado sul de Shinjuku. O Suica funciona.'),T('Para fechar a noite: New York Bar, 52º andar do Park Hyatt. Couvert de cerca de ¥2.700 (R$ 89).')])
 s=stops('10/01'); i=s.index(find(s,'Lojas de Ginza'))
-s.insert(i+1,stop('19:00','Pâtisserie TEN&','Sobremesa depois do soba, na galeria embaixo dos trilhos entre Yurakuchō e Shimbashi. Para comer no local (até 19h30), reservem pela TableCheck; para levar, até 20h. Confiram o horário perto da data.','Hibiya OKUROJI H01, 1-7-1 Uchisaiwaichō, Chiyoda-ku','','Para levar 12h–16h e 17h30–20h · no local 17h30–19h30',chk=1,k='food'))
+s.insert(i+1,stop('19:00','Pâtisserie TEN&','Sobremesa depois do soba, na galeria embaixo dos trilhos entre Yurakuchō e Shimbashi. Para comer no local, até 19h30; para levar, até 20h. Confiram o horário perto da data.','Hibiya OKUROJI H01, 1-7-1 Uchisaiwaichō, Chiyoda-ku','','Para levar 12h–16h e 17h30–20h · no local 17h30–19h30',chk=1,k='food'))
 s[i+1]['j']='パティスリーテンアンド 日比谷OKUROJI'
 lg=legs('10/01'); k=next(n for n,x in enumerate(lg) if x['to'].startswith('Ginza'))
 lg[k]['to']='Ginza (Kagari Soba e lojas)'
@@ -224,6 +224,29 @@ AP=[
  ['28','09:50','Voo para Londres','Haneda, Terminal 3 · check-in às 7h','06:10','Saiam do hotel até','Toei Ōedo até Daimon e Toei Asakusa até Haneda, uns 24 min. Acordar às 5h40.'],
 ]
 out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo,ap=AP)
+# Reserva nos lugares de comida: [situação, link, valor para dois, observação]
+# situação: rec = aceita reserva e vale reservar · tel = só por telefone · nao = não aceita ou não precisa
+GRATIS='sem taxa de reserva informada'
+RES={
+ ('09','47'):['rec','https://r.gnavi.co.jp/hv5ef79b0000/',GRATIS,'Pela Gurunavi (em japonês) ou por telefone. É sábado à noite em Kabukicho.'],
+ ('10','Kagari'):['nao','','','Não aceita reserva. A fila pode passar de 1 hora. Só dinheiro.'],
+ ('10','TEN&'):['tel','tel:0368075622','','Mesa para comer no local só por telefone, no próprio dia: 03-6807-5622. Para levar não precisa.'],
+ ('11','Udon Shin'):['rec','https://www.tablecheck.com/shops/udonshin/reserve','¥4.000 · R$ 132 (¥2.000 por pessoa, sem reembolso)','A taxa não inclui a refeição, paga à parte e só em dinheiro. A reserva não garante mesa: dá prioridade no horário marcado. Sem reserva, peguem a senha na porta a partir das 9h.'],
+ ('11','Michele'):['rec','https://www.tablecheck.com/shops/damichele-ebisu/reserve',GRATIS,'Mesa de 90 min. 11/01 é feriado (Dia da Maioridade): a casa cobra 5% de serviço em fins de semana e feriados.'],
+ ('14','Duck'):['nao','','','Fila. Não achei reserva para a loja de Asakusa.'],
+ ('14','Toriton'):['nao','','','Não aceita reserva. A espera pode passar de 1 hora: peguem a senha na chegada.'],
+ ('21','Engine'):['nao','','','Só aceita reserva para grupos de 3 ou mais pessoas.'],
+ ('26','Tama Sushi'):['rec','https://www.hotpepper.jp/strJ000117853/',GRATIS,'Reserva de mesa pela Hot Pepper (em japonês) ou por telefone.'],
+}
+for x in D:
+    for st in x['stops']:
+        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Não há fila comum: ou se reserva o horário, ou se pega a senha na porta logo cedo.')
+SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida')
+for x in D:
+    for st in x['stops']:
+        if st['k']!='food' or st['n'].startswith(SEMRES) or (x['d']=='24' and st['n']=='Almoço'): continue
+        r=[v for (d,nm),v in RES.items() if d==x['d'] and nm in st['n']]
+        st['r']=r[0] if r else ['nao','','','']
 # deslocamentos no programa de cada dia (via.py)
 from via import VIA
 for x in D:
