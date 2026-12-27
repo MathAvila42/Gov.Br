@@ -129,7 +129,7 @@ day('20','qua','kyoto','Miyama, a aldeia de sapé','miyama',[
  stop('12:30','Kayabuki Folk Museum','Uma das casas, aberta como museu.','Kitamura','¥300 · R$ 10','',chk=1,k='museum'),
  stop('15:00','Volta a Kyoto','Confiram o último ônibus Nantan logo na chegada.','','¥1.490 · R$ 49','1h50',chk=1,k='trip')],legs('20/01'),mp('20/01'),
  [W('O ônibus Nantan tem poucas saídas e pode ser cancelado com neve. Confirmem na véspera.'),T('Plano B: Arashiyama pela manhã e Kinkaku-ji à tarde, ambos por cerca de ¥500 (R$ 17).')])
-s=stops('21/01')
+s=stops('21/01'); find(s,'Engine').update(n='Kyoto Engine Ramen',j='京都炎神',w='Ramen perto do cruzamento Shijō-Kawaramachi.',a='580-2 Nakano-chō, Nakagyō-ku — 3 min a pé da estação Kawaramachi (Hankyu)',h='12h–22h · fecha terça e quarta (confiram)')
 day('21','qui','kyoto','Fushimi Inari, Oyamazaki e Kiyomizu','inari',s,legs('21/01'),M('The Royal Park Canvas Kyoto Nijo','Fushimi Inari Taisha','Asahi Group Oyamazaki Villa Museum of Art','Nishiki Market','Sanjusangendo','Kiyomizu-dera','The Royal Park Canvas Kyoto Nijo'),[T('Cheguem ao Fushimi Inari às 7h. Depois das 9h, lota.'),T('O ônibus 206 serve Kiyomizu, Gion e Sanjūsangen-dō: ¥230 (R$ 8), pago ao descer.'),W('O dia tem cinco deslocamentos. Se pesar, cortem Oyamazaki.')])
 s=[stop('11:00','Check-out e trem para Osaka','JR San-in até Kyoto e Special Rapid até Osaka.','Royal Park Canvas','¥770 · R$ 25','~45 min',k='trip'),stop('12:15','Malas no APA Namba Ekihigashi','O check-in é depois. Peçam o quarto Standard Twin de 15 m².','4-29 Sennichimae, Chūō-ku',k='hotel',st='ok')]+stops('22/01')
 day('22','sex','osaka','Chegada em Osaka e Dōtonbori','neon',s,legs('22/01') and [leg('Osaka','JR San-in + JR Special Rapid','Nijō → Kyoto → Osaka','','45 min','¥770 · R$ 25')]+legs('22/01'),M('The Royal Park Canvas Kyoto Nijo','Osaka Station','APA Hotel Namba Ekihigashi','Hakugintei Honmachi','Shinsaibashi Parco','Kuromon Ichiba Market','Dotonbori','APA Hotel Namba Ekihigashi'),[W('O Hakugintei fecha às 15h e só abre de segunda a sexta. Cheguem até 14h.'),T('A noite inteira é a pé, e termina na porta do hotel.')])
@@ -220,12 +220,21 @@ AP=[
  ['18','14:00','Shinkansen Hikari para Kyoto','Odawara, 14h · assentos D e E','12:00','Ônibus para Odawara, em Sengokuhara, às','Cerca de 1h de descida até Odawara.'],
  ['24','09:00','Universal Studios Japan','Abertura por volta das 9h','08:00','Saiam do hotel até','29 min de trem e uns 20 min de fila na catraca.'],
  ['24','15:30','Super Nintendo World e Mario Kart','Área 15:30–16:30 · Mario Kart 15:30–16:00','15:10','Sigam para a área até','Mine Cart Madness logo depois, 16:00–16:30. Almocem antes das 15h.'],
- ['26','13:30','Shinkansen Nozomi para Tóquio','Shin-Osaka, 13h30 · assentos D e E','13:05','Saiam do Grand Front Osaka até','Metrô Midosuji de Umeda a Shin-Osaka, 2 estações. A estação é grande: contem uns 10 min até a plataforma.'],
+ ['26','13:30','Shinkansen Nozomi para Tóquio','Shin-Osaka, 13h30 · assentos D e E','13:05','Saiam do Grand Front Osaka até','JR de Osaka a Shin-Osaka, 1 estação, 4 min. A estação é grande: contem uns 10 min até a plataforma.'],
  ['28','09:50','Voo para Londres','Haneda, Terminal 3 · check-in às 7h','06:10','Saiam do hotel até','Toei Ōedo até Daimon e Toei Asakusa até Haneda, uns 24 min. Acordar às 5h40.'],
 ]
 out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo,ap=AP)
+# deslocamentos no programa de cada dia (via.py)
+from via import VIA
+for x in D:
+    for nm,m,t in VIA.get(x['d'],[]):
+        if nm=='>': x['back']=[m,t];continue
+        hit=[st for st in x['stops'] if nm==st['n']] or [st for st in x['stops'] if nm in st['n']]
+        assert len(hit)==1,(x['d'],nm,[st['n'] for st in hit])
+        hit[0]['v']=[m,t]
+out['days']=D
 ic={}
-for n in 'house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw volume-2 clock-3 house-plus languages arrow-left-right'.split():
+for n in 'ship cable-car house calendar-days map list-checks book-open bell search map-pin sun cloud cloud-sun cloud-rain cloud-snow cloud-drizzle arrow-up-right chevron-left chevron-right train-front footprints bus plane bed-double check ticket snowflake luggage clock utensils shopping-bag landmark camera x wallet credit-card banknote phone armchair cloud-lightning cloud-fog wind mountain-snow car navigation wifi-off refresh-cw volume-2 clock-3 house-plus languages arrow-left-right'.split():
     t=open(f'node_modules/lucide-static/icons/{n}.svg').read(); ic[n]=re.sub(r'\s+',' ',t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]).strip()
 out['ic']=ic
 json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
