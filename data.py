@@ -84,12 +84,12 @@ find(s,'Kotokiya').update(w='Confiram endereço e horário antes de ir.')
 lg=legs('14/01'); [x.update(l='Toei Asakusa + Toei Ōedo',s='Asakusa → Kuramae → Ryōgoku') for x in lg if 'Hokusai' in x['to']]
 day('14','qui','toquio','Asakusa, Kappabashi e Skytree','asakusa',s,lg,mp('14/01'),[T('A iluminação do Skytree acende perto do pôr do sol, às 16h50. É a hora da foto na Jukken Bridge.'),T('A volta a pé pelo Sumida River Walk leva 20 min. Aberto das 7h às 22h.'),W('Último trem de Asakusa por volta de 00h15. Deixem a mala grande pronta: o Takkyūbin sai amanhã cedo.')])
 s=stops('15/01'); s[0].update(w='Deixem as mochilas no armário da estação e façam o check-in à noite: poupa 50 min de luz.',k='trip')
-s=[stop('10:00','Despachar a mala grande','Takkyūbin na recepção do hotel, com destino ao Royal Park Canvas Kyoto Nijo e entrega em 18/01.','Recepção do Annex','~¥2.000–2.500 por mala · R$ 66–83','',chk=1,k='trip'),stop('10:55','Ônibus 1117 para Kawaguchiko','Do Busta Shinjuku, a uns 10 min a pé do hotel. Chega 12:40.','Busta Shinjuku, 4º andar','¥2.200 · R$ 73','1h45',st='buy',k='trip')]+s
+s=[stop('10:15','Check-out com as malas','Saem com as 2 malas e as 2 mochilas: a bagagem vai junto até Kyoto.','Recepção do Annex',k='hotel'),stop('10:55','Ônibus 1117 para Kawaguchiko','Do Busta Shinjuku, a uns 10 min a pé do hotel. Chega 12:40.','Busta Shinjuku, 4º andar','¥2.200 · R$ 73','1h45',st='buy',k='trip')]+s
 for x in s:
     if x['n'] in('Fujikyu Railway até Shimoyoshida','Trem de volta + shuttle ao hotel'): x['k']='trip'
     if x['n'].startswith('pôr'): x.update(n='Pôr do sol na Honchō-dōri',k='see')
 lg=legs('15/01'); lg[0].update(l='Ônibus expresso',t='1h45',s='Busta Shinjuku → Kawaguchiko (河口湖駅)')
-day('15','sex','fuji','Kawaguchiko e Pagode Chureito','fuji',s,lg,mp('15/01'),[W('Confirmem o shuttle do hotel nos dois sentidos. O da manhã do dia 16 é o mais importante.'),T('Na mochila: remédios, carregadores, uma troca de roupa e um térmico. A mala só reaparece em Kyoto.'),T('O pagode fica no alto de 398 degraus.')])
+day('15','sex','fuji','Kawaguchiko e Pagode Chureito','fuji',s,lg,mp('15/01'),[W('Confirmem o shuttle do hotel nos dois sentidos. O da manhã do dia 16 é o mais importante.'),T('As malas ficam no armário da estação de Kawaguchiko até a noite. Na mochila: remédios, carregadores e um térmico.'),T('O pagode fica no alto de 398 degraus.')])
 day('16','sáb','hakone','Lago Kawaguchi e ida a Hakone','lake',[
  stop('08:30','Lago Kawaguchi e Oishi Park','A margem norte tem a vista clássica do Fuji refletido na água. Opcional, se o céu abrir.','Oishi Park, Fujikawaguchiko','Grátis · ônibus ¥200 · R$ 7','24h'),
  stop('11:00','Check-out e shuttle','Shuttle do hotel até a estação Kawaguchiko, às 11:15.','The Gran Resort Princess',k='hotel'),
@@ -114,10 +114,10 @@ day('17','dom','hakone','Circuito de Hakone','torii',[
  [W('O teleférico entre Ōwakudani e Tōgendai estará em manutenção de 12/01 a 26/02. Há ônibus substituto a cada 15 min, aceito com o Free Pass. De Sōunzan a Ōwakudani funciona.'),T('Confiram na véspera: vento forte para o barco e gás vulcânico fecha Ōwakudani.')])
 P=stops('18/01')[0]; P.update(w='Museu enterrado na floresta, com Monet, Renoir, Picasso e Van Gogh, e trilha de esculturas na mata.')
 day('18','seg','kyoto','Pola Museum e Shinkansen para Kyoto','gion',[P,
- stop('11:00','Buscar as mochilas e check-out','Sem recepção não há guarda-volumes. Se o check-out for cedo, saiam antes e vejam se o museu guarda as mochilas.','Rakuten STAY',k='hotel',chk=1),
+ stop('11:00','Buscar as malas e check-out','Sem recepção não há guarda-volumes: as malas e as mochilas ficam no quarto enquanto vocês vão ao museu.','Rakuten STAY',k='hotel',chk=1),
  stop('12:00','Ônibus direto a Odawara','Cerca de 1 hora de descida.','Sengokuhara','Free Pass','~1h',k='trip'),
  stop('14:00','Shinkansen Hikari para Kyoto','Assentos D e E. O Fuji aparece de 10 a 20 min depois de Odawara, na janela E.','Estação Odawara','¥12.100 · R$ 399','~2h',st='buy',chk=1,k='trip'),
- stop('16:45','Royal Park Canvas Kyoto Nijo','Check-in a partir das 15h. A mala do Takkyūbin deve estar aqui.','Nishinokyo Shokushi-chō 22-7',k='hotel',st='ok'),
+ stop('16:45','Royal Park Canvas Kyoto Nijo','Check-in a partir das 15h.','Nishinokyo Shokushi-chō 22-7',k='hotel',st='ok'),
  stop('18:30','Gion e Hanamikoji','Casas de madeira, lanternas e casas de chá. Ao anoitecer é quando se vê alguma maiko a caminho de um compromisso.','Gion, Higashiyama-ku','Grátis','')],
  legs('18/01 —')+legs('18/01 (noite)'),M('Rakuten STAY Hakone Susukigahara','Pola Museum of Art','Odawara Station','Kyoto Station','The Royal Park Canvas Kyoto Nijo','Gion Hanamikoji','The Royal Park Canvas Kyoto Nijo'),
  [W('O Hikari para em Odawara só a cada 2 horas, e o Nozomi não para. Planejem o dia em volta do trem.'),W('Várias vielas de Gion proíbem fotos, com multa de ¥10.000 (R$ 330).')])
@@ -213,17 +213,34 @@ AP=[
  ['11','16:00','Shibuya Sky','Slot 16:00–16:15','15:45','Saiam do Shibuya Parco até','5 a 10 min a pé. Cheguem dentro dos 15 min do slot.'],
  ['12','09:00','Tokyo DisneySea','Abertura às 9h','07:50','Saiam do hotel até','Cerca de 50 min, com baldeação em Ginza e em Hatchōbori.'],
  ['13','11:00','Museu Ghibli','Entrada às 11h','10:00','Saiam do hotel até','JR Chūō Rapid até Mitaka (32 min) e 15 min a pé pela alameda do rio, ou o ônibus Gatobus.'],
- ['15','10:55','Ônibus 1117 para Kawaguchiko','Busta Shinjuku, 10:55','10:30','Saiam do hotel até','10 min a pé até o Busta. Despachem a mala grande antes, às 10h. O ônibus sai no horário exato.'],
+ ['15','10:55','Ônibus 1117 para Kawaguchiko','Busta Shinjuku, 10:55','10:30','Saiam do hotel até','10 min a pé até o Busta, com as malas. Elas vão no bagageiro do ônibus. O ônibus sai no horário exato.'],
  ['16','11:15','Shuttle e ônibus para Gotemba','Shuttle 11:15 · ônibus Fujikyu 11:30','11:00','Check-out e saída do hotel até','O shuttle leva à estação Kawaguchiko, de onde sai o ônibus para Gotemba.'],
  ['16','13:50','Ônibus Odakyu para Sengokukōgen','Gotemba, saída Hakone Otome (箱根乙女口)','13:35','Saiam do almoço em Gotemba até','Atravessar a estação leva uns 10 min. Só Suica ou cartão por aproximação.'],
  ['16','15:00','Check-in no Rakuten STAY Hakone','Por tablet, das 15h às 22h','','','Sem recepção: cheguem antes das 22h.'],
  ['18','14:00','Shinkansen Hikari para Kyoto','Odawara, 14h · assentos D e E','12:00','Ônibus para Odawara, em Sengokuhara, às','Cerca de 1h de descida até Odawara.'],
  ['24','09:00','Universal Studios Japan','Abertura por volta das 9h','08:00','Saiam do hotel até','29 min de trem e uns 20 min de fila na catraca.'],
  ['24','15:30','Super Nintendo World e Mario Kart','Área 15:30–16:30 · Mario Kart 15:30–16:00','15:10','Sigam para a área até','Mine Cart Madness logo depois, 16:00–16:30. Almocem antes das 15h.'],
- ['26','13:30','Shinkansen Nozomi para Tóquio','Shin-Osaka, 13h30 · assentos D e E','13:05','Saiam do Grand Front Osaka até','JR de Osaka a Shin-Osaka, 1 estação, 4 min. A estação é grande: contem uns 10 min até a plataforma.'],
+ ['26','13:30','Shinkansen Nozomi para Tóquio','Shin-Osaka, 13h30 · assentos D e E','13:05','Saiam do Grand Front Osaka até','Peguem as malas no armário da estação Osaka antes. JR de Osaka a Shin-Osaka, 1 estação, 4 min. A estação é grande: contem uns 10 min até a plataforma.'],
  ['28','09:50','Voo para Londres','Haneda, Terminal 3 · check-in às 7h','06:10','Saiam do hotel até','Toei Ōedo até Daimon e Toei Asakusa até Haneda, uns 24 min. Acordar às 5h40.'],
 ]
 out=dict(days=D,wx=dict(updated='24/12/2026',days=days),wurl=U,ck=CK,hotels=H,between=B,geo=geo,ap=AP)
+# Bagagem: 2 malas de 55 × 35 × 25 cm (115 cm somando os lados) e 2 mochilas, sempre com vocês
+for x in D:
+    for st in x['stops']:
+        n=st['n'];w=st['w']
+        if x['d']=='14': x['tips']=[[k,t.replace('Deixem a mala grande pronta: o Takkyūbin sai amanhã cedo.','Deixem as malas prontas: amanhã saem com tudo para Kawaguchiko.')] for k,t in x['tips']]
+        if n=='Ônibus 1117 para Kawaguchiko': st['w']=w+' As malas vão no bagageiro, embaixo do ônibus; as mochilas, com vocês.'
+        if n=='Chegada em Kawaguchiko': st.update(w='Deixem as 2 malas nos armários grandes atrás do prédio da Fujikan, em frente à estação (80 × 35 × 57 cm, ¥800 cada, só moedas de ¥100), e façam o check-in à noite: poupa 50 min de luz. Há também um balcão de guarda-volumes, das 9h às 18h.',p='2 armários grandes ¥1.600 · R$ 53')
+        if n=='Trem de volta + shuttle ao hotel': st['w']='Em Kawaguchiko, peguem as malas no armário antes do shuttle.'
+        if n=='Check-out e shuttle' and x['d']=='16': st['w']=w+' Com as 2 malas e as 2 mochilas.'
+        if n=='Ônibus Fujikyu para Gotemba': st['w']=w+' É ônibus de linha, sem bagageiro: as malas vão com vocês. Embarquem entre os primeiros e deixem as malas à frente dos pés, sem ocupar assentos.'
+        if n=='Almoço em Gotemba': st['w']=w+' Escolham um lugar perto da estação: vocês estão com as malas.'
+        if n=='Ônibus Odakyu para Sengokukōgen': st['w']=w+' É ônibus rodoviário: as malas vão no bagageiro, e vocês mesmos colocam.'
+        if n=='Rakuten STAY Hakone': st['w']=w+' São 5 min a pé da parada, puxando as malas.'
+        if n=='Ônibus direto a Odawara': st['w']=w+' Ônibus de linha, sem bagageiro. Malas de 55 cm são tamanho de bagagem de mão e cabem se o ônibus não estiver cheio: deixem à frente dos pés.'
+        if n=='Shinkansen Hikari para Kyoto' or n=='Shinkansen para Tóquio': st['w']=w+' As malas (115 cm somando os lados) ficam abaixo de 160 cm: não precisam de reserva de bagagem e cabem no bagageiro acima dos assentos.'
+        if n=='Umeda Sky Building' and x['d']=='26': st['w']=w+' Antes, deixem as malas num armário grande da estação JR Osaka, para passear sem elas até o trem.'
+        if n=='Acordar e check-out': st['w']='Deixem as malas prontas na véspera. O metrô sai de dentro do prédio do hotel: dá para ir com as malas sem sair na rua.'
 # Reserva nos lugares de comida: [situação, link, valor para dois, observação]
 # situação: rec = aceita reserva e vale reservar · tel = só por telefone · nao = não aceita ou não precisa
 GRATIS='sem taxa de reserva informada'
