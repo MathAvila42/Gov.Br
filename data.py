@@ -83,12 +83,16 @@ s.remove(find(s,'Hikarie'))
 T11={'Takeshita':'12:00','Higuma':'12:30','Omotesando':'12:40','Blue Bottle':'13:00',"Mag's":'17:25','Miyashita':'17:55','Parco':'18:25'}
 for k,v in T11.items(): find(s,k)['t']=v
 find(s,'Meiji')['t']='07:30'; find(s,'Meiji')['w']=find(s,'Meiji')['w'].rstrip('. ')+'. Às 7h30 o santuário está quase vazio e com a luz baixa da manhã.'
-U=find(s,'Udon Shin'); U['t']='10:00'
+U=find(s,'Udon Shin'); U['t']='11:00'
+i=s.index(U)
+s[i:i]=[stop('09:00','Senha do Udon Shin','A senha é grátis e sai na porta a partir das 9h. Cada uma marca a hora de voltar para comer: quem chega cedo pega a primeira rodada, às 11h. Guardem o papel.','2-20-16 Yoyogi, Shibuya-ku (Soma Building 1F)',k='trip'),
+ stop('09:15','Shinjuku Gyoen','Jardim imperial com três estilos: japonês, inglês e francês. Em janeiro tem as ameixeiras começando a florir e a estufa tropical, boa para esquentar. Abre normalmente nesta segunda porque é feriado.','Portão Shinjuku, 11 Naitomachi, Shinjuku-ku','¥500 · R$ 17','9h–16h30 · fecha às segundas, exceto feriados',chk=1)]
+s[i+1]['j']='新宿御苑'
 find(s,"Mag's")['w']+=' Agora já de noite, com o cruzamento iluminado.'
 find(s,'Blue Bottle')['w']=find(s,'Blue Bottle')['w'].rstrip('. ')+'. Fica a 5 min a pé da estação Omote-sandō, de onde sai o metrô para o Shibuya Sky.'
 s.insert(s.index(find(s,'Parco'))+1,stop('19:00','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya. Só se sobrar tempo antes da pizzaria.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
-O11=['Meiji','Udon Shin','Takeshita','Higuma','Omotesando','Blue Bottle','SHIBUYA',"Mag's",'Miyashita','Parco','gatos','Michele','Nonbei']
-s=[next(x for x in s if k in x['n'] or (k=='SHIBUYA' and 'Shibuya Sky' in x['n'])) for k in O11]
+O11=['Meiji','Senha do Udon','Gyoen','Udon Shin','Takeshita','Higuma','Omotesando','Blue Bottle','SHIBUYA',"Mag's",'Miyashita','Parco','gatos','Michele','Nonbei']
+s=[next(x for x in s if (x['n']==k if k=='Udon Shin' else k in x['n']) or (k=='SHIBUYA' and 'Shibuya Sky' in x['n'])) for k in O11]
 lg=legs('11/01'); lg.insert(1,leg('Udon Shin','','Saída norte do Meiji Jingu, lado de Yoyogi','a pé pelo parque')); lg.insert(2,leg('Takeshita','JR Yamanote','Yoyogi → Harajuku','2 min','8 min','¥150 · R$ 5'))
 for x in lg:
     x['to']=x['to'].replace(' · Shi-no-Cafe','').replace('Takeshita · Omotesando','Omotesando')
@@ -281,7 +285,7 @@ RES={
  ('09','47'):['rec','https://r.gnavi.co.jp/hv5ef79b0000/',GRATIS,'Pela Gurunavi (em japonês) ou por telefone. É sábado à noite em Kabukicho.'],
  ('10','Kagari'):['nao','','','Não aceita reserva. A fila pode passar de 1 hora. Só dinheiro.'],
  ('10','TEN&'):['tel','tel:0368075622','','Mesa para comer no local só por telefone, no próprio dia: 03-6807-5622. Para levar não precisa.'],
- ('11','Udon Shin'):['rec','https://www.tablecheck.com/shops/udonshin/reserve','¥4.000 · R$ 132 (¥2.000 por pessoa, sem reembolso)','A taxa não inclui a refeição, paga à parte e só em dinheiro. A reserva não garante mesa: dá prioridade no horário marcado. Sem reserva, peguem a senha na porta a partir das 9h.'],
+ ('11','Udon Shin'):['nao','','','Vão pela senha grátis, retirada na porta a partir das 9h. A reserva paga (¥2.000 por pessoa) fica de fora.'],
  ('11','Michele'):['rec','https://www.tablecheck.com/shops/damichele-ebisu/reserve',GRATIS,'Mesa de 90 min. 11/01 é feriado (Dia da Maioridade): a casa cobra 5% de serviço em fins de semana e feriados.'],
  ('14','Duck'):['nao','','','Fila. Não achei reserva para a loja de Asakusa.'],
  ('14','Toriton'):['nao','','','Não aceita reserva. A espera pode passar de 1 hora: peguem a senha na chegada.'],
@@ -290,7 +294,7 @@ RES={
 }
 for x in D:
     for st in x['stops']:
-        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Abre às 11h e a fila pode levar até 1 hora: cheguem às 10h para estar entre os primeiros. Com reserva no TableCheck, a espera é menor.')
+        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Abre às 11h. Sem reserva: peguem a senha na porta às 9h e voltem na hora marcada nela.')
 SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida')
 for x in D:
     for st in x['stops']:
