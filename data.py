@@ -278,6 +278,97 @@ for x in D:
         if n=='Shinkansen Hikari para Kyoto' or n=='Shinkansen para Tóquio': st['w']=w+' As malas (115 cm somando os lados) ficam abaixo de 160 cm: não precisam de reserva de bagagem e cabem no bagageiro acima dos assentos.'
         if n=='Umeda Sky Building' and x['d']=='26': st['w']=w+' Antes, deixem as malas num armário grande da estação JR Osaka, para passear sem elas até o trem.'
         if n=='Acordar e check-out': st['w']='Deixem as malas prontas na véspera. O metrô sai de dentro do prédio do hotel: dá para ir com as malas sem sair na rua.'
+# Revisão de 28/12/2026: correções de horário e rota, almoços e sugestões aprovadas
+DD={x['d']:x for x in D}
+def S(d,n): return find(DD[d]['stops'],n)
+def ins(d,after,st):
+    L=DD[d]['stops']; L.insert(L.index(S(d,after))+1 if after else 0,st); return st
+def tip(d,old,new):
+    t=DD[d]['tips']; i=next(i for i,(k,x) in enumerate(t) if old in x); t[i]=new if new else None; DD[d]['tips']=[x for x in t if x]
+# 07: duração do voo para Doha
+S('07','5262').update(w=S('07','5262')['w'].replace('cerca de 14h30','cerca de 13h30'),h='~13h30')
+# 09: Kagurazaka entre o Suga e o Kusama; à noite, Omoide antes de Kabukichō
+S('09','Suga')['w']+='. Uns 40 min bastam: depois sigam para Kagurazaka, a caminho do museu.'
+kg=ins('09','Suga',stop('14:30','Kagurazaka','Antigo bairro de gueixas numa ladeira: vielas de pedra (Hyōgo Yokochō), o templo Bishamonten Zenkoku-ji e cafés. Subam a ladeira devagar; do alto, o museu fica a 15 min a pé.','Kagurazaka, Shinjuku-ku','Grátis','',k='see')); kg['j']='神楽坂'
+L=DD['09']['stops']
+for n,t in (('Omoide','18:15'),('Kabukicho','19:30'),('47','20:45'),('Golden Gai','22:00')): S('09',n)['t']=t
+o=S('09','Omoide'); L.remove(o); L.insert(L.index(S('09','Hanazono'))+1,o)
+DD['09']['map']=M(AX,'Gotokuji Temple','Fuunji Shinjuku','Tokyo Metropolitan Government Building Observatory','Suga Shrine Tokyo','Kagurazaka','Yayoi Kusama Museum','Hanazono Shrine','Omoide Yokocho','Kabukicho Tower','Golden Gai',AX)
+# 10: Jardins do Palácio antes da última entrada (15h30)
+for n,t in (('Ameya','13:45'),('Akihabara','14:15'),('Palácio','15:15'),('Mitsubishi','16:15')): S('10',n)['t']=t
+S('10','Akihabara')['w']+=' Hoje é uma passada de 40 min: saiam até 14h55 para pegar os jardins abertos.'
+S('10','Palácio')['h']='9h–16h, última entrada 15h30 · fecha seg e sex'
+tip('10','Os jardins do Palácio',W('A última entrada nos jardins do Palácio é às 15h30. Saiam de Akihabara até 14h55.'))
+# 14: Hokusai mais curto, sumô à tarde, Skytree e Asakusa à noite
+S('14','Hokusai').update(t='13:15'); S('14','Hokusai')['w']+='. Uma hora basta.'
+sm=ins('14','Hokusai',stop('14:30','Sumô no Ryōgoku Kokugikan','Torneio de janeiro (Hatsu Basho), de 10 a 24/01. As lutas começam de manhã com as divisões de baixo; a principal (makuuchi) entra por volta das 15h45 e termina perto das 18h, com os yokozuna no fim. Ingressos no Ticket Oosumo, o site oficial; costumam esgotar. Sobrando lugar, há venda no dia na bilheteria.','1-3-28 Yokoami, Sumida-ku — ao lado da estação JR Ryōgoku','','Lutas da divisão principal ~15h45–18h',st='buy',chk=1,k='see')); sm['j']='両国国技館'
+for n,t in (('Skytree','18:20'),('Jukken','18:40'),('Toriton','19:00'),('Terraço','20:45'),('iluminado','21:05'),('Hoppy','21:30')): S('14',n)['t']=t
+S('14','Skytree')['w']=S('14','Skytree')['w'].replace('a torre acende ao pôr do sol','a torre fica acesa até a meia-noite')
+S('14','Toriton')['w']=S('14','Toriton')['w'].replace('10 min a pé de volta da Jukken Bridge','10 min a pé de volta da Jukken Bridge. Peguem a senha ao chegar')
+tip('14','A iluminação do Skytree',T('Com o sumô à tarde, o Skytree e a Jukken Bridge ficam para a noite: a torre fica acesa até a meia-noite, e o reflexo na água é melhor no escuro.'))
+DD['14']['map']=M(AX,'Senso-ji','Asakusa Culture Tourist Information Center','Gion Duck Noodles Asakusa','Kappabashi Street','Sumida Hokusai Museum','Ryogoku Kokugikan','Tokyo Skytree','Jukken Bridge Tokyo','Tokyo Solamachi','Asakusa Culture Tourist Information Center','Senso-ji','Hoppy Street',AX)
+# 15: almoço no Lawson
+S('15','Lawson')['w']+='. Aproveitem para almoçar ali mesmo: onigiri, sanduíche ou bentō da loja, antes do trem das 13h30.'
+# 16: check-out cedo, malas no armário da estação, Retro Bus das 9h
+L=DD['16']['stops']; L.remove(S('16','Check-out e shuttle'))
+lk=S('16','Oishi'); lk.update(t='09:25'); lk['w']+=' O ônibus da linha do lago (Retro Bus, linha vermelha) começa às 9h na estação, a cada 15 min.'
+L[0:0]=[stop('08:00','Check-out e shuttle à estação','Saiam com as 2 malas e as 2 mochilas: o hotel não fica no caminho do lago. Confirmem o horário do shuttle na recepção na véspera.','The Gran Resort Princess',k='hotel',chk=1),
+ stop('08:30','Malas no armário da estação','Os mesmos armários grandes atrás do prédio da Fujikan, em frente à estação: ¥800 cada, só moedas de ¥100.','Estação Kawaguchiko','¥1.600 · R$ 53','',k='trip')]
+L.insert(L.index(lk)+1,stop('10:45','Volta à estação e malas','Peguem as malas no armário. O ônibus para Gotemba sai às 11:30, da própria estação.','Estação Kawaguchiko',k='trip'))
+tip('16','Com tempo aberto',T('Com tempo aberto, dá para ficar mais no lago: Fujikyu 13:00, depois Odakyu 15:20. As malas esperam no armário.'))
+DD['16']['map']=M('The Gran Resort Princess Fujikawaguchiko','Kawaguchiko Station','Oishi Park','Kawaguchiko Station','Gotemba Station','Sengokukogen Bus Stop Hakone','Rakuten STAY Hakone Susukigahara')
+# 17: jantar comprado em Hakone-Yumoto
+S('17','Jantar')['w']='Churrasqueira no terraço e onsen privativo. Comprem o jantar de dia, na troca do ônibus para o trem em Hakone-Yumoto (perto de 12h30): as lojas da rua da estação vendem bentō e petiscos. Em Sengokuhara há pouca coisa aberta à noite.'
+DD['17']['tips'].append(T('Jantar de hoje: comprem em Hakone-Yumoto, na passagem do meio-dia.'))
+# 18: ekiben em Odawara
+ins('18','Ônibus direto',stop('13:05','Ekiben na estação Odawara','Almoço para comer no Shinkansen: as lojas da estação vendem ekiben, as marmitas de estação. Odawara é conhecida pelo kamaboko e pelo aji (carapau).','Estação Odawara','~¥1.200 · R$ 40 por pessoa','',k='food'))
+# 19: almoço em Nara; castelo Nijō fechado na terça
+for n,t in (('Yoshikien','13:00'),): S('19',n)['t']=t
+ins('19','Tōdai',stop('12:00','Almoço em Nara','Na descida do Tōdai-ji para a rua Higashimuki há muitos restaurantes. A especialidade local é o kakinoha-zushi, sushi enrolado em folha de caqui.','Rua Higashimuki, Nara','~¥1.500 · R$ 50 por pessoa','',k='food'))
+tip('19','Castelo Nijō',T('O Castelo Nijō fecha às terças em janeiro: fica para a manhã do dia 22, antes do check-out.'))
+# 21: trem Keihan até o Sanjūsangen-dō
+tip('21','206',T('Do Engine Ramen ao Sanjūsangen-dō, vão de trem Keihan: o ônibus 206 não passa em Shijō-Kawaramachi. Depois, o 206 liga Sanjūsangen-dō, Kiyomizu e Gion: ¥230 (R$ 8), pago ao descer.'))
+# 22: Castelo Nijō de manhã; Kuromon vai para a manhã do dia 25
+nj=ins('22','',stop('08:45','Castelo Nijō','Castelo dos xoguns Tokugawa, de 1603. No palácio Ninomaru, o piso de rouxinol (uguisubari) range de propósito a cada passo, para denunciar intrusos. Hoje, sexta, o palácio abre. Deixem as malas prontas antes de sair.','541 Nijōjō-chō, Nakagyō-ku — portão leste (Higashi Ōte-mon)','¥1.300 · R$ 43','8h45–17h, última entrada 16h · palácio fecha às terças em janeiro',chk=1)); nj['j']='二条城'
+L=DD['22']['stops']; km=S('22','Kuromon'); L.remove(km)
+S('22','Shinsaibashi-suji')['w']+=' Desçam a galeria sem pressa: ela termina no Dōtonbori.'
+S('22','Dōtonbori').update(t='17:15'); S('22','Takoyaki').update(t='18:45')
+S('22','Dōtonbori')['w']+='. Cheguem no fim da tarde para ver o neon acender, por volta das 17h20.'
+DD['22']['map']=M('The Royal Park Canvas Kyoto Nijo','Nijo Castle','The Royal Park Canvas Kyoto Nijo','Osaka Station','APA Hotel Namba Ekihigashi','Hakugintei Honmachi','Shinsaibashi Parco','Dotonbori','APA Hotel Namba Ekihigashi')
+DD['22']['tips'].append(T('O Kuromon ficou para a manhã do dia 25: à tarde, a maioria das bancas fecha por volta das 17h.'))
+km.update(t='09:00',n='Kuromon Ichiba Market, de manhã',sug=0)
+km['w']+='. Fica a 3 min do hotel. De manhã as bancas estão abertas e cheias; à tarde, a maioria fecha por volta das 17h. Bom para o café da manhã antes de escolher o dia.'
+DD['25']['stops'].insert(0,km)
+DD['25']['map']=M('APA Hotel Namba Ekihigashi','Kuromon Ichiba Market','Himeji Castle','Koko-en Garden','APA Hotel Namba Ekihigashi')
+# 26: ekiben em Shin-Osaka, se não almoçarem antes
+S('26','Shinkansen para')['w']+=' Se não almoçarem no Grand Front, peguem um ekiben na estação Shin-Osaka antes de embarcar.'
+# 27: Tsukiji numa quarta; almoço no Tokyo Midtown
+L=DD['27']['stops']; it=S('27','Ittenbari')
+L[L.index(it)]=stop('13:45','Almoço no Tokyo Midtown','O subsolo e o térreo do Tokyo Midtown têm restaurantes e uma praça de alimentação, colados ao 21_21. Poupa uns 35 min de caminhada até Akasaka e de volta.','Tokyo Midtown, 9-7-1 Akasaka, Minato-ku','','~11h–23h',k='food')
+DD['27']['tips'].insert(0,W('O mercado de Tsukiji fecha em algumas quartas, conforme o calendário do mercado central de Tóquio. Confiram se 27/01 é dia de folga em tsukiji.or.jp. Se for, troquem o Tsukiji e o Kurogin pelo café da manhã do Tsumugi, no templo Tsukiji Hongwan-ji, ali do lado.'))
+DD['27']['map']=DD['27']['map'].replace('/Akasaka+Ittenbari','/Tokyo+Midtown')
+# 28: só bagagem de mão
+tip('28','Guarulhos',W('A conexão apertada é Guarulhos: 1h45 para imigração, alfândega e o raio-x do voo para Porto Alegre. Com só bagagem de mão, não há mala para pegar; se despacharem algo na volta, contem mais tempo.'))
+# 12 e 24: o mapa também volta ao hotel
+for d in('12','24'):
+    u=DD[d]['map']; DD[d]['map']=u+'/'+u.split('/dir/')[1].split('/')[0]
+# Horários marcados
+def apset(d,o,new):
+    i=next(i for i,a in enumerate(AP) if a[0]==d and o in a[2]); AP[i]=new
+def apadd(new):
+    i=next((i for i,a in enumerate(AP) if (a[0],a[1])>(new[0],new[1])),len(AP)); AP.insert(i,new)
+apset('09','Kusama',['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:30','Saiam do alto da Kagurazaka até','15 min a pé até o museu.'])
+apset('13','Ghibli',['13','11:00','Museu Ghibli','Entrada às 11h','10:00','Saiam do hotel até','JR Chūō Rapid até Mitaka (15 a 17 min) e 15 min a pé pela alameda do rio, ou o ônibus Gatobus.'])
+apset('16','Shuttle',['16','08:00','Check-out e shuttle à estação','Com as malas · ônibus para Gotemba às 11:30','07:50','Check-out até','Malas no armário da estação, Retro Bus das 9h até o Oishi Park e volta à estação até 10h45.'])
+apadd(['10','15:30','Jardins do Palácio (Higashi Gyoen)','Última entrada às 15h30','14:55','Saiam de Akihabara até','JR Yamanote até Tokyo (5 min) e 10 min a pé até o portão Ōtemon.'])
+apadd(['11','09:00','Senha do Udon Shin','Senha grátis na porta, a partir das 9h','08:40','Saiam do Meiji Jingu até','20 min a pé pelo portão norte. A senha marca a hora de voltar, a partir das 11h.'])
+apadd(['16','11:30','Ônibus Fujikyu para Gotemba','Estação Kawaguchiko, 11:30','10:45','Saiam do Oishi Park até','Peguem as malas no armário antes. O ônibus não tem bagageiro.'])
+apadd(['23','16:30','Torre do Castelo de Osaka','Última entrada às 16h30','14:45','Saiam da Grenier até','Keihan de Kitahama a Temmabashi (2 min) e 15 min a pé até a torre.'])
+# Pendências
+CK.insert(next(i for i,c in enumerate(CK) if c[0]=='p1'),['s12','buy','29/12','Sumô, 14/01 (opcional)','Ticket Oosumo, site oficial da Associação de Sumô. Os lugares mais baratos são as cadeiras do 2º andar.',''])
+CK.append(['p13','prep','','Calendário do mercado de Tsukiji','Ver se 27/01 (quarta) é dia de folga em tsukiji.or.jp. Se for, café da manhã no Tsumugi, do Tsukiji Hongwan-ji.',''])
+for c in CK:
+    if c[0]=='p4': c[4]='Por escrito, nos dois sentidos. No dia 16, saída para a estação às 8h, com as malas.'
 # Reserva nos lugares de comida: [situação, link, valor para dois, observação]
 # situação: rec = aceita reserva e vale reservar · tel = só por telefone · nao = não aceita ou não precisa
 GRATIS='sem taxa de reserva informada'
@@ -295,7 +386,7 @@ RES={
 for x in D:
     for st in x['stops']:
         if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Abre às 11h. Sem reserva: peguem a senha na porta às 9h e voltem na hora marcada nela.')
-SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida')
+SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida','Almoço em Nara','Ekiben','Almoço no Tokyo Midtown')
 for x in D:
     for st in x['stops']:
         if st['k']!='food' or st['n'].startswith(SEMRES) or (x['d']=='24' and st['n']=='Almoço'): continue
