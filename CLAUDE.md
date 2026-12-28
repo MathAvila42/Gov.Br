@@ -1,6 +1,6 @@
 # Japão 2027: webapp do roteiro
 
-App de página única, em português, pensado para celular (360–400 px). Viagem de 8 a 28/01/2027.
+App de página única, em português, pensado para celular (360–400 px). Viagem de 6 a 28/01/2027: sai de Porto Alegre em 6/01 e chega ao Japão em 8/01. Os dias 06 e 07 são de voo (`c=viagem`, fuso de Brasília, sem clima).
 
 ## Arquivos
 - `src.html`: layout, estilos, ilustrações SVG e lógica. Edite aqui.

@@ -39,7 +39,22 @@ def day(d,wd,city,title,scene,st,lg,m,tips,sub=''):
     D.append(dict(d=d,wd=wd,c=city,title=title,sub=sub,sc=scene,stops=st,legs=lg,map=m,tips=tips))
 W=lambda x:['warn',x]; T=lambda x:['tip',x]
 AX='Shinjuku Washington Hotel Annex'
+# Dias 06 e 07: saída do Brasil e escala em Doha (horários locais de cada aeroporto)
+day('06','qua','viagem','Porto Alegre → São Paulo','plane',[
+ stop('18:00','Chegar ao Salgado Filho','Com as malas de mão já prontas: cada um leva 1 mala de até 12 kg (55 × 35 × 25 cm) e 1 item pessoal de até 10 kg (45 × 35 × 20 cm). Não há mala despachada na tarifa.','Aeroporto Internacional Salgado Filho, Porto Alegre',k='trip'),
+ stop('19:50','Voo LA 4526 para Guarulhos','LATAM. Chega às 21:40.','Salgado Filho → Guarulhos','','1h50',st='ok',k='trip'),
+ stop('21:40','Conexão em Guarulhos','O voo nacional chega no Terminal 2 e o da Qatar sai do Terminal 3. Sigam as placas de conexão internacional e passem pela Polícia Federal (saída do país). Há tempo de sobra: o próximo voo sai às 02:10.','Aeroporto de Guarulhos',chk=1,k='trip')],
+ [],M('Porto Alegre International Airport','Guarulhos International Airport Terminal 3'),
+ [T('Façam o check-in dos voos da Qatar no site ou app da Qatar Airways, que é quem opera de Guarulhos a Tóquio.'),T('Passaportes, os dois QR codes do Visit Japan Web e o comprovante dos hotéis no celular e impressos.')])
+D[-1]['tz']='America/Sao_Paulo'
+day('07','qui','viagem','Guarulhos → Doha','plane',[
+ stop('02:10','Voo LA 5262 para Doha','Operado pela Qatar Airways. São cerca de 14h30 de voo. Chega às 21:40, hora de Doha (15:40 em Brasília).','Guarulhos, Terminal 3 → Doha','','~14h30',st='ok',k='trip'),
+ stop('21:40','Escala em Doha','4h35 no aeroporto Hamad. Sigam as placas de “Transfer”: não precisa passar pela imigração do Catar. Corram para a sala Al Maha antes das 22h, quando a entrada pode ser barrada.','Aeroporto Internacional Hamad, Doha',k='trip')],
+ [],M('Hamad International Airport'),
+ [T('No voo para Doha, tentem dormir na primeira metade: chegam à noite em Doha e o próximo voo também é noturno.'),T('Horários no fuso de cada lugar: Doha está 6h à frente de Brasília e Tóquio, 6h à frente de Doha.')])
+D[-1]['tz']='America/Sao_Paulo'
 D08=[
+ stop('08:15','Decolagem de Doha','Voo LA 6034, operado pela Qatar. Sai às 02:15, hora de Doha (8:15 em Tóquio). São cerca de 9h40 de voo.','Doha → Narita','','~9h40',st='ok',k='trip'),
  stop('17:55','Pouso em Narita','Voo LA 6034, operado pela Qatar. Imigração, malas e alfândega levam cerca de 1 hora. Tenham os dois QR codes do Visit Japan Web salvos como print.','Aeroporto de Narita','','',k='trip'),
  stop('19:00','Balcão Airport Limousine','Retirem ou comprem o bilhete no saguão de desembarque, até 30 min antes do embarque. Parada 11 no Terminal 1, 16 no Terminal 2 ou 8 no Terminal 3.','Saguão de desembarque','¥3.600 · R$ 119','Linha de Shinjuku 7h–23h',chk=1,k='trip'),
  stop('19:30','Ônibus até a porta do hotel','Entreguem as malas ao funcionário e guardem a etiqueta. Desçam no anúncio “Shinjuku Washington Hotel”.','','','120–150 min',k='trip'),
@@ -62,12 +77,26 @@ lg[k]['to']='Ginza (Kagari Soba e lojas)'
 lg[k+1:k+1]=[leg('Pâtisserie TEN&','','','10 min, sentido Shimbashi'),leg('Three Hundred Bar','','','10 min, de volta a Ginza')]
 day('10','dom','toquio','Ueno, Akihabara e Ginza','ginza',s,lg,M(AX,'National Museum of Western Art Tokyo','Ameya-Yokocho','Akihabara Station','Imperial Palace East Gardens','Mitsubishi Ichigokan Museum','Ginza Six','Hibiya OKUROJI','Three Hundred Bar Ginza',AX),[W('Os jardins do Palácio fecham às 16h no inverno. Para conseguir entrar, encurtem Ueno e Akihabara e cheguem até 15h30.'),T('A coleção permanente do Museu de Arte Ocidental é grátis hoje: 2º domingo do mês.'),T('Outra opção de jantar: Kaiten Sushi Ginza Onodera, ¥3.000–5.000 (R$ 99–165).')])
 s=stops('11/01'); c=next(x for x in s if 'gatos' in x['n']); s.remove(c)
-sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(st='buy',p='¥3.400 · R$ 112',h='Slot 16:00–16:15')
-i=s.index(find(s,'Hikarie')); s.insert(i+1,stop('18:50','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
+sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(t='13:50',st='ok',p='',h='Entrada 14:00–14:19 · aberto até 22h30, sem limite de tempo lá dentro')
+sk['w']=sk['w'].rstrip('. ')+'. Fiquem até umas 17h15: o pôr do sol é perto das 16h50 e logo depois a cidade acende. A entrada é pelo 14º andar do Shibuya Scramble Square, e o bar do 46º andar serve para um café na espera.'
+s.remove(find(s,'Hikarie'))
+T11={'Takeshita':'12:00','Higuma':'12:30','Omotesando':'12:40','Blue Bottle':'13:00',"Mag's":'17:25','Miyashita':'17:55','Parco':'18:25'}
+for k,v in T11.items(): find(s,k)['t']=v
+find(s,'Meiji')['t']='07:30'; find(s,'Meiji')['w']=find(s,'Meiji')['w'].rstrip('. ')+'. Às 7h30 o santuário está quase vazio e com a luz baixa da manhã.'
+U=find(s,'Udon Shin'); U['t']='11:00'
+i=s.index(U)
+s[i:i]=[stop('09:00','Senha do Udon Shin','A senha é grátis e sai na porta a partir das 9h. Cada uma marca a hora de voltar para comer: quem chega cedo pega a primeira rodada, às 11h. Guardem o papel.','2-20-16 Yoyogi, Shibuya-ku (Soma Building 1F)',k='trip'),
+ stop('09:15','Shinjuku Gyoen','Jardim imperial com três estilos: japonês, inglês e francês. Em janeiro tem as ameixeiras começando a florir e a estufa tropical, boa para esquentar. Abre normalmente nesta segunda porque é feriado.','Portão Shinjuku, 11 Naitomachi, Shinjuku-ku','¥500 · R$ 17','9h–16h30 · fecha às segundas, exceto feriados',chk=1)]
+s[i+1]['j']='新宿御苑'
+find(s,"Mag's")['w']+=' Agora já de noite, com o cruzamento iluminado.'
+find(s,'Blue Bottle')['w']=find(s,'Blue Bottle')['w'].rstrip('. ')+'. Fica a 5 min a pé da estação Omote-sandō, de onde sai o metrô para o Shibuya Sky.'
+s.insert(s.index(find(s,'Parco'))+1,stop('19:00','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya. Só se sobrar tempo antes da pizzaria.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
+O11=['Meiji','Senha do Udon','Gyoen','Udon Shin','Takeshita','Higuma','Omotesando','Blue Bottle','SHIBUYA',"Mag's",'Miyashita','Parco','gatos','Michele','Nonbei']
+s=[next(x for x in s if (x['n']==k if k=='Udon Shin' else k in x['n']) or (k=='SHIBUYA' and 'Shibuya Sky' in x['n'])) for k in O11]
 lg=legs('11/01'); lg.insert(1,leg('Udon Shin','','Saída norte do Meiji Jingu, lado de Yoyogi','a pé pelo parque')); lg.insert(2,leg('Takeshita','JR Yamanote','Yoyogi → Harajuku','2 min','8 min','¥150 · R$ 5'))
 for x in lg:
     x['to']=x['to'].replace(' · Shi-no-Cafe','').replace('Takeshita · Omotesando','Omotesando')
-day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,mp('11/01'),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Pôr do sol por volta de 16h50. O deck aberto fecha com vento forte ou chuva.'),T('É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
+day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,M(AX,'Meiji Jingu','Udon Shin Yoyogi','Takeshita Street','Omotesando','Blue Bottle Coffee Aoyama','Shibuya Sky',"MAG's PARK Shibuya",'Miyashita Park','Shibuya PARCO',"L'Antica Pizzeria da Michele Ebisu",'Nonbei Yokocho',AX),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Entrada no Shibuya Sky às 14h; fiquem até depois do pôr do sol, às 16h50. Levem casaco: são 3 horas no terraço aberto, com vento a 229 m. Com chuva ou vento forte, o deck fecha.'),T('Saiam do hotel às 7h05. É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
 day('12','ter','toquio','Tokyo DisneySea','sea',[
  stop('07:50','Saída do hotel','O parque abre às 9h. A baldeação em Hatchōbori evita a caminhada longa da Tokyo Station.',k='trip'),
  stop('09:00','Tokyo DisneySea','Sete “portos” com tema marítimo: Veneza, vila mediterrânea, Nova York dos anos 1910 e um vulcão. Não existe em nenhum outro lugar.','1-13 Maihama, Urayasu, Chiba','','9h–21h',chk=1,st='ok')],
@@ -181,7 +210,6 @@ days={}
 for c in WX: days.update(WX[c])
 U={'toquio':'https://www.accuweather.com/en/jp/hiro/1508872/january-weather/1508872?year=2027','kyoto':'https://www.accuweather.com/en/jp/hotoku/2334447/january-weather/2334447?year=2027','osaka':'https://www.accuweather.com/en/jp/osaka-shi/3-225007_1_al/january-weather/3-225007_1_al?year=2027','fuji':'https://www.accuweather.com/en/jp/fujikawaguchiko-machi/2334040/january-weather/2334040','hakone':'https://www.accuweather.com/en/jp/hakone-machi/218562/january-weather/218562'}
 CK=[
-['s1','buy','27/12','Shibuya Sky, slot 16:00–16:15 de 11/01','Abre às 12h de Brasília. Site oficial para não residentes, com os dados dos passaportes.','R$ 224'],
 ['s2','buy','29/12','Shinkansen Odawara → Kyoto, 18/01','Smart EX, Hikari, assentos D e E.','R$ 798'],
 ['s3','buy','29/12','Shinkansen Shin-Osaka → Tóquio, 26/01','As vendas abrem 25/12 às 22h. Assentos D e E.','~R$ 972'],
 ['s4','buy','30/12','Ônibus Shinjuku → Kawaguchiko, 15/01','Nº 1117, 10:55 → 12:40, em highway-buses.jp.','R$ 145'],
@@ -215,8 +243,11 @@ days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
 for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
 # Compromissos com hora marcada: [dia, hora, o quê, janela, sair às, de onde, observação]
 AP=[
+ ['06','19:50','Voo LA 4526 para Guarulhos','Salgado Filho, embarque uns 40 min antes','18:00','Cheguem ao aeroporto até','Só bagagem de mão: 1 mala de até 12 kg e 1 item pessoal de até 10 kg cada.','br'],
+ ['07','02:10','Voo LA 5262 (Qatar) para Doha','Guarulhos, Terminal 3','','','Conexão de 4h30 em Guarulhos: do Terminal 2 para o 3, com saída pela Polícia Federal.','br'],
+ ['08','02:15','Voo LA 6034 (Qatar) para Narita','Doha, hora local','','','Escala de 4h35 em Doha. Chegam a Narita às 17:55.','qa'],
  ['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:30','Saiam do Santuário Suga até','Toei Shinjuku + Toei Ōedo até Ushigome-Yanagichō, 18 min.'],
- ['11','16:00','Shibuya Sky','Slot 16:00–16:15','15:45','Saiam do Shibuya Parco até','5 a 10 min a pé. Cheguem dentro dos 15 min do slot.'],
+ ['11','14:00','Shibuya Sky','Entrada 14:00–14:19','13:35','Saiam da Blue Bottle até','5 min a pé até Omote-sandō, metrô Ginza até Shibuya (2 min) e 5 min a pé. Levem os passaportes.'],
  ['12','09:00','Tokyo DisneySea','Abertura às 9h','07:50','Saiam do hotel até','Cerca de 50 min, com baldeação em Ginza e em Hatchōbori.'],
  ['13','11:00','Museu Ghibli','Entrada às 11h','10:00','Saiam do hotel até','JR Chūō Rapid até Mitaka (32 min) e 15 min a pé pela alameda do rio, ou o ônibus Gatobus.'],
  ['15','10:55','Ônibus 1117 para Kawaguchiko','Busta Shinjuku, 10:55','10:30','Saiam do hotel até','10 min a pé até o Busta, com as malas. Elas vão no bagageiro do ônibus. O ônibus sai no horário exato.'],
@@ -254,7 +285,7 @@ RES={
  ('09','47'):['rec','https://r.gnavi.co.jp/hv5ef79b0000/',GRATIS,'Pela Gurunavi (em japonês) ou por telefone. É sábado à noite em Kabukicho.'],
  ('10','Kagari'):['nao','','','Não aceita reserva. A fila pode passar de 1 hora. Só dinheiro.'],
  ('10','TEN&'):['tel','tel:0368075622','','Mesa para comer no local só por telefone, no próprio dia: 03-6807-5622. Para levar não precisa.'],
- ('11','Udon Shin'):['rec','https://www.tablecheck.com/shops/udonshin/reserve','¥4.000 · R$ 132 (¥2.000 por pessoa, sem reembolso)','A taxa não inclui a refeição, paga à parte e só em dinheiro. A reserva não garante mesa: dá prioridade no horário marcado. Sem reserva, peguem a senha na porta a partir das 9h.'],
+ ('11','Udon Shin'):['nao','','','Vão pela senha grátis, retirada na porta a partir das 9h. A reserva paga (¥2.000 por pessoa) fica de fora.'],
  ('11','Michele'):['rec','https://www.tablecheck.com/shops/damichele-ebisu/reserve',GRATIS,'Mesa de 90 min. 11/01 é feriado (Dia da Maioridade): a casa cobra 5% de serviço em fins de semana e feriados.'],
  ('14','Duck'):['nao','','','Fila. Não achei reserva para a loja de Asakusa.'],
  ('14','Toriton'):['nao','','','Não aceita reserva. A espera pode passar de 1 hora: peguem a senha na chegada.'],
@@ -263,7 +294,7 @@ RES={
 }
 for x in D:
     for st in x['stops']:
-        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Não há fila comum: ou se reserva o horário, ou se pega a senha na porta logo cedo.')
+        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Abre às 11h. Sem reserva: peguem a senha na porta às 9h e voltem na hora marcada nela.')
 SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida')
 for x in D:
     for st in x['stops']:
