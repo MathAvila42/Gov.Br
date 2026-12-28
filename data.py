@@ -295,7 +295,10 @@ for n,t in (('Omoide','18:15'),('Kabukicho','19:30'),('47','20:45'),('Golden Gai
 o=S('09','Omoide'); L.remove(o); L.insert(L.index(S('09','Hanazono'))+1,o)
 DD['09']['map']=M(AX,'Gotokuji Temple','Fuunji Shinjuku','Tokyo Metropolitan Government Building Observatory','Suga Shrine Tokyo','Kagurazaka','Yayoi Kusama Museum','Hanazono Shrine','Omoide Yokocho','Kabukicho Tower','Golden Gai',AX)
 # 10: Jardins do Palácio antes da última entrada (15h30)
-for n,t in (('Ameya','13:45'),('Akihabara','14:15'),('Palácio','15:15'),('Mitsubishi','16:15')): S('10',n)['t']=t
+for n,t in (('Ameya','13:45'),('Akihabara','14:15'),('Palácio','15:15'),('Kagari','16:30'),('Lojas de Ginza','17:45')): S('10',n)['t']=t
+DD['10']['stops'].remove(S('10','Mitsubishi'))
+lg=DD['10']['legs']; i=next(i for i,x in enumerate(lg) if x['to'].startswith('Mitsubishi')); del lg[i]; lg[i].update(k='20 min do portão Ōtemon até Ginza, por Marunouchi')
+DD['10']['map']=DD['10']['map'].replace('/Mitsubishi+Ichigokan+Museum','')
 S('10','Akihabara')['w']+=' Hoje é uma passada de 40 min: saiam até 14h55 para pegar os jardins abertos.'
 S('10','Palácio')['h']='9h–16h, última entrada 15h30 · fecha seg e sex'
 tip('10','Os jardins do Palácio',W('A última entrada nos jardins do Palácio é às 15h30. Saiam de Akihabara até 14h55.'))
