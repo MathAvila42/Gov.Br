@@ -82,6 +82,8 @@ sk['w']=sk['w'].rstrip('. ')+'. Fiquem até umas 17h15: o pôr do sol é perto d
 s.remove(find(s,'Hikarie'))
 T11={'Takeshita':'12:00','Higuma':'12:30','Omotesando':'12:40','Blue Bottle':'13:00',"Mag's":'17:25','Miyashita':'17:55','Parco':'18:25'}
 for k,v in T11.items(): find(s,k)['t']=v
+find(s,'Meiji')['t']='07:30'; find(s,'Meiji')['w']=find(s,'Meiji')['w'].rstrip('. ')+'. Às 7h30 o santuário está quase vazio e com a luz baixa da manhã.'
+U=find(s,'Udon Shin'); U['t']='10:00'
 find(s,"Mag's")['w']+=' Agora já de noite, com o cruzamento iluminado.'
 find(s,'Blue Bottle')['w']=find(s,'Blue Bottle')['w'].rstrip('. ')+'. Fica a 5 min a pé da estação Omote-sandō, de onde sai o metrô para o Shibuya Sky.'
 s.insert(s.index(find(s,'Parco'))+1,stop('19:00','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya. Só se sobrar tempo antes da pizzaria.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
@@ -90,7 +92,7 @@ s=[next(x for x in s if k in x['n'] or (k=='SHIBUYA' and 'Shibuya Sky' in x['n']
 lg=legs('11/01'); lg.insert(1,leg('Udon Shin','','Saída norte do Meiji Jingu, lado de Yoyogi','a pé pelo parque')); lg.insert(2,leg('Takeshita','JR Yamanote','Yoyogi → Harajuku','2 min','8 min','¥150 · R$ 5'))
 for x in lg:
     x['to']=x['to'].replace(' · Shi-no-Cafe','').replace('Takeshita · Omotesando','Omotesando')
-day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,M(AX,'Meiji Jingu','Udon Shin Yoyogi','Takeshita Street','Omotesando','Blue Bottle Coffee Aoyama','Shibuya Sky',"MAG's PARK Shibuya",'Miyashita Park','Shibuya PARCO',"L'Antica Pizzeria da Michele Ebisu",'Nonbei Yokocho',AX),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Entrada no Shibuya Sky às 14h; fiquem até depois do pôr do sol, às 16h50. Levem casaco: são 3 horas no terraço aberto, com vento a 229 m. Com chuva ou vento forte, o deck fecha.'),T('É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
+day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,M(AX,'Meiji Jingu','Udon Shin Yoyogi','Takeshita Street','Omotesando','Blue Bottle Coffee Aoyama','Shibuya Sky',"MAG's PARK Shibuya",'Miyashita Park','Shibuya PARCO',"L'Antica Pizzeria da Michele Ebisu",'Nonbei Yokocho',AX),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Entrada no Shibuya Sky às 14h; fiquem até depois do pôr do sol, às 16h50. Levem casaco: são 3 horas no terraço aberto, com vento a 229 m. Com chuva ou vento forte, o deck fecha.'),T('Saiam do hotel às 7h05. É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
 day('12','ter','toquio','Tokyo DisneySea','sea',[
  stop('07:50','Saída do hotel','O parque abre às 9h. A baldeação em Hatchōbori evita a caminhada longa da Tokyo Station.',k='trip'),
  stop('09:00','Tokyo DisneySea','Sete “portos” com tema marítimo: Veneza, vila mediterrânea, Nova York dos anos 1910 e um vulcão. Não existe em nenhum outro lugar.','1-13 Maihama, Urayasu, Chiba','','9h–21h',chk=1,st='ok')],
@@ -288,7 +290,7 @@ RES={
 }
 for x in D:
     for st in x['stops']:
-        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Não há fila comum: ou se reserva o horário, ou se pega a senha na porta logo cedo.')
+        if st['n']=='Udon Shin': st['w']=st['w'].replace('A fila passa de 1h depois das 12h, então o segredo é chegar na abertura, às 11h.','Abre às 11h e a fila pode levar até 1 hora: cheguem às 10h para estar entre os primeiros. Com reserva no TableCheck, a espera é menor.')
 SEMRES=('Onsen + jantar','Almoço em Gotemba','Jantar no quarto','Jantar de despedida')
 for x in D:
     for st in x['stops']:

@@ -39,7 +39,7 @@ VIA={
       ('Three Hundred','pé 10 min, de volta a Ginza'),
       ('>','metrô Marunouchi: Ginza > Shinjuku: 17 min | $ ¥210 · R$ 7 | pé 10 min')],
 '11':[('Meiji','pé 8 min até a estação JR Shinjuku | trem JR Yamanote: Shinjuku > Harajuku: 4 min | $ ¥150 · R$ 5 | pé 2 min até o torii'),
-      ('Udon Shin','pé 20 min, saindo pelo portão norte do santuário'),
+      ('Udon Shin','pé 20 min, saindo pelo portão norte do santuário às 9h40'),
       ('Takeshita','pé 5 min até a estação Yoyogi | trem JR Yamanote: Yoyogi > Harajuku: 1 estação, 2 min | $ ¥150 · R$ 5'),
       ('Higuma','pé 8 min'),
       ('Omotesando','pé 2 min'),
