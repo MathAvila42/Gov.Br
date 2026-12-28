@@ -77,12 +77,20 @@ lg[k]['to']='Ginza (Kagari Soba e lojas)'
 lg[k+1:k+1]=[leg('Pâtisserie TEN&','','','10 min, sentido Shimbashi'),leg('Three Hundred Bar','','','10 min, de volta a Ginza')]
 day('10','dom','toquio','Ueno, Akihabara e Ginza','ginza',s,lg,M(AX,'National Museum of Western Art Tokyo','Ameya-Yokocho','Akihabara Station','Imperial Palace East Gardens','Mitsubishi Ichigokan Museum','Ginza Six','Hibiya OKUROJI','Three Hundred Bar Ginza',AX),[W('Os jardins do Palácio fecham às 16h no inverno. Para conseguir entrar, encurtem Ueno e Akihabara e cheguem até 15h30.'),T('A coleção permanente do Museu de Arte Ocidental é grátis hoje: 2º domingo do mês.'),T('Outra opção de jantar: Kaiten Sushi Ginza Onodera, ¥3.000–5.000 (R$ 99–165).')])
 s=stops('11/01'); c=next(x for x in s if 'gatos' in x['n']); s.remove(c)
-sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(st='buy',p='¥3.400 · R$ 112',h='Slot 16:00–16:15')
-i=s.index(find(s,'Hikarie')); s.insert(i+1,stop('18:50','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
+sk=next(x for x in s if 'SHIBUYA' in x['n']); sk.update(t='13:50',st='ok',p='',h='Entrada 14:00–14:19 · aberto até 22h30, sem limite de tempo lá dentro')
+sk['w']=sk['w'].rstrip('. ')+'. Fiquem até umas 17h15: o pôr do sol é perto das 16h50 e logo depois a cidade acende. A entrada é pelo 14º andar do Shibuya Scramble Square, e o bar do 46º andar serve para um café na espera.'
+s.remove(find(s,'Hikarie'))
+T11={'Takeshita':'12:00','Higuma':'12:30','Omotesando':'12:40','Blue Bottle':'13:00',"Mag's":'17:25','Miyashita':'17:55','Parco':'18:25'}
+for k,v in T11.items(): find(s,k)['t']=v
+find(s,"Mag's")['w']+=' Agora já de noite, com o cruzamento iluminado.'
+find(s,'Blue Bottle')['w']=find(s,'Blue Bottle')['w'].rstrip('. ')+'. Fica a 5 min a pé da estação Omote-sandō, de onde sai o metrô para o Shibuya Sky.'
+s.insert(s.index(find(s,'Parco'))+1,stop('19:00','Café de gatos (opcional)','Cat Café MOCHA ou Nyafe Melange, ambos em Shibuya. Só se sobrar tempo antes da pizzaria.','Shibuya','~¥1.500/h · R$ 50','',chk=1,k='food'))
+O11=['Meiji','Udon Shin','Takeshita','Higuma','Omotesando','Blue Bottle','SHIBUYA',"Mag's",'Miyashita','Parco','gatos','Michele','Nonbei']
+s=[next(x for x in s if k in x['n'] or (k=='SHIBUYA' and 'Shibuya Sky' in x['n'])) for k in O11]
 lg=legs('11/01'); lg.insert(1,leg('Udon Shin','','Saída norte do Meiji Jingu, lado de Yoyogi','a pé pelo parque')); lg.insert(2,leg('Takeshita','JR Yamanote','Yoyogi → Harajuku','2 min','8 min','¥150 · R$ 5'))
 for x in lg:
     x['to']=x['to'].replace(' · Shi-no-Cafe','').replace('Takeshita · Omotesando','Omotesando')
-day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,mp('11/01'),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Pôr do sol por volta de 16h50. O deck aberto fecha com vento forte ou chuva.'),T('É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
+day('11','seg','toquio','Meiji Jingu, Harajuku e Shibuya','shibuya',s,lg,M(AX,'Meiji Jingu','Udon Shin Yoyogi','Takeshita Street','Omotesando','Blue Bottle Coffee Aoyama','Shibuya Sky',"MAG's PARK Shibuya",'Miyashita Park','Shibuya PARCO',"L'Antica Pizzeria da Michele Ebisu",'Nonbei Yokocho',AX),[W('Levem os passaportes originais. O Shibuya Sky confere na entrada, e o QR code sozinho não basta.'),T('Entrada no Shibuya Sky às 14h; fiquem até depois do pôr do sol, às 16h50. Levem casaco: são 3 horas no terraço aberto, com vento a 229 m. Com chuva ou vento forte, o deck fecha.'),T('É feriado (Seijin no Hi). Dia de muita caminhada: uns 90 min somados.')],'Feriado')
 day('12','ter','toquio','Tokyo DisneySea','sea',[
  stop('07:50','Saída do hotel','O parque abre às 9h. A baldeação em Hatchōbori evita a caminhada longa da Tokyo Station.',k='trip'),
  stop('09:00','Tokyo DisneySea','Sete “portos” com tema marítimo: Veneza, vila mediterrânea, Nova York dos anos 1910 e um vulcão. Não existe em nenhum outro lugar.','1-13 Maihama, Urayasu, Chiba','','9h–21h',chk=1,st='ok')],
@@ -196,7 +204,6 @@ days={}
 for c in WX: days.update(WX[c])
 U={'toquio':'https://www.accuweather.com/en/jp/hiro/1508872/january-weather/1508872?year=2027','kyoto':'https://www.accuweather.com/en/jp/hotoku/2334447/january-weather/2334447?year=2027','osaka':'https://www.accuweather.com/en/jp/osaka-shi/3-225007_1_al/january-weather/3-225007_1_al?year=2027','fuji':'https://www.accuweather.com/en/jp/fujikawaguchiko-machi/2334040/january-weather/2334040','hakone':'https://www.accuweather.com/en/jp/hakone-machi/218562/january-weather/218562'}
 CK=[
-['s1','buy','27/12','Shibuya Sky, slot 16:00–16:15 de 11/01','Abre às 12h de Brasília. Site oficial para não residentes, com os dados dos passaportes.','R$ 224'],
 ['s2','buy','29/12','Shinkansen Odawara → Kyoto, 18/01','Smart EX, Hikari, assentos D e E.','R$ 798'],
 ['s3','buy','29/12','Shinkansen Shin-Osaka → Tóquio, 26/01','As vendas abrem 25/12 às 22h. Assentos D e E.','~R$ 972'],
 ['s4','buy','30/12','Ônibus Shinjuku → Kawaguchiko, 15/01','Nº 1117, 10:55 → 12:40, em highway-buses.jp.','R$ 145'],
@@ -234,7 +241,7 @@ AP=[
  ['07','02:10','Voo LA 5262 (Qatar) para Doha','Guarulhos, Terminal 3','','','Conexão de 4h30 em Guarulhos: do Terminal 2 para o 3, com saída pela Polícia Federal.','br'],
  ['08','02:15','Voo LA 6034 (Qatar) para Narita','Doha, hora local','','','Escala de 4h35 em Doha. Chegam a Narita às 17:55.','qa'],
  ['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:30','Saiam do Santuário Suga até','Toei Shinjuku + Toei Ōedo até Ushigome-Yanagichō, 18 min.'],
- ['11','16:00','Shibuya Sky','Slot 16:00–16:15','15:45','Saiam do Shibuya Parco até','5 a 10 min a pé. Cheguem dentro dos 15 min do slot.'],
+ ['11','14:00','Shibuya Sky','Entrada 14:00–14:19','13:35','Saiam da Blue Bottle até','5 min a pé até Omote-sandō, metrô Ginza até Shibuya (2 min) e 5 min a pé. Levem os passaportes.'],
  ['12','09:00','Tokyo DisneySea','Abertura às 9h','07:50','Saiam do hotel até','Cerca de 50 min, com baldeação em Ginza e em Hatchōbori.'],
  ['13','11:00','Museu Ghibli','Entrada às 11h','10:00','Saiam do hotel até','JR Chūō Rapid até Mitaka (32 min) e 15 min a pé pela alameda do rio, ou o ônibus Gatobus.'],
  ['15','10:55','Ônibus 1117 para Kawaguchiko','Busta Shinjuku, 10:55','10:30','Saiam do hotel até','10 min a pé até o Busta, com as malas. Elas vão no bagageiro do ônibus. O ônibus sai no horário exato.'],
