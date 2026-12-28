@@ -39,7 +39,22 @@ def day(d,wd,city,title,scene,st,lg,m,tips,sub=''):
     D.append(dict(d=d,wd=wd,c=city,title=title,sub=sub,sc=scene,stops=st,legs=lg,map=m,tips=tips))
 W=lambda x:['warn',x]; T=lambda x:['tip',x]
 AX='Shinjuku Washington Hotel Annex'
+# Dias 06 e 07: saída do Brasil e escala em Doha (horários locais de cada aeroporto)
+day('06','qua','viagem','Porto Alegre → São Paulo','plane',[
+ stop('18:00','Chegar ao Salgado Filho','Com as malas de mão já prontas: cada um leva 1 mala de até 12 kg (55 × 35 × 25 cm) e 1 item pessoal de até 10 kg (45 × 35 × 20 cm). Não há mala despachada na tarifa.','Aeroporto Internacional Salgado Filho, Porto Alegre',k='trip'),
+ stop('19:50','Voo LA 4526 para Guarulhos','LATAM. Chega às 21:40.','Salgado Filho → Guarulhos','','1h50',st='ok',k='trip'),
+ stop('21:40','Conexão em Guarulhos','O voo nacional chega no Terminal 2 e o da Qatar sai do Terminal 3. Sigam as placas de conexão internacional e passem pela Polícia Federal (saída do país). Há tempo de sobra: o próximo voo sai às 02:10.','Aeroporto de Guarulhos',chk=1,k='trip')],
+ [],M('Porto Alegre International Airport','Guarulhos International Airport Terminal 3'),
+ [T('Façam o check-in dos voos da Qatar no site ou app da Qatar Airways, que é quem opera de Guarulhos a Tóquio.'),T('Passaportes, os dois QR codes do Visit Japan Web e o comprovante dos hotéis no celular e impressos.')])
+D[-1]['tz']='America/Sao_Paulo'
+day('07','qui','viagem','Guarulhos → Doha','plane',[
+ stop('02:10','Voo LA 5262 para Doha','Operado pela Qatar Airways. São cerca de 14h30 de voo. Chega às 21:40, hora de Doha (15:40 em Brasília).','Guarulhos, Terminal 3 → Doha','','~14h30',st='ok',k='trip'),
+ stop('21:40','Escala em Doha','4h35 no aeroporto Hamad. Sigam as placas de “Transfer”: não precisa passar pela imigração do Catar. Corram para a sala Al Maha antes das 22h, quando a entrada pode ser barrada.','Aeroporto Internacional Hamad, Doha',k='trip')],
+ [],M('Hamad International Airport'),
+ [T('No voo para Doha, tentem dormir na primeira metade: chegam à noite em Doha e o próximo voo também é noturno.'),T('Horários no fuso de cada lugar: Doha está 6h à frente de Brasília e Tóquio, 6h à frente de Doha.')])
+D[-1]['tz']='America/Sao_Paulo'
 D08=[
+ stop('08:15','Decolagem de Doha','Voo LA 6034, operado pela Qatar. Sai às 02:15, hora de Doha (8:15 em Tóquio). São cerca de 9h40 de voo.','Doha → Narita','','~9h40',st='ok',k='trip'),
  stop('17:55','Pouso em Narita','Voo LA 6034, operado pela Qatar. Imigração, malas e alfândega levam cerca de 1 hora. Tenham os dois QR codes do Visit Japan Web salvos como print.','Aeroporto de Narita','','',k='trip'),
  stop('19:00','Balcão Airport Limousine','Retirem ou comprem o bilhete no saguão de desembarque, até 30 min antes do embarque. Parada 11 no Terminal 1, 16 no Terminal 2 ou 8 no Terminal 3.','Saguão de desembarque','¥3.600 · R$ 119','Linha de Shinjuku 7h–23h',chk=1,k='trip'),
  stop('19:30','Ônibus até a porta do hotel','Entreguem as malas ao funcionário e guardem a etiqueta. Desçam no anúncio “Shinjuku Washington Hotel”.','','','120–150 min',k='trip'),
@@ -215,6 +230,9 @@ days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
 for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
 # Compromissos com hora marcada: [dia, hora, o quê, janela, sair às, de onde, observação]
 AP=[
+ ['06','19:50','Voo LA 4526 para Guarulhos','Salgado Filho, embarque uns 40 min antes','18:00','Cheguem ao aeroporto até','Só bagagem de mão: 1 mala de até 12 kg e 1 item pessoal de até 10 kg cada.','br'],
+ ['07','02:10','Voo LA 5262 (Qatar) para Doha','Guarulhos, Terminal 3','','','Conexão de 4h30 em Guarulhos: do Terminal 2 para o 3, com saída pela Polícia Federal.','br'],
+ ['08','02:15','Voo LA 6034 (Qatar) para Narita','Doha, hora local','','','Escala de 4h35 em Doha. Chegam a Narita às 17:55.','qa'],
  ['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:30','Saiam do Santuário Suga até','Toei Shinjuku + Toei Ōedo até Ushigome-Yanagichō, 18 min.'],
  ['11','16:00','Shibuya Sky','Slot 16:00–16:15','15:45','Saiam do Shibuya Parco até','5 a 10 min a pé. Cheguem dentro dos 15 min do slot.'],
  ['12','09:00','Tokyo DisneySea','Abertura às 9h','07:50','Saiam do hotel até','Cerca de 50 min, com baldeação em Ginza e em Hatchōbori.'],
