@@ -295,10 +295,26 @@ for n,t in (('Omoide','18:15'),('Kabukicho','19:30'),('47','20:45'),('Golden Gai
 o=S('09','Omoide'); L.remove(o); L.insert(L.index(S('09','Hanazono'))+1,o)
 DD['09']['map']=M(AX,'Gotokuji Temple','Fuunji Shinjuku','Tokyo Metropolitan Government Building Observatory','Suga Shrine Tokyo','Kagurazaka','Yayoi Kusama Museum','Hanazono Shrine','Omoide Yokocho','Kabukicho Tower','Golden Gai',AX)
 # 10: Jardins do Palácio antes da última entrada (15h30)
-for n,t in (('Ameya','13:45'),('Akihabara','14:15'),('Palácio','15:15'),('Kagari','16:30'),('Lojas de Ginza','17:45')): S('10',n)['t']=t
+for n,t in (('Ameya','13:45'),('Akihabara','14:15'),('Palácio','15:15'),('Kagari','17:45'),('Lojas de Ginza','18:45'),('TEN&','19:15')): S('10',n)['t']=t
+# National Art Center vai do dia 27 para o fim da tarde do dia 10; o Suntory sai
+L27=DD['27']['stops']; na=S('27','National Art'); L27.remove(na); L27.remove(S('27','Suntory'))
+na.update(t='16:15',h='10h–18h · fecha terça · abre neste domingo')
+na['w']+='. Cheguem até 16h30 para ter uma hora antes de fechar.'
+L10=DD['10']['stops']; L10.insert(L10.index(S('10','Palácio'))+1,na)
+lg=DD['10']['legs']; i=next(i for i,x in enumerate(lg) if x['to'].startswith('Ginza'))
+lg.insert(i,leg('National Art Center','Metrô Chiyoda','Ōtemachi → Nogizaka','12 min','20 min','¥210 · R$ 7'))
+lg[i+1].update(l='Metrô Chiyoda',s='Nogizaka → Hibiya',k='8 min',t='15 min',c='¥180 · R$ 6')
+DD['27']['legs']=[x for x in DD['27']['legs'] if not x['to'].startswith('National')]
+for n,t in (('21_21','10:30'),('Mori Art','13:15'),('Azabudai','16:15'),('Zojo','18:00')): S('27',n)['t']=t
+S('27','Azabudai')['w']+=' Cheguem antes do pôr do sol, perto das 17h, para ver a cidade acender.'
+tip('27','Quatro museus',T('Dois museus hoje, o 21_21 e o Mori: sobra tempo para o pôr do sol no Azabudai Hills.'))
+tip('27','Suntory',T('Façam as malas hoje à noite.'))
+S('27','21_21')['a']=S('27','21_21')['a'].replace(' — 5 min a pé do Suntory, no mesmo complexo','')
+for x in DD['27']['legs']:
+    if '21_21' in x['to']: x.update(l='Metrô Chiyoda',s='Kokkai-gijidōmae → Nogizaka',k='5 min',t='15 min',c='¥180 · R$ 6')
 DD['10']['stops'].remove(S('10','Mitsubishi'))
 lg=DD['10']['legs']; i=next(i for i,x in enumerate(lg) if x['to'].startswith('Mitsubishi')); del lg[i]; lg[i].update(k='20 min do portão Ōtemon até Ginza, por Marunouchi')
-DD['10']['map']=DD['10']['map'].replace('/Mitsubishi+Ichigokan+Museum','')
+DD['10']['map']=DD['10']['map'].replace('/Mitsubishi+Ichigokan+Museum','/The+National+Art+Center+Tokyo')
 S('10','Akihabara')['w']+=' Hoje é uma passada de 40 min: saiam até 14h55 para pegar os jardins abertos.'
 S('10','Palácio')['h']='9h–16h, última entrada 15h30 · fecha seg e sex'
 tip('10','Os jardins do Palácio',W('A última entrada nos jardins do Palácio é às 15h30. Saiam de Akihabara até 14h55.'))
@@ -347,9 +363,9 @@ DD['25']['map']=M('APA Hotel Namba Ekihigashi','Kuromon Ichiba Market','Himeji C
 S('26','Shinkansen para')['w']+=' Se não almoçarem no Grand Front, peguem um ekiben na estação Shin-Osaka antes de embarcar.'
 # 27: Tsukiji numa quarta; almoço no Tokyo Midtown
 L=DD['27']['stops']; it=S('27','Ittenbari')
-L[L.index(it)]=stop('13:45','Almoço no Tokyo Midtown','O subsolo e o térreo do Tokyo Midtown têm restaurantes e uma praça de alimentação, colados ao 21_21. Poupa uns 35 min de caminhada até Akasaka e de volta.','Tokyo Midtown, 9-7-1 Akasaka, Minato-ku','','~11h–23h',k='food')
+L[L.index(it)]=stop('12:00','Almoço no Tokyo Midtown','O subsolo e o térreo do Tokyo Midtown têm restaurantes e uma praça de alimentação, colados ao 21_21. Poupa uns 35 min de caminhada até Akasaka e de volta.','Tokyo Midtown, 9-7-1 Akasaka, Minato-ku','','~11h–23h',k='food')
 DD['27']['tips'].insert(0,W('O mercado de Tsukiji fecha em algumas quartas, conforme o calendário do mercado central de Tóquio. Confiram se 27/01 é dia de folga em tsukiji.or.jp. Se for, troquem o Tsukiji e o Kurogin pelo café da manhã do Tsumugi, no templo Tsukiji Hongwan-ji, ali do lado.'))
-DD['27']['map']=DD['27']['map'].replace('/Akasaka+Ittenbari','/Tokyo+Midtown')
+DD['27']['map']=DD['27']['map'].replace('/Akasaka+Ittenbari','/Tokyo+Midtown').replace('/The+National+Art+Center+Tokyo','').replace('/Suntory+Museum+of+Art','')
 # 28: só bagagem de mão
 tip('28','Guarulhos',W('A conexão apertada é Guarulhos: 1h45 para imigração, alfândega e o raio-x do voo para Porto Alegre. Com só bagagem de mão, não há mala para pegar; se despacharem algo na volta, contem mais tempo.'))
 # 12 e 24: o mapa também volta ao hotel
