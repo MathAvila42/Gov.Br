@@ -388,6 +388,29 @@ CK.insert(next(i for i,c in enumerate(CK) if c[0]=='p1'),['s12','buy','29/12','S
 CK.append(['p13','prep','','Calendário do mercado de Tsukiji','Ver se 27/01 (quarta) é dia de folga em tsukiji.or.jp. Se for, café da manhã no Tsumugi, do Tsukiji Hongwan-ji.',''])
 for c in CK:
     if c[0]=='p4': c[4]='Por escrito, nos dois sentidos. No dia 16, saída para a estação às 8h, com as malas.'
+# Ingressos: onde estão (Drive compartilhado e apps oficiais)
+DRIVE='https://drive.google.com/drive/folders/1teVzvmXu2P2a4bdNjs_UIGc-zZ5ufXc8?usp=sharing'
+SMARTEX='4371750766'
+out['drive']=DRIVE; out['smartex']=SMARTEX
+S('12','DisneySea')['tk']=['No app oficial do Tokyo Disney Resort e na pasta do Drive.',DRIVE,'Ingressos no Drive']
+S('11','Shibuya Sky')['tk']=['PDF na pasta do Drive. Levem também os passaportes.',DRIVE,'Ingresso no Drive']
+S('24','Wizarding')['tk']=['Ingressos e Express Pass no app oficial do USJ, com acesso offline, e na pasta do Drive.',DRIVE,'Ingressos no Drive']
+for d in('18','26'): S(d,'Shinkansen')['tk']=[f'Bilhetes no Smart EX. Membership ID {SMARTEX}.','https://smart-ex.jp/en/','Abrir o Smart EX']
+g=S('13','Ghibli'); g['tk']=['Pelo link do e-mail “Notification of Ticket Display Start”, salvo nos favoritos. Precisa de internet no celular; levem também a My Page impressa, com os QR codes dos dois.','','']
+g['w']+='. Na entrada: mostrem os ingressos eletrônicos e o passaporte do Matheus, que fez a compra. Os dois entram juntos, depois de conferida a reserva.'
+tip('13','passaporte do Matheus',W('Levem o passaporte do Matheus, o link dos ingressos aberto no celular e a My Page impressa. O Wi-Fi falha em algumas entradas. Os dois entram juntos.'))
+tip('24','Registrem os ingressos',T('Ingressos e Express Pass: registrem no app do USJ antes de sair do Brasil e deixem disponíveis offline. Cópia na pasta do Drive.'))
+# Lembretes dos ingressos do Ghibli: ao chegar no Japão e na véspera
+ins('08','Washington',stop('21:45','Conferir os ingressos do Ghibli','Já no Japão, com a internet do celular: abram o link do e-mail “Notification of Ticket Display Start” e confiram se os QR codes dos dois aparecem. Salvem o link nos favoritos.','Quarto do hotel',k='trip'))
+DD['12']['tips'].append(W('Hoje à noite, abram de novo os ingressos do Ghibli e confiram os dois QR codes. Deixem o passaporte do Matheus e a My Page impressa separados para amanhã.'))
+for c in CK:
+    if c[0]=='p2': c[3:5]=['Ingressos do Ghibli: conferir antes de viajar','Abram o link do e-mail “Notification of Ticket Display Start”, salvem nos favoritos e vejam se os QR codes dos dois aparecem. Imprimam a My Page.']
+    if c[0]=='p3': c[3:5]=['Ingressos do USJ no app, com acesso offline','Registrem os ingressos e o Express Pass no app oficial do USJ e deixem disponíveis offline. Cópia na pasta do Drive. Vejam também se dá para ficar na Nintendo World depois das 16h30.']
+    if c[0]=='p5': c[3:5]=['Rakuten STAY: mandar o e-mail para o PIN','Respondam à mensagem do hotel com o e-mail no formato endereco(AT)mail(DOT)com. O PIN da porta chega por e-mail em 15/01: salvem offline.']
+# Recados dos hotéis
+h=S('08','Washington'); h['w']+=' O check-in começa às 14h; se chegarem antes, há armários para as malas no 2º andar do Annex. Dúvidas: FAQ e concierge com IA no site oficial do hotel.'
+r=S('16','Rakuten'); r['w']=r['w'].replace('Check-in por tablet, das 15h às 22h.','Check-in por tablet, das 15h às 22h, sem entrada antecipada. O PIN da porta chega por e-mail na véspera, 15/01.')
+tip('16','Salvem o código',W('O PIN da porta do Rakuten STAY chega por e-mail em 15/01. Salvem offline antes de sair de Kawaguchiko.'))
 # Reserva nos lugares de comida: [situação, link, valor para dois, observação]
 # situação: rec = aceita reserva e vale reservar · tel = só por telefone · nao = não aceita ou não precisa
 GRATIS='sem taxa de reserva informada'
