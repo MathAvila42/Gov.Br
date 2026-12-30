@@ -433,6 +433,54 @@ for c in CK:
 h=S('08','Washington'); h['w']+=' O check-in começa às 14h; se chegarem antes, há armários para as malas no 2º andar do Annex. Dúvidas: FAQ e concierge com IA no site oficial do hotel.'
 r=S('16','Rakuten'); r['w']=r['w'].replace('Check-in por tablet, das 15h às 22h.','Check-in por tablet, das 15h às 22h, sem entrada antecipada. O PIN da porta chega por e-mail na véspera, 15/01.')
 tip('16','Salvem o código',W('O PIN da porta do Rakuten STAY chega por e-mail em 15/01. Salvem offline antes de sair de Kawaguchiko.'))
+# Museus por dia (30/12): Shinjuku Gyoen no dia 9; National Art Center e Printing Museum no dia 11;
+# tarde livre no dia 13; sai o 21_21; Mori às 15h com a exposição da Mariko Mori
+# 09: Shinjuku Gyoen entre o mirante e o Suga; a Kagurazaka vira caminho até o Kusama
+gy=S('11','Gyoen'); DD['11']['stops'].remove(gy)
+gy.update(t='13:15',h='9h–16h30 · fecha às segundas',w='Jardim imperial com três estilos: japonês, inglês e francês. Em janeiro tem as ameixeiras começando a florir e a estufa tropical, boa para esquentar. Saiam pelo portão Ōkido, do lado de Yotsuya, que fica perto do Suga.')
+L=DD['09']['stops']; L.remove(S('09','Kagurazaka')); L.insert(L.index(S('09','Mirante'))+1,gy)
+sg=S('09','Suga'); sg['t']='14:45'; sg['w']=sg['w'].replace('. Uns 40 min bastam: depois sigam para Kagurazaka, a caminho do museu.','. Daqui ao Kusama vocês passam pela Kagurazaka, antigo bairro de gueixas com vielas de pedra.')
+DD['09']['map']=M(AX,'Gotokuji Temple','Fuunji Shinjuku','Tokyo Metropolitan Government Building Observatory','Shinjuku Gyoen','Suga Shrine Tokyo','Yayoi Kusama Museum','Hanazono Shrine','Omoide Yokocho','Kabukicho Tower','Golden Gai',AX)
+apset('09','Kusama',['09','16:00','Yayoi Kusama Museum','Slot 16h–17h30, entrada até 16h30','15:15','Saiam do Santuário Suga até','JR de Yotsuya a Iidabashi (4 min) e 20 min a pé subindo a Kagurazaka.'])
+# 10: o National Art Center sai do fim da tarde; Kagari volta para 16h30
+na=S('10','National Art'); DD['10']['stops'].remove(na)
+for n,t in (('Kagari','16:30'),('Lojas de Ginza','17:45'),('TEN&','19:00')): S('10',n)['t']=t
+lg=DD['10']['legs']; lg[:]=[x for x in lg if not x['to'].startswith('National')]
+for x in lg:
+    if x['to'].startswith('Ginza'): x.update(l='A pé',s='',k='20 min do portão Ōtemon até Ginza, por Marunouchi',t='',c='')
+DD['10']['map']=DD['10']['map'].replace('/The+National+Art+Center+Tokyo','')
+# 11: Printing Museum na espera do udon, National Art Center depois do almoço; sai a Takeshita
+L=DD['11']['stops']; L.remove(S('11','Takeshita'))
+pm=stop('09:45','Printing Museum','Museu da impressão, da Toppan: de xilogravuras e tipos móveis a cartazes, livros e embalagens, com uma oficina de tipografia. Abre às 10h; como é feriado, abre hoje e fecha amanhã. Uns 35 min bastam: saiam às 10h35 para voltar ao udon.','Toppan Koishikawa Building, 1-3-3 Suidō, Bunkyō-ku — 10 min da estação Iidabashi','¥400 · R$ 13','10h–18h, última entrada 17h30 · fecha segunda, exceto feriados',chk=1,k='museum'); pm['j']='印刷博物館'
+L.insert(L.index(S('11','Senha do Udon'))+1,pm)
+US=next(x for x in L if x['n']=='Udon Shin'); US['t']='11:05'
+na.update(t='12:05',h='10h–18h · fecha terça · abre neste feriado')
+na['w']=na['w'].replace('. Cheguem até 16h30 para ter uma hora antes de fechar.','. Uns 40 min dão para ver o prédio e uma exposição.')
+L.insert(L.index(US)+1,na)
+for n,t in (('Higuma','12:55'),('Omotesando','13:05'),('Blue Bottle','13:15'),('Shibuya Sky','13:55')): S('11',n)['t']=t
+DD['11']['title']='Meiji Jingu, dois museus e Shibuya'
+DD['11']['map']=M(AX,'Meiji Jingu','Udon Shin Yoyogi','Printing Museum Tokyo','Udon Shin Yoyogi','The National Art Center Tokyo','Higuma Doughnuts Omotesando','Omotesando','Blue Bottle Coffee Aoyama','Shibuya Sky',"MAG's PARK Shibuya",'Miyashita Park','Shibuya PARCO',"L'Antica Pizzeria da Michele Ebisu",'Nonbei Yokocho',AX)
+DD['11']['legs']=[x for x in DD['11']['legs'] if x['to']!='Takeshita']
+tip('11','Saiam do hotel às 7h05',T('Saiam do hotel às 7h05. É feriado (Seijin no Hi): o Printing Museum e o National Art Center abrem. Dia cheio, com dois museus curtos entre a senha do udon e o Shibuya Sky.'))
+apset('11','Shibuya Sky',['11','14:00','Shibuya Sky','Entrada 14:00–14:19','13:40','Saiam da Blue Bottle até','5 min a pé até Omote-sandō, metrô Ginza até Shibuya (2 min) e 5 min a pé. Levem os passaportes.'])
+# 13: sem museu à tarde; Kichijōji e os sebos de Jimbōchō antes do curry
+L=DD['13']['stops']; L.remove(S('13','À tarde'))
+jb=stop('15:30','Sebos de Jimbōchō','O maior bairro de livrarias de Tóquio: mais de cem sebos e livrarias, com livros antigos, gravuras ukiyo-e e mangá. Bom para garimpar antes do curry.','Jimbōchō, Chiyoda-ku','Grátis','Lojas ~10h–18h30 · muitas fecham domingo',k='shop')
+L.insert(L.index(S('13','Bondy')),jb)
+DD['13']['sub']=''
+DD['13']['legs']=[x for x in DD['13']['legs'] if not any(k in x['to'] for k in ('Tokyo Fuji','Printing','Hachiōji'))]
+DD['13']['map']=M(AX,'Ghibli Museum Mitaka','Inokashira Park','Kichijoji Station','Jimbocho Book Town','Curry Bondy Jimbocho',AX)
+tip('13','Hachiōji',T('Tarde sem museu: almocem com calma em Kichijōji e sigam para os sebos de Jimbōchō antes do curry.'))
+# 27: sai o 21_21; Roppongi Hills antes do Mori, às 15h
+L=DD['27']['stops']; L.remove(S('27','21_21'))
+mt=S('27','Midtown'); mt.update(t='11:30',w='O subsolo e o térreo do Tokyo Midtown têm restaurantes e uma praça de alimentação. Depois, deem uma volta pelo jardim do complexo.')
+L.insert(L.index(mt)+1,stop('13:30','Roppongi Hills e jardim Mōri','O complexo do museu: o jardim japonês Mōri, a aranha gigante Maman, de Louise Bourgeois, e lojas. Sem pressa antes da exposição.','6-10-1 Roppongi, Minato-ku','Grátis','',k='see'))
+mo=S('27','Mori Art'); mo.update(t='15:00',p='¥2.800 · R$ 92 (bilheteria, dia útil)',h='10h–22h, última entrada 21h30 · terça até 17h',chk=1)
+mo['w']='Exposição Mariko Mori: All That Shines (31/10/2026 a 28/03/2027), a primeira grande retrospectiva dela no Japão em mais de 20 anos: instalações, fotografia e escultura. O ingresso inclui a mostra de Katayama Mari, no mesmo andar. No 53º andar da Mori Tower; o ingresso se compra no térreo do Museum Cone.'
+for n,t in (('Azabudai','17:00'),('Zojo','18:15')): S('27',n)['t']=t
+tip('27','Dois museus',T('Um museu hoje, o Mori, às 15h. Antes, Hie Shrine, Tokyo Midtown e Roppongi Hills, sem pressa.'))
+DD['27']['legs']=[x for x in DD['27']['legs'] if '21_21' not in x['to']]
+DD['27']['map']=DD['27']['map'].replace('/21_21+DESIGN+SIGHT','').replace('/Tokyo+Midtown','/Tokyo+Midtown/Roppongi+Hills')
 # Reserva nos lugares de comida: [situação, link, valor para dois, observação]
 # situação: rec = aceita reserva e vale reservar · tel = só por telefone · nao = não aceita ou não precisa
 GRATIS='sem taxa de reserva informada'
