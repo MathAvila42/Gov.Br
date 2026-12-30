@@ -56,15 +56,40 @@ D[-1]['tz']='America/Sao_Paulo'
 D08=[
  stop('08:15','Decolagem de Doha','Voo LA 6034, operado pela Qatar. Sai às 02:15, hora de Doha (8:15 em Tóquio). São cerca de 9h40 de voo.','Doha → Narita','','~9h40',st='ok',k='trip'),
  stop('17:55','Pouso em Narita','Voo LA 6034, operado pela Qatar. Imigração, malas e alfândega levam cerca de 1 hora. Tenham os dois QR codes do Visit Japan Web salvos como print.','Aeroporto de Narita','','',k='trip'),
- stop('19:00','Balcão Airport Limousine','Retirem ou comprem o bilhete no saguão de desembarque, até 30 min antes do embarque. Parada 11 no Terminal 1, 16 no Terminal 2 ou 8 no Terminal 3.','Saguão de desembarque','¥3.600 · R$ 119','Linha de Shinjuku 7h–23h',chk=1,k='trip'),
- stop('19:30','Ônibus até a porta do hotel','Entreguem as malas ao funcionário e guardem a etiqueta. Desçam no anúncio “Shinjuku Washington Hotel”.','','','120–150 min',k='trip'),
+ stop('19:00','Ir ao hotel: Keisei + JR ou Limousine','Decidam aqui, depois da alfândega. Com disposição e sem chuva, o Keisei + JR poupa cerca de R$ 150 para os dois. Cansados, ou com chuva, o Limousine deixa na porta do hotel. O passo a passo de cada um está logo abaixo.','Terminal 2 (confiram o terminal no bilhete)','','',k='trip',st='dec'),
  stop('21:30','Shinjuku Washington Hotel Annex','Check-in da primeira base: 7 noites.','3-2-9 Nishi-Shinjuku, Shinjuku-ku',k='hotel',st='ok'),
  stop('22:15','Ichiran — Shinjuku Chūō Higashiguchi','Primeiro jantar: o ramen de tonkotsu (caldo de osso de porco) servido em cabines individuais. Pede-se na máquina de tíquetes e marca-se no papel o ponto do macarrão, a força do caldo e o picante. Fiquem acordados até umas 23h para acertar o fuso.','Peace Bldg. B1F, 3-34-11 Shinjuku, Shinjuku-ku — 2 min da estação Shinjuku-sanchōme e perto da saída Leste-Central da JR Shinjuku','','Aberto até de madrugada (24h segundo o Gurunavi) · confiram no site',chk=1,k='food')]
 D08[-1]['j']='一蘭 新宿中央東口店'
+# Opções para decidir no dia: [ícone, nome, preço por pessoa, resumo, passos, horários [título, linhas], avisos, link, texto do botão]
+# Horários de dia útil, conferidos em 30/12/2026 (Yahoo! 路線情報, NAVITIME e site da Airport Limousine para 08/01)
+D08[2]['op']=[
+ ['train-front','Keisei comum + JR','¥1.305 · R$ 43','Cerca de 2h até o hotel · 1 troca · sem reserva',[
+  'No Terminal 2, desçam à estação no subsolo seguindo as placas de trem (Railways, 鉄道).',
+  'Procurem “Keisei Main Line” (京成本線). Não entrem pela JR nem pela área do Skyliner e do Access Express, que custam mais.',
+  'Passem o Suica na catraca. Cada um usa o seu, com pelo menos ¥1.500.',
+  'Peguem o “Limited Express” (特急) para Keisei Ueno (京成上野). Não há lugar marcado; fiquem com as malas.',
+  'Desçam em Nippori (日暮里), cerca de 1h15 depois.',
+  'Subam ao andar de baldeação e passem o Suica na catraca de troca para a JR.',
+  'Na plataforma 11, peguem a JR Yamanote sentido Ikebukuro e Shinjuku.',
+  'Desçam em Shinjuku (新宿), uns 22 min depois, e saiam pela Saída Sul (South Exit, 南口).',
+  'Caminhem uns 10 min até o hotel.'],
+  ['Saídas do Terminal 2',[['19:31','hotel ~21:35'],['19:52','hotel ~21:55'],['20:13','hotel ~22:15'],['20:31','hotel ~22:35']]],
+  'O das 19:13 vai para Nishi-Magome e não passa em Nippori: esperem o das 19:31. Depois das 20:31, vejam a rota no Google Maps.',
+  'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=Narita+Airport+Terminal+2&destination=Shinjuku+Washington+Hotel+Annex','Abrir no Google Maps'],
+ ['bus','Limousine Bus','¥3.600 · R$ 119','Cerca de 1h45 · sem troca · para na porta do hotel',[
+  'Vejam se há vaga pelo botão abaixo ou no balcão da Airport Limousine, no saguão de desembarque.',
+  'Escolham o destino “Shinjuku Washington Hotel” e um dos horários da lista: nem todo ônibus de Shinjuku para lá.',
+  'Paguem os dois bilhetes. Pelo site, o QR code no celular já serve para embarcar.',
+  'Vão à parada 16 do Terminal 2 uns 10 min antes. No Terminal 1 é a 11; no Terminal 3, a 8.',
+  'Entreguem as malas ao funcionário e guardem a etiqueta.',
+  'Desçam no anúncio “Shinjuku Washington Hotel”.'],
+  ['Saídas do Terminal 2',[['19:20','hotel 21:10'],['19:50','hotel 21:35'],['20:20','hotel 22:05'],['20:35','hotel 22:30 · último']]],
+  'Os das 19:05, 19:35 e 20:05 não param no hotel. Comprado pelo site, o horário pode ser trocado até 5 min antes da partida.',
+  'https://webservice.limousinebus.co.jp/web/en/ReservationTop.aspx?AirportLine=1&Direction=1','Ver vagas e reservar']]
 day('08','sex','toquio','Chegada em Tóquio','plane',D08,
- [leg('Hotel','Limousine Bus','Narita → Shinjuku Washington Hotel','','120–150 min','¥3.600 · R$ 119'),leg('Ichiran','A pé','','20 min, atravessando para o lado leste da estação'),leg('Hotel','A pé','','20 min')],
+ [leg('Hotel','Keisei + JR ou Limousine Bus','Narita → Shinjuku Washington Hotel','','~2h','¥1.305 · R$ 43 ou ¥3.600 · R$ 119'),leg('Ichiran','A pé','','20 min, atravessando para o lado leste da estação'),leg('Hotel','A pé','','20 min')],
  M('Narita International Airport',AX,'Ichiran Shinjuku Central East Entrance',AX),
- [T('Durmam no voo Doha → Narita: ele cobre exatamente a noite do corpo de vocês.'),T('Saquem de ¥30.000 a ¥50.000 (R$ 990 a 1.650) num caixa do 7-Eleven ou dos Correios.'),W('Se perderem o último ônibus, o N’EX vai até a Estação de Shinjuku (¥3.250 · R$ 107). Confiram o último horário.')])
+ [T('Durmam no voo Doha → Narita: ele cobre exatamente a noite do corpo de vocês.'),T('Saquem de ¥30.000 a ¥50.000 (R$ 990 a 1.650) num caixa do 7-Eleven ou dos Correios.'),W('O último Limousine que para no hotel sai do Terminal 2 às 20:35. Se o voo atrasar muito, o N’EX vai até a Estação de Shinjuku (¥3.330 · R$ 110). O último sai por volta das 21:44: confiram se vai até Shinjuku.')])
 s=stops('09/01'); k=find(s,'Kusama'); k.update(st='ok',p='',h='Slot 16h–17h30, entrada até 16h30'); find(s,'47都').update(n='Izakaya dos saquês das 47 províncias',j='夢酒 新宿本店')
 find(s,'Mirante')['w']='Torre do governo de Tóquio, projeto de Kenzō Tange. Vista de 360° que, em dia claro de janeiro, alcança o Monte Fuji. Gratuito e perto do hotel.'
 find(s,'Kabukicho')['p']='Grátis'
@@ -122,14 +147,14 @@ day('15','sex','fuji','Kawaguchiko e Pagode Chureito','fuji',s,lg,mp('15/01'),[W
 day('16','sáb','hakone','Lago Kawaguchi e ida a Hakone','lake',[
  stop('08:30','Lago Kawaguchi e Oishi Park','A margem norte tem a vista clássica do Fuji refletido na água. Opcional, se o céu abrir.','Oishi Park, Fujikawaguchiko','Grátis · ônibus ¥200 · R$ 7','24h'),
  stop('11:00','Check-out e shuttle','Shuttle do hotel até a estação Kawaguchiko, às 11:15.','The Gran Resort Princess',k='hotel'),
- stop('11:30','Ônibus Fujikyu para Gotemba','Chega às 13:00.','Estação Kawaguchiko','¥1.750 · R$ 58','70–90 min',st='buy',k='trip'),
+ stop('11:30','Ônibus Fujikyu para Gotemba','Chega às 13:00.','Estação Kawaguchiko','¥1.810 · R$ 60','70–90 min',st='dia',k='trip'),
  stop('13:00','Almoço em Gotemba','Atravessem a estação: o ônibus chega pela saída Fujisan (富士山口) e o próximo sai pela Hakone Otome (箱根乙女口).','Estação Gotemba',k='food'),
- stop('13:50','Ônibus Odakyu para Sengokukōgen','Desçam em 仙石高原, uma parada depois de Sengoku. Não aceita dinheiro, só Suica ou cartão por aproximação.','Gotemba, saída Hakone Otome','','~25 min',st='buy',k='trip'),
+ stop('13:50','Ônibus Odakyu para Sengokukōgen','Desçam em 仙石高原, uma parada depois de Sengoku. Não aceita dinheiro, só Suica ou cartão por aproximação.','Gotemba, saída Hakone Otome, ponto 3','~¥800 a 1.080 · R$ 26 a 36','~30 min',st='dia',k='trip'),
  stop('14:20','Compras para o jantar','Sengokuhara tem pouca coisa aberta à noite. O quarto tem cozinha e churrasqueira.','Sengokuhara',k='shop'),
  stop('15:00','Rakuten STAY Hakone','Check-in por tablet, das 15h às 22h. Sem recepção e sem guarda-volumes. Onsen natural dentro do quarto.','Sengokuhara, Hakone',k='hotel',st='ok'),
  stop('16:00','Campo de susuki','O campo de capim dourado fica a 3 min a pé do hotel.','Sengokuhara','Grátis','')],
  legs('16/01 (manhã)')+legs('16/01 (tarde)')[1:],M('The Gran Resort Princess Fujikawaguchiko','Kawaguchiko Station','Gotemba Station','Sengokukogen Bus Stop Hakone','Rakuten STAY Hakone Susukigahara'),
- [W('São só 8 ônibus por dia de Gotemba a Hakone. Se perderem o das 13:50, o próximo é 15:20.'),W('Salvem o código de acesso do Rakuten STAY offline antes de sair de Kawaguchiko.'),T('Com tempo aberto, dá para ficar mais no lago: Fujikyu 13:00, depois Odakyu 15:20.')])
+ [W('São poucos ônibus por dia de Gotemba a Hakone. Se perderem o das 13:50, o próximo é 15:20.'),W('Salvem o código de acesso do Rakuten STAY offline antes de sair de Kawaguchiko.'),T('Com tempo aberto, dá para ficar mais no lago: Fujikyu 13:00, depois Odakyu 15:20.')])
 lg=legs('17/01'); lg[-1].update(l='Ônibus substituto do teleférico + ônibus',s='Ōwakudani → Tōgendai → 仙石高原')
 day('17','dom','hakone','Circuito de Hakone','torii',[
  stop('09:00','Ônibus até Tōgendai','6 minutos do hotel até o lago.','仙石高原','Free Pass','',k='trip'),
@@ -213,11 +238,8 @@ CK=[
 ['s2','buy','29/12','Shinkansen Odawara → Kyoto, 18/01','Smart EX, Hikari, assentos D e E.','R$ 798'],
 ['s3','buy','29/12','Shinkansen Shin-Osaka → Tóquio, 26/01','As vendas abrem 25/12 às 22h. Assentos D e E.','~R$ 972'],
 ['s4','buy','30/12','Ônibus Shinjuku → Kawaguchiko, 15/01','Nº 1117, 10:55 → 12:40, em highway-buses.jp.','R$ 145'],
-['s5','buy','30/12','Ônibus Kawaguchiko → Gotemba, 16/01','Fujikyu das 11:30.','R$ 116'],
-['s6','buy','30/12','Ônibus Gotemba → 仙石高原, 16/01','Odakyu das 13:50. Tarifa a confirmar.',''],
-['s7','buy','30/12','Limousine Bus Narita → hotel, 08/01','Site da Tokyo Airport Transportation.','R$ 238'],
 ['s8','buy','31/12','Hakone Free Pass, 2 dias','App EMot. Usem em 17 e 18/01.','R$ 330'],
-['s9','buy','31/12','Carregar o Suica','¥5.000 na Apple Wallet.','R$ 165'],
+['s9','buy','31/12','Carregar o Suica','¥5.000 na Apple Wallet. Cada um precisa do seu já na chegada, com pelo menos ¥1.500, para o Keisei + JR.','R$ 165'],
 ['s10','buy','31/12','eSIM da Monique','Saily Japão, 20 GB. Confiram se o celular aceita eSIM.','R$ 128'],
 ['s11','buy','31/12','Reservar a sala VIP em Heathrow','My Lounge, Terminal 3, no app do Priority Pass.','£12'],
 ['p1','prep','','Visit Japan Web','Gerar os dois QR codes, imigração e alfândega, e salvar como print.',''],
@@ -238,7 +260,7 @@ H=[['08–15/01','toquio','Shinjuku Washington Hotel Annex','3-2-9 Nishi-Shinjuk
 ['18–22/01','kyoto','The Royal Park Canvas Kyoto Nijo','Nishinokyo Shokushi-chō 22-7, Nakagyō-ku','Estação Nijō, 5 min','4 noites','ザ ロイヤルパーク キャンバス 京都二条','〒604-8381 京都府京都市中京区西ノ京職司町22-7',''],
 ['22–26/01','osaka','APA Hotel Namba Ekihigashi','4-29 Sennichimae, Chūō-ku','Estação Nippombashi, 3 min','4 noites','アパホテル〈なんば駅東〉','〒542-0075 大阪府大阪市中央区難波千日前4-29',''],
 ['26–28/01','toquio','Park Hotel Tokyo','Shiodome Media Tower, 1-7-1 Higashi-Shimbashi','Ligado à estação Shiodome','2 noites','パークホテル東京','〒105-7227 東京都港区東新橋1-7-1 汐留メディアタワー 25階','03-6252-1111']]
-B=[['bus','1h45','Ônibus 1117','Sex 15/01','¥2.200 · R$ 73'],['bus','~2h45','Dois ônibus, com troca em Gotemba','Sáb 16/01','¥1.750 · R$ 58 + trecho Odakyu a confirmar'],['train-front','~3h','Ônibus a Odawara + Shinkansen Hikari','Seg 18/01','¥12.100 · R$ 399'],['train-front','45 min','JR Special Rapid','Sex 22/01','¥770 · R$ 25'],['train-front','2h30','Shinkansen Nozomi','Ter 26/01','¥14.720 · R$ 486']]
+B=[['bus','1h45','Ônibus 1117','Sex 15/01','¥2.200 · R$ 73'],['bus','~2h45','Dois ônibus, com troca em Gotemba','Sáb 16/01','¥1.810 · R$ 60 + Odakyu ~¥800 a 1.080'],['train-front','~3h','Ônibus a Odawara + Shinkansen Hikari','Seg 18/01','¥12.100 · R$ 399'],['train-front','45 min','JR Special Rapid','Sex 22/01','¥770 · R$ 25'],['train-front','2h30','Shinkansen Nozomi','Ter 26/01','¥14.720 · R$ 486']]
 days['15']=dict(h=5,l=-4,i='cloud-sun',t='Média de jan/2026',ref=1)
 for d in('16','17'): days[d]=dict(h=11,l=-1,i='cloud-sun',t='Média de jan/2026',ref=1)
 # Compromissos com hora marcada: [dia, hora, o quê, janela, sair às, de onde, observação]
