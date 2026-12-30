@@ -44,3 +44,6 @@ O mesmo pedido traz a nebulosidade na altura do Monte Fuji (nuvens baixas e méd
 `RES` em `data.py` marca cada lugar de comida: "Reservar" (com botão para o site e o valor da reserva para dois), "Reserva por telefone" ou "Sem reserva". Lugar sem entrada em `RES` aparece como "Sem reserva".
 
 Os deslocamentos em `via.py` são escritos em passos separados por ` | `: `pé`, `trem`/`metrô`/`ônibus`/`barco`/`cabo LINHA: ORIGEM > DESTINO: DETALHE`, `bald`, `$` (preço), `ou` e `obs`. A baldeação entre dois embarques seguidos é deduzida sozinha. No app, cada embarque aparece com estação (ou parada, ou porto) de origem e de destino.
+
+## Decidir no dia
+Uma parada com `op` (hoje, a ida de Narita ao hotel em 08/01, no `data.py`) mostra logo abaixo um cartão por opção, com passo a passo, horários e botão. Os selos de situação são `ok` (Reservado), `buy` (A comprar), `dec` (Decidir no dia) e `dia` (Pagar no dia).
